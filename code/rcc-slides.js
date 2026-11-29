@@ -145,15 +145,14 @@
           x.beginPath(); smooth(x, pts); x.strokeStyle = col; x.lineWidth = 3; x.stroke();
           x.font = `700 22px ${FONT}`; x.fillStyle = col; x.textAlign = "right"; x.fillText(`● ${lab}`, right - (1 - j) * 110, dTop + 4);
         });
-        // where the exhausted part starts (TIM-3 and CD39 high) and how much of each tissue lies beyond it
-        const tim = P.strip.find((r) => r.marker === "TIM-3").rel, cd39 = P.strip.find((r) => r.marker === "CD39").rel;
-        const b0 = tim.findIndex((v, b) => v !== null && cd39[b] !== null && v >= 0.6 && cd39[b] >= 0.6);
+        // final third of the trajectory (exhausted stretch, matching slide 15) and how much of each tissue lies beyond it
+        const b0 = Math.round(T.density.TUMOR.length * 2 / 3);
         if (b0 > 0) {
           const share = (k) => Math.round(100 * T.density[k].slice(b0).reduce((p, q) => p + q, 0));
           const xb = left + b0 * bw;
           x.strokeStyle = INK; x.lineWidth = 1.5; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(xb, dTop + 20); x.lineTo(xb, dBot); x.stroke(); x.setLineDash([]);
-          x.font = `600 15px ${FONT}`; x.fillStyle = INK; x.textAlign = "left"; x.fillText("exhausted part →", xb + 6, dBot - 8);
-          x.textAlign = "right"; x.font = `600 18px ${FONT}`; x.fillStyle = INK; x.fillText("in the exhausted part:", right, dTop + 42);
+          x.font = `600 15px ${FONT}`; x.fillStyle = INK; x.textAlign = "left"; x.fillText("final third (exhausted) →", xb + 6, dBot - 8);
+          x.textAlign = "right"; x.font = `600 18px ${FONT}`; x.fillStyle = INK; x.fillText("in the final third:", right, dTop + 42);
           x.font = `700 24px ${FONT}`; x.fillStyle = "#d62728"; x.fillText(`blood ${share("BLOOD")}%`, right, dTop + 72);
           x.fillStyle = "#1f6fb4"; x.fillText(`tumor ${share("TUMOR")}%`, right, dTop + 102);
           x.fillStyle = MUTED; x.font = `15px ${FONT}`; x.fillText("of each tissue's CD8 T cells on this path", right, dTop + 124); x.textAlign = "left";

@@ -174,7 +174,7 @@
         x.fillStyle = INK; x.font = `700 21px ${FONT}`; x.textAlign = "left"; x.fillText(`Naive → ${SHORT[L.end_thesis] || L.end_name}`, 18, y0 + 22);
         x.fillStyle = MUTED; x.font = `17px ${FONT}`; x.fillText(`${L.pct_cd8}% of CD8 T cells`, 18, y0 + 44);
         const nb = L.density.blood.length, cut = Math.round(nb * 2 / 3), last = (k) => Math.round(100 * L.density[k].slice(cut).reduce((p, q) => p + q, 0));
-        x.textAlign = "right"; x.font = `15px ${FONT}`; x.fillStyle = MUTED; x.fillText("in the last third:", W - 6, y0 + 20);
+        x.textAlign = "right"; x.font = `15px ${FONT}`; x.fillStyle = MUTED; x.fillText("final third (within branch):", W - 6, y0 + 20);
         x.font = `700 18px ${FONT}`; x.fillStyle = TUMOR; x.fillText(`tumor ${last("tumor")}%`, W - 6, y0 + 42);
         const wt = x.measureText(`tumor ${last("tumor")}%`).width; x.fillStyle = BLOOD; x.fillText(`blood ${last("blood")}%  ·  `, W - 6 - wt, y0 + 42); x.textAlign = "left";
         const gx = 18, gw = W - 24, gb = y0 + rowH - 14, gh = rowH - 72, maxT = Math.max(...L.density.blood, ...L.density.tumor), bw = gw / nb;

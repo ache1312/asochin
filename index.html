@@ -154,8 +154,8 @@
       <div class="rb code" data-step="1">flowCore · FlowKit<small>R / Python code · gates</small></div>
       <div class="rb code" data-step="1">CATALYST · FlowSOM<small>R code · UMAP, clusters</small></div>
       <div class="rexit" data-step="2"><span class="k">Statistics and figures in a separate tool</span><b>GraphPad Prism</b><b>Excel</b><b>matplotlib · ggplot2</b><small>export a table of counts → re-import → test and plot</small></div>
-      <div class="rn fc" data-step="3">FlowCV<small>open · graphical</small></div>
-      <div class="rb flowcv" data-step="3">one workflow: unmixing → gates → UMAP and FlowSOM → paired statistics → figures and PPTX</div>
+      <div class="rn fc" data-step="3">FlowCV<small>open · free for academia</small></div>
+      <div class="rb flowcv" data-step="3">open graphical workflow: unmixing → gates → clustering → linked figures, with dependency tracking</div>
     </div>
     <div class="route-legend">
       <span class="tag paid">paid license</span><span class="tag code">requires code</span><span class="tag gui">graphical interface</span>
@@ -233,7 +233,7 @@
     </div>
     <div class="col grow chaps tour-side">
       <div class="chap"><b>1</b><div><h3>Specify methods</h3><p>Connect each method to the step that supplies its input.</p></div></div>
-      <div class="chap"><b>2</b><div><h3>Record parameters</h3><p>Transformations, batch correction, UMAP and clustering retain their settings.</p></div></div>
+      <div class="chap"><b>2</b><div><h3>Record parameters</h3><p>Unmixing, scaling, batch correction, UMAP and clustering retain their settings.</p></div></div>
       <div class="chap"><b>3</b><div><h3>Preserve the workflow</h3><p>Save the connected steps to review, share or rerun the analysis.</p></div></div>
       <i class="mk" data-step="1"></i><i class="mk" data-step="2"></i>
     </div>
@@ -263,7 +263,7 @@
       <div class="chap"><b>3</b><div><h3>Reuse the same gates</h3><p>All 12 FCS files inherit both gates.</p></div></div>
       <div class="chap"><b>4</b><div><h3>Specify the denominator</h3><p>Report frequencies per FCS or across all cells.</p>
         <strong data-step="7">P5 tumor · 4,234 cells<br>73.62% of CD8 T cells · 36.81% of input</strong>
-        <strong data-step="8">All 12 FCS · 22,467 cells<br>32.75% of 68,603 CD8 T cells<br>16.28% of 138,024 input cells</strong>
+        <strong data-step="8">All 12 FCS · 22,467 cells<br>32.75% of 68,603 gated CD8 T cells<br>16.28% of 138,024 input cells</strong>
       </div></div>
       <i class="mk" data-step="1"></i><i class="mk" data-step="3"></i><i class="mk" data-step="5"></i><i class="mk" data-step="6"></i>
     </div>
@@ -419,7 +419,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div class="tj-leg"><span><i style="background:#0891b2"></i>Naive → effector</span><span><i style="background:#7c3aed"></i>Naive → resident, exhausted</span><span><i style="background:#16a34a"></i>Naive → resident memory (CD103⁺)</span><span><i style="background:#d97706"></i>Naive → central memory</span></div><div class="seg tj-mode"><button data-m="2d">2D</button><button data-m="3d" class="on">3D</button></div></div>
     </div>
     <div class="col grow" style="gap:8px">
-      <p class="tj-sub"><b style="color:#d62728">Blood</b> and <b style="color:#1f6fb4">tumor</b> distributions along inferred pseudotime; naive CD8 T cells define the root.</p>
+      <p class="tj-sub"><b style="color:#d62728">Blood</b> and <b style="color:#1f6fb4">tumor</b> densities within each branch (each curve sums to 100%); naive CD8 T cells define the root.</p>
       <canvas class="tj-side" width="1260" height="1520" style="width:630px;height:760px"></canvas>
     </div>
   </div>
@@ -437,7 +437,7 @@
     <div class="ct-body">
       <div class="ct-markers" role="group" aria-label="Marker" hidden></div>
       <ul class="ct-leg"></ul>
-      <p class="ct-legend-hint">% of all 68,936 CD8 T cells · click to highlight</p>
+      <p class="ct-legend-hint">% of all 68,936 clustered CD8 T cells · click to highlight</p>
       <div class="ct-scale" hidden><span class="ct-scale-name"></span><div class="ct-scale-bar"></div><div class="ct-scale-ends"><span class="ct-scale-lo"></span><span class="ct-scale-hi"></span></div></div>
       <div class="ct-summary" hidden><span class="ct-summary-title"></span><ul></ul></div>
     </div>
@@ -490,7 +490,7 @@
   <div class="body cc3">
     <div class="cc3-row">
       <div class="cc3-card"><h2>Integrated methods</h2><p>Unmixing, gating, clustering and figures are connected in a graphical workflow.</p><div class="cc3-tags">unmixing · gating · clustering · figures</div></div>
-      <div class="cc3-card"><h2>Recorded analytical decisions</h2><p>Methods and parameters are saved; dependencies identify the results affected by a change.</p><div class="cc3-tags">methods · parameters · dependencies</div></div>
+      <div class="cc3-card"><h2>Recorded analytical decisions</h2><p>Methods and parameters are saved; dependency tracking blocks reuse of outdated results.</p><div class="cc3-tags">methods · parameters · dependencies</div></div>
       <div class="cc3-card"><h2>Shared analytical context</h2><p>Shared datasets and workflows retain the context needed to review or extend an analysis.</p><div class="cc3-tags">datasets · workflows · exports</div></div>
       <div class="cc3-card"><h2>Research and teaching access</h2><p>Institutional web access supports research and teaching; code and installer release are planned.</p><div class="cc3-tags">institutional access · web platform</div></div>
     </div>
@@ -498,7 +498,7 @@
       <div class="ic">Validation and release priorities</div>
       <div class="cc3-road">
         <div><h3>Method comparison</h3><p>More datasets and laboratories; cell-by-cell comparison with OMIQ.</p></div>
-        <div><h3>Biological review</h3><p>Populations reviewed by the study team; link CD8 states to clinical data.</p></div>
+        <div><h3>Clinical integration</h3><p>Link tumor CD8 states and exhaustion ratios to clinical outcomes.</p></div>
         <div><h3>Panel-specific validation</h3><p>Automated gating checked on our own panels.</p></div>
         <div><h3>Release</h3><p>Public repository and Windows installer.</p></div>
       </div>
@@ -616,13 +616,13 @@ window.PRESENTER = {
 <script src="data/rcc-cd8-umap.js"></script>
 <script src="data/rcc-cd8-umap-12k.js"></script>
 <script src="data/pseudotime-cd8.js"></script>
-<script src="code/rcc-slides.js"></script>
+<script src="code/rcc-slides.js?v=20261129"></script>
 <script src="data/rcc-steps.js"></script>
 <script src="code/rcc-steps-fig.js?v=20261120-axis"></script>
 <script src="data/rcc-trajectories.js"></script>
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
-<script src="code/rcc-traj-fig.js?v=20261120-cd8"></script>
-<script src="code/apptour.js?v=20261120-polish"></script>
+<script src="code/rcc-traj-fig.js?v=20261129"></script>
+<script src="code/apptour.js?v=20261129"></script>
 <script src="code/deck.js?v=20261120-polish"></script>
 <script src="code/presenter-tools.js"></script>
 </body>
