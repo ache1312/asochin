@@ -4,12 +4,13 @@
    The lens holds a clone of the active slide inside a shadow root (so its ids never collide with the deck's);
    every animation frame it copies the pixels of the slide's canvases and videos into the clone. */
 (() => {
-  const inPresenter = () => document.body.classList.contains("presenter") || new URLSearchParams(location.search).has("presenter");
   const stage = document.getElementById("stage");
   if (!stage) return;
+  const chan = "BroadcastChannel" in window ? new BroadcastChannel("flowcv-deck") : null;
 
   const LENS_W = 560, LENS_H = 340, BORDER = 4, ZOOM = 2; // keep in sync with .pt-lens in presenter-tools.css
-  let mx = innerWidth / 2, my = innerHeight / 2;
+  let mx = innerWidth / 2, my = innerHeight / 2, ptrVisible = true;
+  let remotePtr = null; // { sx, sy, visible } when driven from the other tab
 
   // ---------- laser pointer ----------
   const dot = document.createElement("div");
@@ -17,8 +18,39 @@
   dot.setAttribute("aria-hidden", "true");
   document.body.append(dot);
   let laser = false;
-  function placeDot() { dot.style.transform = `translate(${mx}px, ${my}px)`; }
-  function setLaser(on) { laser = on; document.body.classList.toggle("pt-laser-on", on); placeDot(); }
+  function notifyUI() { window.dispatchEvent(new CustomEvent("flowcv:tools", { detail: { laser, lens } })); }
+  function stageCoordsFromScreen(x, y) {
+    const r = stage.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    const k = r.width / 1920;
+    const sx = (x - r.left) / k, sy = (y - r.top) / k;
+    const inside = sx >= 0 && sx <= 1920 && sy >= 0 && sy <= 1080;
+    return { sx, sy, inside, r, k };
+  }
+  function screenFromStage(sx, sy) {
+    const r = stage.getBoundingClientRect();
+    const k = r.width / 1920;
+    return { x: r.left + sx * k, y: r.top + sy * k, r, k };
+  }
+  function placeDot() {
+    let x = mx, y = my, vis = ptrVisible;
+    if (remotePtr) {
+      const s = screenFromStage(remotePtr.sx, remotePtr.sy);
+      x = s.x; y = s.y; vis = remotePtr.visible;
+    } else if (document.body.classList.contains("presenter")) {
+      const c = stageCoordsFromScreen(mx, my);
+      vis = !!(c && c.inside);
+    }
+    dot.classList.toggle("pt-hidden", !vis);
+    dot.style.transform = `translate(${x}px, ${y}px)`;
+  }
+  function setLaser(on, remote = false) {
+    laser = !!on;
+    document.body.classList.toggle("pt-laser-on", laser);
+    placeDot();
+    notifyUI();
+    if (!remote) chan?.postMessage({ type: "tool", laser, lens });
+  }
 
   // ---------- magnifier ----------
   const host = document.createElement("div");
@@ -100,9 +132,19 @@
   }
 
   function placeLens() {
-    const r = stage.getBoundingClientRect(), k = r.width / 1920, S = k * ZOOM;
-    const sx = (mx - r.left) / k, sy = (my - r.top) / k; // cursor in stage coordinates
-    host.style.transform = `translate(${mx - LENS_W / 2}px, ${my - LENS_H / 2}px)`;
+    let x = mx, y = my, sx, sy, k, vis = ptrVisible;
+    if (remotePtr) {
+      const s = screenFromStage(remotePtr.sx, remotePtr.sy);
+      x = s.x; y = s.y; sx = remotePtr.sx; sy = remotePtr.sy; k = s.k; vis = remotePtr.visible;
+    } else {
+      const c = stageCoordsFromScreen(mx, my);
+      if (!c) return;
+      sx = c.sx; sy = c.sy; k = c.k;
+      if (document.body.classList.contains("presenter")) vis = c.inside;
+    }
+    host.classList.toggle("pt-hidden", !vis);
+    const S = k * ZOOM;
+    host.style.transform = `translate(${x - LENS_W / 2}px, ${y - LENS_H / 2}px)`;
     const cw = LENS_W / 2 - BORDER, ch = LENS_H / 2 - BORDER; // centre of the lens content box
     if (inner) inner.style.transform = `translate(${cw - sx * S}px, ${ch - sy * S}px) scale(${S})`;
   }
@@ -118,22 +160,61 @@
   new MutationObserver(() => { if (lens) dirty = true; })
     .observe(stage, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true, characterData: true });
 
-  function setLens(on) {
-    lens = on; host.classList.toggle("on", on);
+  function setLens(on, remote = false) {
+    lens = !!on; host.classList.toggle("on", lens);
     cancelAnimationFrame(raf);
-    if (on) { dirty = true; slideSrc = null; tick(); } else { pairs = []; if (inner) inner.textContent = ""; }
+    if (lens) { dirty = true; slideSrc = null; tick(); } else { pairs = []; if (inner) inner.textContent = ""; }
+    notifyUI();
+    if (!remote) chan?.postMessage({ type: "tool", laser, lens });
+  }
+
+  // ---------- cross-tab sync ----------
+  let sendRaf = 0;
+  function broadcastPointer() {
+    if (!chan || (!laser && !lens) || sendRaf) return;
+    sendRaf = requestAnimationFrame(() => {
+      sendRaf = 0;
+      const c = stageCoordsFromScreen(mx, my);
+      if (!c) return;
+      chan.postMessage({ type: "ptr", sx: c.sx, sy: c.sy, visible: c.inside });
+    });
+  }
+  if (chan) {
+    chan.addEventListener("message", (e) => {
+      const m = e.data;
+      if (!m) return;
+      if (m.type === "tool") {
+        if (m.laser !== laser) setLaser(m.laser, true);
+        if (m.lens !== lens) setLens(m.lens, true);
+      } else if (m.type === "ptr") {
+        remotePtr = { sx: m.sx, sy: m.sy, visible: !!m.visible };
+        if (laser) placeDot();
+        if (lens) placeLens();
+      }
+    });
   }
 
   // ---------- input ----------
-  addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; if (laser) placeDot(); if (lens) placeLens(); }, { passive: true, capture: true });
+  addEventListener("pointermove", (e) => {
+    remotePtr = null;
+    mx = e.clientX; my = e.clientY; ptrVisible = true;
+    if (laser) placeDot();
+    if (lens) placeLens();
+    if (laser || lens) broadcastPointer();
+  }, { passive: true, capture: true });
   addEventListener("keydown", (e) => {
-    if (inPresenter()) return;
-    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
     const k = (e.key || "").toLowerCase();
     if (k !== "l" && k !== "m") return;
     e.preventDefault(); e.stopImmediatePropagation();
     if (e.repeat) return;
     if (k === "l") setLaser(!laser); else setLens(!lens);
   }, true);
-  addEventListener("resize", () => { if (lens) placeLens(); });
+  addEventListener("resize", () => { if (laser) placeDot(); if (lens) placeLens(); });
+
+  window.PRESENTER_TOOLS = {
+    toggleLaser: () => setLaser(!laser),
+    toggleLens: () => setLens(!lens),
+    getState: () => ({ laser, lens }),
+  };
 })();

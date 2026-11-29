@@ -7,7 +7,10 @@
   will-change: transform;
 }
 body.pt-laser-on .pt-laser { display: block; }
+body.pt-laser-on .pt-laser.pt-hidden { display: none; }
 body.pt-laser-on, body.pt-laser-on * { cursor: none !important; }
+body.presenter.pt-laser-on, body.presenter.pt-laser-on * { cursor: auto !important; }
+body.presenter.pt-laser-on #viewport, body.presenter.pt-laser-on #viewport * { cursor: none !important; }
 
 .pt-lens {
   position: fixed; left: 0; top: 0; z-index: 2147483646; pointer-events: none; display: none;
@@ -16,4 +19,5 @@ body.pt-laser-on, body.pt-laser-on * { cursor: none !important; }
   background: #fafaf9; will-change: transform;
 }
 .pt-lens.on { display: block; }
+.pt-lens.on.pt-hidden { display: none; }
 @media print { .pt-laser, .pt-lens { display: none !important; } }

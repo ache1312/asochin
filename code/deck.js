@@ -203,8 +203,10 @@
           <button id="pp" type="button" title="Anterior (←)">◀</button>
           <button id="pn" type="button" title="Siguiente (→)">▶</button>
           <button id="pt" type="button">Iniciar reloj</button>
+          <button id="plaser" type="button" title="Puntero láser (Ctrl+L)">Láser</button>
+          <button id="plens" type="button" title="Lupa 2× (Ctrl+M)">Lupa</button>
           <button id="plang" type="button" title="Cambiar idioma del guion">Guion: ES</button>
-          <button id="paud" type="button" class="primary" title="Abrir o enfocar la pestaña del público">Abrir pestaña público</button>
+          <button id="paud" type="button" class="primary" title="Abrir o enfocar la pestaña del público (Ctrl+P)">Pestaña público</button>
           <button id="pexit" type="button" title="Volver a vista normal">Salir</button>
         </div>
       </div>
@@ -228,6 +230,15 @@
     p.querySelector("#pp").onclick = () => prev();
     p.querySelector("#pn").onclick = () => next();
     p.querySelector("#pt").onclick = () => { t0 = Date.now(); updatePresenterClock(); };
+    p.querySelector("#plaser").onclick = () => window.PRESENTER_TOOLS?.toggleLaser?.();
+    p.querySelector("#plens").onclick = () => window.PRESENTER_TOOLS?.toggleLens?.();
+    const syncToolBtns = (st) => {
+      if (!st) return;
+      p.querySelector("#plaser")?.classList.toggle("active", !!st.laser);
+      p.querySelector("#plens")?.classList.toggle("active", !!st.lens);
+    };
+    window.addEventListener("flowcv:tools", (e) => syncToolBtns(e.detail));
+    syncToolBtns(window.PRESENTER_TOOLS?.getState?.());
     p.querySelector("#plang").onclick = () => {
       notesLang = notesLang === "es" ? "en" : "es";
       try { localStorage.setItem("flowcv-presenter-lang", notesLang); } catch {}

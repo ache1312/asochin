@@ -292,6 +292,7 @@ body.presenter #presenter {
   transition: background .15s, border-color .15s;
 }
 #presenter .ctl button:hover { background: #334155; border-color: rgba(148, 163, 184, .45); }
+#presenter .ctl button.active { background: #dc2626; border-color: #ef4444; color: #fff; }
 #presenter .ctl button.primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
 #presenter .ctl button.primary:hover { background: #1d4ed8; }
 #presenter .pv-left {
