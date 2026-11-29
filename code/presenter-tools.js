@@ -4,7 +4,7 @@
    The lens holds a clone of the active slide inside a shadow root (so its ids never collide with the deck's);
    every animation frame it copies the pixels of the slide's canvases and videos into the clone. */
 (() => {
-  if (new URLSearchParams(location.search).has("presenter")) return; // presenter window: no tools
+  const inPresenter = () => document.body.classList.contains("presenter") || new URLSearchParams(location.search).has("presenter");
   const stage = document.getElementById("stage");
   if (!stage) return;
 
@@ -127,6 +127,7 @@
   // ---------- input ----------
   addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; if (laser) placeDot(); if (lens) placeLens(); }, { passive: true, capture: true });
   addEventListener("keydown", (e) => {
+    if (inPresenter()) return;
     if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
     const k = (e.key || "").toLowerCase();
     if (k !== "l" && k !== "m") return;

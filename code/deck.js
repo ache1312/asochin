@@ -3,9 +3,11 @@
   // Language: index-en.html sets <html lang="en">; the Spanish deck is the default.
   const EN = document.documentElement.lang === "en", tr = (es, en) => (EN ? en : es);
   const slides = [...document.querySelectorAll(".slide")];
+  const viewport = document.getElementById("viewport");
   const stage = document.getElementById("stage");
   const FIGS = window.FIGS || {};
-  const isPresenter = new URLSearchParams(location.search).has("presenter");
+  let isPresenter = new URLSearchParams(location.search).has("presenter");
+  let notesLang = (() => { try { return localStorage.getItem("flowcv-presenter-lang") || "es"; } catch { return "es"; } })();
   const chan = "BroadcastChannel" in window ? new BroadcastChannel("flowcv-deck") : null;
   const mainCount = slides.filter((s) => +s.dataset.time > 0).length;
   const maxStep = slides.map((s) => Math.max(0, ...[...s.querySelectorAll("[data-step]")].map((e) => +e.dataset.step)));
@@ -19,7 +21,26 @@
   // numbering
   slides.forEach((s, i) => { const n = s.querySelector(".num"); if (n) n.textContent = i < mainCount ? `${i + 1} / ${mainCount}` : `R${i - mainCount + 1}`; });
 
-  function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${k})`; }
+  function fit() {
+    if (isPresenter) {
+      const slot = document.querySelector("#presenter .pv-slot");
+      if (slot) {
+        const r = slot.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          viewport.style.left = `${r.left}px`;
+          viewport.style.top = `${r.top}px`;
+          viewport.style.width = `${r.width}px`;
+          viewport.style.height = `${r.height}px`;
+          const k = Math.min(r.width / 1920, r.height / 1080);
+          stage.style.transform = `scale(${k})`;
+          return;
+        }
+      }
+    }
+    viewport.style.left = viewport.style.top = viewport.style.width = viewport.style.height = "";
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${k})`;
+  }
   addEventListener("resize", fit); fit();
 
   function applySteps(s, n) {
@@ -41,11 +62,11 @@
     applySteps(slides[cur], step);
     // a slide revisited keeps last visit's classes: apply the new state without fading in front of the audience
     if (slides[cur].classList.contains("entering")) { const s = slides[cur]; s.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove("entering"))); }
-    history.replaceState(null, "", `#${cur + 1}${step ? "." + step : ""}${isPresenter ? "" : ""}`);
+    history.replaceState(null, "", `${location.pathname}${isPresenter ? "?presenter" : ""}#${cur + 1}${step ? "." + step : ""}`);
     document.getElementById("progress").style.width = `${(Math.min(cur, mainCount - 1) + 1) / mainCount * 100}%`;
     if (document.getElementById("notes").classList.contains("on")) renderNotes();
     if (!opts.remote) chan?.postMessage({ type: "state", cur, step });
-    if (isPresenter) renderPresenter();
+    if (isPresenter) updatePresenterContent();
   }
   function nextSlideIndex() {
     const limit = cur < mainCount ? mainCount : slides.length;
@@ -133,7 +154,14 @@
   document.addEventListener("change", (e) => { if (e.target.matches("input[type=range]")) e.target.blur(); });
 
   // notes overlay
-  function notesOf(i) { return (slides[i].querySelector("aside.notes")?.textContent || "").trim(); }
+  function cuesOf(i) {
+    const s = slides[i];
+    const fromData = window.DECK_NOTES?.[s.id]?.[notesLang] || window.DECK_NOTES?.[s.id]?.es;
+    if (Array.isArray(fromData) && fromData.length) return fromData;
+    const raw = (s.querySelector("aside.notes")?.textContent || "").trim();
+    return raw ? [raw] : [];
+  }
+  function notesOf(i) { return cuesOf(i).join("\n\n"); }
   function renderNotes() {
     const s = slides[cur];
     document.getElementById("notes").innerHTML = `<div class="meta">${cur + 1}. ${s.dataset.title} · ${tr("paso", "step")} ${step}/${maxStep[cur]} · ${tr("objetivo", "target")} ${fmt(+s.dataset.time || 0)} · ${tr("inicia en", "starts at")} ${fmt(planStart[cur])}</div>${esc(notesOf(cur)).replace(/\n/g, "<br>")}`;
@@ -150,31 +178,160 @@
     }
   }
 
-  // presenter view
-  let t0 = null;
-  function renderPresenter() {
-    const p = document.getElementById("presenter"), s = slides[cur], el = t0 ? (Date.now() - t0) / 1000 : 0, plan = planStart[cur], d = el - plan;
-    p.innerHTML = `<div>
-        <div class="clock">${fmt(el)}</div>
-        <div class="plan">${tr("Plan para esta lámina", "Plan for this slide")}: ${fmt(plan)} → ${fmt(plan + (+s.dataset.time || 0))} · <span class="${d > 20 ? "late" : "ok"}">${t0 ? (d >= 0 ? "+" : "−") + fmt(Math.abs(d)) : tr("pulse Iniciar", "press Start")}</span></div>
-        <div class="now">${cur + 1}. ${s.dataset.title}</div><div class="step">${tr("Paso", "Step")} ${step} ${tr("de", "of")} ${maxStep[cur]}</div>
-        <div class="txt">${esc(notesOf(cur))}</div>
-      </div><div>
-        <div class="ctl"><button id="pp">◀</button><button id="pn">▶</button><button id="pt">${t0 ? tr("Reiniciar reloj", "Restart clock") : tr("Iniciar", "Start")}</button></div>
-        <div class="next">${tr("Siguiente", "Next")}: ${slides[nextSlideIndex()]?.dataset.title || "—"}</div>
-        <div class="next" style="margin-top:30px">${tr("Plan completo", "Full plan")}: ${slides.filter((x) => +x.dataset.time).map((x, i) => `${i + 1}. ${x.dataset.title} (${fmt(+x.dataset.time)})`).join("<br>")}</div>
-      </div>`;
-    p.querySelector("#pp").onclick = () => send("prev"); p.querySelector("#pn").onclick = () => send("next");
-    p.querySelector("#pt").onclick = () => { t0 = Date.now(); renderPresenter(); };
+  // presenter view (live slide preview + click-synced script + separate audience tab)
+  let t0 = null, pvClockTimer = null, pvResizeObs = null, pvBuilt = false;
+  function audienceUrl() {
+    const hash = cur >= 0 ? `#${cur + 1}${step ? "." + step : ""}` : (location.hash || "#1");
+    return `${location.pathname}${hash}`;
   }
-  function send(cmd) { if (cmd === "next") next(); else prev(); }
-  if (isPresenter) { document.body.classList.add("presenter"); setInterval(() => renderPresenter(), 1000); }
-  chan && (chan.onmessage = (e) => { const m = e.data; if (m.type === "state" && (m.cur !== cur || m.step !== step)) go(m.cur, m.step, { remote: true }); });
+  function openAudienceTab() {
+    const win = window.open(audienceUrl(), "flowcv-audience");
+    if (win) { try { win.focus(); } catch {} }
+    return win;
+  }
+  function initPresenterUI() {
+    if (pvBuilt) return;
+    pvBuilt = true;
+    const p = document.getElementById("presenter");
+    p.innerHTML = `
+      <div class="pv-top">
+        <div class="pv-time">
+          <div class="clock" id="pv-clock">0:00</div>
+          <div class="plan" id="pv-plan"></div>
+        </div>
+        <div class="ctl">
+          <button id="pp" type="button" title="Anterior (←)">◀</button>
+          <button id="pn" type="button" title="Siguiente (→)">▶</button>
+          <button id="pt" type="button">Iniciar reloj</button>
+          <button id="plang" type="button" title="Cambiar idioma del guion">Guion: ES</button>
+          <button id="paud" type="button" class="primary" title="Abrir o enfocar la pestaña del público">Abrir pestaña público</button>
+          <button id="pexit" type="button" title="Volver a vista normal">Salir</button>
+        </div>
+      </div>
+      <div class="pv-left">
+        <div class="pv-slot-wrap"><div class="pv-slot" id="pv-slot"></div></div>
+        <div class="pv-meta">
+          <div>
+            <div class="now" id="pv-now"></div>
+            <div class="next" id="pv-next"></div>
+          </div>
+          <div class="step" id="pv-step"></div>
+        </div>
+      </div>
+      <div class="pv-right">
+        <div class="pv-right-head">
+          <span id="pv-script-label">Qué decir</span>
+          <span id="pv-slide-num"></span>
+        </div>
+        <div class="pv-cues" id="pv-cues"></div>
+      </div>`;
+    p.querySelector("#pp").onclick = () => prev();
+    p.querySelector("#pn").onclick = () => next();
+    p.querySelector("#pt").onclick = () => { t0 = Date.now(); updatePresenterClock(); };
+    p.querySelector("#plang").onclick = () => {
+      notesLang = notesLang === "es" ? "en" : "es";
+      try { localStorage.setItem("flowcv-presenter-lang", notesLang); } catch {}
+      updatePresenterContent();
+    };
+    p.querySelector("#paud").onclick = () => openAudienceTab();
+    p.querySelector("#pexit").onclick = () => setPresenterMode(false);
+    const slot = p.querySelector("#pv-slot");
+    if ("ResizeObserver" in window && slot) {
+      pvResizeObs = new ResizeObserver(() => fit());
+      pvResizeObs.observe(slot);
+    }
+  }
+  function updatePresenterClock() {
+    if (!isPresenter || cur < 0) return;
+    const s = slides[cur], el = t0 ? (Date.now() - t0) / 1000 : 0, plan = planStart[cur], d = el - plan;
+    const isEs = notesLang === "es";
+    const clk = document.getElementById("pv-clock");
+    const pln = document.getElementById("pv-plan");
+    const btn = document.getElementById("pt");
+    if (clk) clk.textContent = fmt(el);
+    if (pln) pln.innerHTML = `${isEs ? "Plan lámina" : "Slide plan"}: ${fmt(plan)} → ${fmt(plan + (+s.dataset.time || 0))} · <span class="${d > 20 ? "late" : "ok"}">${t0 ? (d >= 0 ? "+" : "−") + fmt(Math.abs(d)) : (isEs ? "pulsa Iniciar reloj" : "press Start clock")}</span>`;
+    if (btn) btn.textContent = t0 ? (isEs ? "Reiniciar reloj" : "Restart clock") : (isEs ? "Iniciar reloj" : "Start clock");
+  }
+  function updatePresenterContent() {
+    if (!isPresenter || cur < 0) return;
+    initPresenterUI();
+    const s = slides[cur], isEs = notesLang === "es";
+    const labelNum = cur < mainCount ? `${cur + 1} / ${mainCount}` : `R${cur - mainCount + 1}`;
+    const nxt = nextSlideIndex();
+    document.getElementById("pv-now").textContent = `${cur < mainCount ? (cur + 1) + ". " : "R" + (cur - mainCount + 1) + ". "}${s.dataset.title || ""}`;
+    document.getElementById("pv-step").textContent = maxStep[cur] > 0 ? `${isEs ? "Clic" : "Click"} ${step} / ${maxStep[cur]}` : (isEs ? "Sin clics internos" : "Single view");
+    document.getElementById("pv-next").innerHTML = `${isEs ? "Siguiente" : "Next"}: <b>${esc(nxt !== null ? slides[nxt].dataset.title : "—")}</b>`;
+    document.getElementById("pv-script-label").textContent = isEs ? "Qué decir (guion)" : "What to say (script)";
+    document.getElementById("pv-slide-num").textContent = `${isEs ? "Lámina" : "Slide"} ${labelNum}`;
+    document.getElementById("plang").textContent = isEs ? "Guion: ES" : "Script: EN";
+    document.getElementById("paud").textContent = isEs ? "Pestaña público" : "Audience tab";
+    document.getElementById("pexit").textContent = isEs ? "Salir" : "Exit";
+
+    const cues = cuesOf(cur);
+    const activeCue = cues.length ? Math.min(step, cues.length - 1) : -1;
+    const box = document.getElementById("pv-cues");
+    if (!cues.length) {
+      box.innerHTML = `<div class="pv-cue cur"><p>${isEs ? "Sin notas para esta lámina." : "No notes for this slide."}</p></div>`;
+    } else {
+      box.innerHTML = cues.map((txt, idx) => {
+        const cls = idx === activeCue ? "cur" : idx < activeCue ? "past" : "";
+        const tag = cues.length > 1
+          ? (idx === 0 ? (isEs ? "Al entrar" : "On enter") : `${isEs ? "Clic" : "Click"} ${idx}`)
+          : (isEs ? "Lámina completa" : "Full slide");
+        const nowTag = idx === activeCue ? ` · ${isEs ? "AHORA" : "NOW"}` : "";
+        const paras = txt.split(/\n\n+/).map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+        return `<div class="pv-cue ${cls}" data-cue="${idx}"><span class="pv-cue-tag">${tag}${nowTag}</span>${paras}</div>`;
+      }).join("");
+      box.querySelectorAll(".pv-cue").forEach((el) => {
+        el.onclick = () => go(cur, Math.min(maxStep[cur], +el.dataset.cue));
+      });
+      const activeEl = box.querySelector(".pv-cue.cur");
+      if (activeEl) activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    updatePresenterClock();
+    requestAnimationFrame(fit);
+  }
+  function setPresenterMode(on) {
+    isPresenter = !!on;
+    document.body.classList.toggle("presenter", isPresenter);
+    clearInterval(pvClockTimer);
+    if (isPresenter) {
+      initPresenterUI();
+      updatePresenterContent();
+      pvClockTimer = setInterval(updatePresenterClock, 1000);
+    }
+    if (cur >= 0) history.replaceState(null, "", `${location.pathname}${isPresenter ? "?presenter" : ""}#${cur + 1}${step ? "." + step : ""}`);
+    requestAnimationFrame(fit);
+  }
+  function enterPresenterMode() {
+    if (!isPresenter) {
+      openAudienceTab();
+      setPresenterMode(true);
+    } else {
+      openAudienceTab();
+    }
+  }
+  if (isPresenter) setPresenterMode(true);
+  if (chan) {
+    chan.onmessage = (e) => {
+      const m = e.data;
+      if (!m) return;
+      if (m.type === "state" && (m.cur !== cur || m.step !== step)) go(m.cur, m.step, { remote: true });
+      else if (m.type === "hello" && cur >= 0) chan.postMessage({ type: "state", cur, step });
+    };
+  }
 
   // keyboard
   addEventListener("keydown", (e) => {
     if (e.target.matches("input,textarea")) { if (["PageDown", "PageUp"].includes(e.key)) e.target.blur(); else return; }
     const k = e.key;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && k.toLowerCase() === "p") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      enterPresenterMode();
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); closeModal(); next(); }
     else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
     else if (k === "F5") { e.preventDefault(); if (!document.fullscreenElement) document.documentElement.requestFullscreen(); } // presenter remotes send F5 / Shift+F5 for "start"
@@ -184,7 +341,7 @@
     else if (k === "Home") go(0); else if (k === "End") go(mainCount - 1);
     else if (k === "n" || k === "N") { const n = document.getElementById("notes"); if (n.classList.toggle("on")) renderNotes(); }
     else if (k === "o" || k === "O") toggleOverview();
-    else if (k === "p" || k === "P") window.open(location.pathname + "?presenter" + location.hash, "flowcv-presenter", "width=1280,height=800");
+    else if (k === "p" || k === "P") enterPresenterMode();
     else if (k === "f" || k === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
     else if (k === "b" || k === "B" || k === ".") document.getElementById("blackout").classList.toggle("on");
     else if (k === "?" || k === "h") document.getElementById("help").classList.toggle("on");
@@ -197,6 +354,6 @@
 
   addEventListener("hashchange", () => { const q = location.hash.slice(1).split("."); const i = (+q[0] || 1) - 1, st = +q[1] || 0; if (i !== cur || st !== step) go(i, st); });
   const h = location.hash.slice(1).split(".");
-  document.fonts.ready.then(() => go((+h[0] || 1) - 1, +h[1] || 0, { force: true }));
-  window.DECK = { go, next, prev, slides, maxStep };
+  document.fonts.ready.then(() => { go((+h[0] || 1) - 1, +h[1] || 0, { force: true }); chan?.postMessage({ type: "hello" }); });
+  window.DECK = { go, next, prev, slides, maxStep, enterPresenterMode, setPresenterMode };
 })();
