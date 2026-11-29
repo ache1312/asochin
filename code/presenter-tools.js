@@ -1,12 +1,14 @@
-/* Presenter tools for the audience view (load after deck.js):
-   Ctrl+L  laser pointer: the mouse cursor becomes a red dot (press again to restore the cursor).
-   Ctrl+M  rectangular 2× magnifier that follows the mouse and shows the live slide, charts and video included.
-   The lens holds a clone of the active slide inside a shadow root (so its ids never collide with the deck's);
-   every animation frame it copies the pixels of the slide's canvases and videos into the clone. */
+/* Presenter tools (load after deck.js):
+   Ctrl+L  laser pointer: red dot (synced in real time between presenter preview and audience tab).
+   Ctrl+M  rectangular 2× magnifier that follows the mouse (synced in real time to audience tab).
+   Sync uses BroadcastChannel("flowcv-deck") + localStorage fallback, and includes tool state on
+   every pointer update + hello handshake so the audience tab never misses an active tool. */
 (() => {
   const stage = document.getElementById("stage");
   if (!stage) return;
   const chan = "BroadcastChannel" in window ? new BroadcastChannel("flowcv-deck") : null;
+  const STORAGE_KEY = "flowcv-deck-tools-v1";
+  const tabId = Math.random().toString(36).slice(2);
 
   const LENS_W = 560, LENS_H = 340, BORDER = 4, ZOOM = 2; // keep in sync with .pt-lens in presenter-tools.css
   let mx = innerWidth / 2, my = innerHeight / 2, ptrVisible = true;
@@ -18,7 +20,10 @@
   dot.setAttribute("aria-hidden", "true");
   document.body.append(dot);
   let laser = false;
+  let lens = false;
+
   function notifyUI() { window.dispatchEvent(new CustomEvent("flowcv:tools", { detail: { laser, lens } })); }
+
   function stageCoordsFromScreen(x, y) {
     const r = stage.getBoundingClientRect();
     if (!r.width || !r.height) return null;
@@ -44,12 +49,22 @@
     dot.classList.toggle("pt-hidden", !vis);
     dot.style.transform = `translate(${x}px, ${y}px)`;
   }
+
+  function postToolMsg(payload) {
+    const msg = { ...payload, from: tabId, ts: Date.now() };
+    chan?.postMessage(msg);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(msg)); } catch {}
+  }
+
   function setLaser(on, remote = false) {
     laser = !!on;
     document.body.classList.toggle("pt-laser-on", laser);
     placeDot();
     notifyUI();
-    if (!remote) chan?.postMessage({ type: "tool", laser, lens });
+    if (!remote) {
+      const c = stageCoordsFromScreen(mx, my);
+      postToolMsg({ type: "tool", laser, lens, sx: c?.sx ?? 960, sy: c?.sy ?? 540, visible: c ? c.inside : false });
+    }
   }
 
   // ---------- magnifier ----------
@@ -58,7 +73,7 @@
   host.setAttribute("aria-hidden", "true");
   document.body.append(host);
   const root = host.attachShadow({ mode: "open" });
-  let lens = false, raf = 0, dirty = true, slideSrc = null, pairs = [], inner = null, frame = null, lastClone = 0;
+  let raf = 0, dirty = true, slideSrc = null, pairs = [], inner = null, frame = null, lastClone = 0;
 
   // the deck's own stylesheets, so the clone looks exactly like the slide
   function buildShell() {
@@ -73,7 +88,7 @@
       ".pt-stage .slide{display:flex}";
     root.append(st);
     frame = document.createElement("div");
-    frame.className = "pt-frame " + document.body.className; // keeps body-scoped rules (e.g. .deck-spectral #s-gap …)
+    frame.className = "pt-frame " + document.body.className.replace(/\bpresenter\b/g, "");
     inner = document.createElement("div");
     inner.className = "pt-stage";
     frame.append(inner);
@@ -82,7 +97,6 @@
 
   function activeSlide() { return stage.querySelector("section.slide.active"); }
 
-  // clone the active slide; canvases and videos are paired with drawing surfaces in the clone (same order)
   function reclone() {
     dirty = false; lastClone = performance.now();
     const src = activeSlide();
@@ -92,14 +106,11 @@
     if (!src) return;
     const c = src.cloneNode(true);
     c.querySelectorAll("aside.notes").forEach((n) => n.remove());
-    // inputs keep their live value, not the attribute
     const si = src.querySelectorAll("input, select, textarea"), ci = c.querySelectorAll("input, select, textarea");
     si.forEach((e, i) => { if (ci[i]) { ci[i].value = e.value; if ("checked" in e) ci[i].checked = e.checked; } });
-    // iframes would load a second copy of their page: leave an empty box of the same size instead
     const sf = src.querySelectorAll("iframe"), cf = c.querySelectorAll("iframe");
     cf.forEach((f, i) => { const b = document.createElement("div"); b.className = f.className; b.style.cssText = f.style.cssText;
       if (sf[i]) { b.style.width = sf[i].offsetWidth + "px"; b.style.height = sf[i].offsetHeight + "px"; } b.style.background = "#fff"; f.replaceWith(b); });
-    // videos become canvases sized like the original element (the video frame is drawn each tick)
     const sv = src.querySelectorAll("video"), cv = c.querySelectorAll("video");
     cv.forEach((v, i) => {
       const o = sv[i], k = document.createElement("canvas");
@@ -127,7 +138,7 @@
           if (d.width !== o.width || d.height !== o.height) { d.width = o.width; d.height = o.height; }
           const x = d.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, d.width, d.height); x.drawImage(o, 0, 0);
         }
-      } catch (_) { /* a tainted or detached source: skip this frame */ }
+      } catch (_) {}
     }
   }
 
@@ -145,7 +156,7 @@
     host.classList.toggle("pt-hidden", !vis);
     const S = k * ZOOM;
     host.style.transform = `translate(${x - LENS_W / 2}px, ${y - LENS_H / 2}px)`;
-    const cw = LENS_W / 2 - BORDER, ch = LENS_H / 2 - BORDER; // centre of the lens content box
+    const cw = LENS_W / 2 - BORDER, ch = LENS_H / 2 - BORDER;
     if (inner) inner.style.transform = `translate(${cw - sx * S}px, ${ch - sy * S}px) scale(${S})`;
   }
 
@@ -156,7 +167,6 @@
     raf = requestAnimationFrame(tick);
   }
 
-  // re-clone when the deck changes slide or reveals a step (class / text changes inside the stage)
   new MutationObserver(() => { if (lens) dirty = true; })
     .observe(stage, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true, characterData: true });
 
@@ -165,34 +175,53 @@
     cancelAnimationFrame(raf);
     if (lens) { dirty = true; slideSrc = null; tick(); } else { pairs = []; if (inner) inner.textContent = ""; }
     notifyUI();
-    if (!remote) chan?.postMessage({ type: "tool", laser, lens });
+    if (!remote) {
+      const c = stageCoordsFromScreen(mx, my);
+      postToolMsg({ type: "tool", laser, lens, sx: c?.sx ?? 960, sy: c?.sy ?? 540, visible: c ? c.inside : false });
+    }
   }
 
-  // ---------- cross-tab sync ----------
-  let sendRaf = 0;
+  // ---------- cross-tab sync (BroadcastChannel + localStorage fallback) ----------
+  let lastSent = 0, sendTimer = 0;
+  function sendPointerNow() {
+    sendTimer = 0;
+    lastSent = performance.now();
+    const c = stageCoordsFromScreen(mx, my);
+    if (!c) return;
+    postToolMsg({ type: "ptr", sx: c.sx, sy: c.sy, visible: c.inside, laser, lens });
+  }
   function broadcastPointer() {
-    if (!chan || (!laser && !lens) || sendRaf) return;
-    sendRaf = requestAnimationFrame(() => {
-      sendRaf = 0;
-      const c = stageCoordsFromScreen(mx, my);
-      if (!c) return;
-      chan.postMessage({ type: "ptr", sx: c.sx, sy: c.sy, visible: c.inside });
-    });
+    if (!laser && !lens) return;
+    const now = performance.now();
+    if (now - lastSent >= 16) sendPointerNow();
+    else if (!sendTimer) sendTimer = setTimeout(sendPointerNow, 16 - (now - lastSent));
   }
-  if (chan) {
-    chan.addEventListener("message", (e) => {
-      const m = e.data;
-      if (!m) return;
-      if (m.type === "tool") {
-        if (m.laser !== laser) setLaser(m.laser, true);
-        if (m.lens !== lens) setLens(m.lens, true);
-      } else if (m.type === "ptr") {
-        remotePtr = { sx: m.sx, sy: m.sy, visible: !!m.visible };
-        if (laser) placeDot();
-        if (lens) placeLens();
+  function handleIncoming(m) {
+    if (!m || m.from === tabId) return;
+    if (m.type === "hello") {
+      if (laser || lens) {
+        const c = stageCoordsFromScreen(mx, my);
+        postToolMsg({ type: "tool", laser, lens, sx: c?.sx ?? 960, sy: c?.sy ?? 540, visible: c ? c.inside : false });
       }
-    });
+      return;
+    }
+    if (m.type === "tool" || m.type === "ptr") {
+      if (typeof m.sx === "number" && typeof m.sy === "number") {
+        remotePtr = { sx: m.sx, sy: m.sy, visible: !!m.visible };
+      }
+      if (typeof m.laser === "boolean" && m.laser !== laser) setLaser(m.laser, true);
+      if (typeof m.lens === "boolean" && m.lens !== lens) setLens(m.lens, true);
+      if (laser) placeDot();
+      if (lens) placeLens();
+    }
   }
+  if (chan) chan.addEventListener("message", (e) => handleIncoming(e.data));
+  addEventListener("storage", (e) => {
+    if (e.key !== STORAGE_KEY || !e.newValue) return;
+    try { handleIncoming(JSON.parse(e.newValue)); } catch {}
+  });
+  // Announce presence so an already-active presenter immediately sends tool state
+  postToolMsg({ type: "hello" });
 
   // ---------- input ----------
   addEventListener("pointermove", (e) => {

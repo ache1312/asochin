@@ -7,7 +7,7 @@
   const stage = document.getElementById("stage");
   const FIGS = window.FIGS || {};
   let isPresenter = new URLSearchParams(location.search).has("presenter");
-  let notesLang = (() => { try { return localStorage.getItem("flowcv-presenter-lang") || "es"; } catch { return "es"; } })();
+  let notesLang = (() => { try { return localStorage.getItem("flowcv-presenter-lang") || "en"; } catch { return "en"; } })();
   const chan = "BroadcastChannel" in window ? new BroadcastChannel("flowcv-deck") : null;
   const mainCount = slides.filter((s) => +s.dataset.time > 0).length;
   const maxStep = slides.map((s) => Math.max(0, ...[...s.querySelectorAll("[data-step]")].map((e) => +e.dataset.step)));
@@ -225,6 +225,7 @@
           <span id="pv-script-label">Qué decir</span>
           <span id="pv-slide-num"></span>
         </div>
+        <div class="pv-summary" id="pv-summary"></div>
         <div class="pv-cues" id="pv-cues"></div>
       </div>`;
     p.querySelector("#pp").onclick = () => prev();
@@ -277,6 +278,13 @@
     document.getElementById("plang").textContent = isEs ? "Guion: ES" : "Script: EN";
     document.getElementById("paud").textContent = isEs ? "Pestaña público" : "Audience tab";
     document.getElementById("pexit").textContent = isEs ? "Salir" : "Exit";
+
+    const sumBox = document.getElementById("pv-summary");
+    const summaryText = window.DECK_NOTES?.[s.id]?.summary || "";
+    if (sumBox) {
+      sumBox.hidden = !summaryText;
+      if (summaryText) sumBox.innerHTML = `<b>Mensaje clave</b>${esc(summaryText)}`;
+    }
 
     const cues = cuesOf(cur);
     const activeCue = cues.length ? Math.min(step, cues.length - 1) : -1;
