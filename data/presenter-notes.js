@@ -58,10 +58,11 @@ window.DECK_NOTES = {
       "en": "Classic memory gates group distinct functional states under one label: 97% of exhausted CD8 T cells fall into EM, so explicit criteria and multidimensional analysis are needed."
     },
     "en": [
-      "Let's consider the first challenge: phenotypic complexity.\n\nHere, we have CD8 T cells from one of our renal tumor samples.\n\nUsing canonical memory markers, such as CCR7 and CD45RO, we can classify these cells into conventional memory populations.",
-      "This illustrative gating strategy uses only two of the twenty-one possible pairwise plots available in a seven-marker dataset.",
-      "However, when we examine additional markers associated with T-cell exhaustion, such as PD-1, TIM-3, and CD39, we identify 618 triple-positive cells, representing approximately twenty-one percent of the population.\n\nInterestingly, ninety-seven percent of these cells fall within the effector-memory gate.\n\nThe limitation is not that the original gates are incorrect, but that they capture only part of the phenotypic information available in our data.",
-      "And if we consider a fifty-marker panel, we have more than twelve hundred possible two-dimensional plots.\n\nThe challenge is therefore not simply generating more plots, but integrating information across multiple markers to better resolve cellular phenotypes."
+      "Let's consider the first challenge: phenotypic complexity.\n\nHere, we have T cells from one of our renal tumor samples across seven markers, generating twenty-one possible pairwise plots.",
+      "This illustrative gating strategy uses only two of those twenty-one pairwise plots: CD4 versus CD8 to select CD8 T cells, and canonical memory markers such as CCR7 and CD45RO to classify these cells into conventional memory populations.",
+      "However, when we examine additional markers associated with T-cell exhaustion, such as PD-1, TIM-3, and CD39, approximately twenty-one percent of the CD8 T cells are triple-positive.\n\nInterestingly, ninety-seven percent of these cells fall within the effector-memory gate.\n\nThe limitation is not that the original gates are incorrect, but that they capture only part of the phenotypic information available in our data.",
+      "And if we consider a fifty-marker panel, we have more than twelve hundred possible two-dimensional plots.",
+      "The challenge is therefore not simply generating more plots, but integrating information across multiple markers to better resolve cellular phenotypes."
     ],
     "es": [
       "Aquí tenemos seis mil células T de nuestro estudio renal y siete de sus diecisiete marcadores. Juntos generan veintiún gráficos 2D posibles.",
