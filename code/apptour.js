@@ -350,7 +350,7 @@
     chapters: [
       [
         { img: "thesis/gt-00-canvas.jpg", cam: [800, 500, 1], ring: null, cur: null, cap: "<b>Patient 5 tumor</b>: 11,502 T cells from the processed kidney-study files.", hold: 1600 },
-        { cam: [1160, 590, 1.5], cur: [1212, 623], hold: 1200 },
+        { cam: [1216, 592, 1.5], cur: [1265, 608], hold: 1200 },
         { tap: true, hold: 400 },
         { img: "thesis/gt-01-studio.jpg", cam: [800, 500, 1], cur: null, hold: 1200 },
         { cam: [640, 440, 1.25], cap: "<b>11,502 cells = 100%</b> of this analysis." },
