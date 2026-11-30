@@ -40,8 +40,8 @@ window.DECK_NOTES = {
     "en": [
       "Spectral flow cytometry addresses this acquisition challenge by changing how fluorescence is measured.\n\nInstead of relying on selected emission bands, it captures fluorescence across a broad range of wavelengths.\n\nHere, we have a single T cell isolated from a renal tumor, with its fluorescence spectrum measured across sixty-four detectors.",
       "Using single-stained controls, we obtain reference spectra for each fluorophore included in our panel.",
-      "Through spectral unmixing, we estimate the contribution of each fluorophore to the measured signal.\n\nThese individual fluorescence intensities allow us to characterize the phenotype of the cell based on its marker expression.",
-      "This approach allows us to measure more markers simultaneously and account for autofluorescence as an additional reference signal.",
+      "Through spectral unmixing, we separate overlapping emission signatures and estimate the exact contribution of each fluorophore to the measured signal.\n\nThose unmixed intensities are what let us resolve the cell phenotype from its marker expression.",
+      "This approach allows us to measure many more markers in a single tube and include autofluorescence as an additional reference signal.\n\nFlowCV works for conventional flow cytometry as well, but today we will focus on spectral cytometry.",
       "But by expanding what we can measure, we also expand what we need to interpret.\n\nFrom an analytical perspective, we identify three major challenges: phenotypic complexity, data reuse, and method integration."
     ],
     "es": [
@@ -81,7 +81,7 @@ window.DECK_NOTES = {
       "Phenotypic complexity is only one dimension of the problem.\n\nA second challenge emerges when we consider how much cytometry data a laboratory accumulates over time. Even under relatively modest conditions, a laboratory can accumulate thousands of FCS files and hundreds of millions of cellular measurements.",
       "Those raw FCS files preserve the fluorescence measurements, but reproducing even a basic separation requires the scaling, gates, and population names—the analytical context that turns raw events into annotated populations.",
       "This accumulation also creates practical challenges related to data storage.\n\nFor example, FlowRepository recently reported a temporary suspension of new experiment submissions due to storage limitations.",
-      "But these accumulated datasets also represent an important scientific opportunity.\n\nThe 10,000 Immunomes Project is a particularly interesting example. By integrating and reanalyzing previously published datasets, the authors established reference profiles of the human immune system across different demographic groups, without performing a new experiment.\n\nThe scientific value of these datasets therefore extends far beyond the original experiment. Realizing that value requires preserving not only the original data, but also the analytical context."
+      "But these accumulated datasets also represent an important scientific opportunity.\n\nThe 10,000 Immunomes Project reanalyzed published datasets across millions of cells with no new experiment. Realizing that value at scale requires preserving .fcs files, .wsp workspaces, and the full analytical context."
     ],
     "es": [
       "Guardar archivos FCS conserva las mediciones crudas, pero mirar estas seis mil células solas no muestra cómo se definieron las poblaciones.",
@@ -96,10 +96,10 @@ window.DECK_NOTES = {
       "en": "Splitting analysis across separate tools breaks the direct link between the final figure and the analytical decisions behind it."
     },
     "en": [
-      "Preserving that analytical context becomes particularly challenging when a single experiment is analyzed across multiple software environments.\n\nA typical cytometry workflow includes signal processing, gating, high-dimensional exploration, statistical analysis, and figure generation.\n\nIn our original study, for example, we used SpectroFlo for spectral unmixing, FlowJo for gating, and OMIQ for dimensionality reduction and clustering.",
+      "Preserving that analytical context becomes particularly challenging when one experiment spans multiple commercial tools.\n\nIn our original study, we used SpectroFlo for unmixing, FlowJo for gating, and OMIQ for UMAP and FlowSOM—meaning a lab ends up paying for two or three separate commercial licenses every year.",
       "Alternatively, these analytical steps can be performed using open-source tools.\n\nSeveral excellent methods are available for signal processing, gating, dimensionality reduction, and clustering.\n\nHowever, many of these tools require programming and operate within separate software environments.",
-      "Statistical analysis and figure generation often require yet another environment, involving additional exports and imports.\n\nEach transfer introduces the need to preserve sample identities, population definitions, parameters, and other analytical metadata.",
-      "This is the motivation behind FlowCV.\n\nRather than developing another isolated analytical method, our goal was to connect these different stages within a single graphical environment.\n\nFrom spectral unmixing to gating, clustering, and figure generation, each analytical step remains connected to the data and decisions that generated it."
+      "And on top of that, statistical analysis and publication figures usually require yet another paid tool like GraphPad Prism—or Excel, matplotlib, or ggplot2—forcing extra exports and imports that break traceability.",
+      "This is the motivation behind FlowCV.\n\nIn one open graphical workflow—free for academia—we connect .fcs and .wsp import, spectral unmixing, gating, clustering, statistics, and linked publication figures."
     ],
     "es": [
       "En nuestro estudio original de carcinoma renal, el flujo comercial usó tres programas distintos: SpectroFlo para unmixing, FlowJo para gating y OMIQ para UMAP y FlowSOM. Cada transferencia entre programas exige mantener consistentes los archivos, metadatos y etiquetas de población.",
@@ -130,7 +130,7 @@ window.DECK_NOTES = {
       "en": "All 12 FCS files are loaded into one dataset, marker names are verified, and everything stays linked to a persistent workspace."
     },
     "en": [
-      "We begin the reanalysis by importing the twelve raw FCS files into FlowCV.",
+      "We begin the reanalysis by importing the twelve raw FCS files into FlowCV—and FlowCV also imports FlowJo .wsp workspaces and scales to large multi-file cohorts.",
       "First, we upload the twelve paired blood and tumor FCS files from our six patients, preserving the paired structure of the experiment.",
       "Next, we inspect the available channels and their corresponding marker names directly within the platform.",
       "Finally, the dataset is linked to an analysis workspace, where the experimental information, markers, metadata, and workflow stay connected together. Next, we build the analysis."

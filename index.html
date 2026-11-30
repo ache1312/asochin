@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261129-keymsg">
+<link rel="stylesheet" href="code/deck.css?v=20261130-v2">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -58,7 +58,7 @@
 
 <section class="slide act1" id="s-spec" data-time="60" data-title="Spectral cytometry expands panels and shifts the bottleneck">
   <h1>Spectral cytometry expands panels <em>and shifts the bottleneck</em></h1>
-  <p class="say"><span data-at="0">A <b>T cell from a renal tumor</b>: <b>64 detectors</b> sample its fluorescence spectrum.</span><span data-at="1"><b>Single-stain controls</b> provide <b>18 reference spectra</b> for this demonstration.</span><span data-at="2"><b>Unmixing estimates fluorophore contributions.</b> Marker expression then supports the cell’s phenotypic annotation.</span><span data-at="3"><b>Reference controls</b> support signal separation. The output is an estimated intensity for each fluorophore.</span><span data-at="4">The analysis must address <b>phenotypic complexity, data reuse and method integration</b>.</span></p>
+  <p class="say"><span data-at="0">A <b>T cell from a renal tumor</b>: <b>64 detectors</b> capture its full fluorescence spectrum.</span><span data-at="1"><b>Single-stain controls</b> provide <b>18 reference signatures</b> for this panel.</span><span data-at="2"><b>Spectral unmixing</b> separates overlapping signals into one intensity per fluorophore.</span><span data-at="3"><b>More markers in one tube</b> (including autofluorescence): FlowCV supports conventional panels too; here we focus on spectral.</span><span data-at="4">The bottleneck shifts from acquisition to analysis: <b>phenotypic complexity, data reuse and method integration</b>.</span></p>
   <div class="body" style="gap:36px;margin-top:22px;align-items:flex-start">
     <div class="col" style="width:1080px;gap:20px">
       <div class="card" style="padding:0;overflow:hidden">
@@ -66,9 +66,9 @@
       </div>
       <div class="what-bottom">
         <div class="vs one" data-step="3">
-          <div class="vc sp"><div class="vh">Spectral flow cytometry<small>64 detectors in the acquisition shown</small></div>
-            <div class="pc"><div><div class="pro">More markers measured in one tube</div><div class="pro">Autofluorescence included as a reference signal</div></div>
-            <div><div class="con">Reference controls must represent the measured signals</div><div class="con">More dimensions to interpret jointly</div></div></div></div>
+          <div class="vc sp"><div class="vh">Spectral flow cytometry<small>64 detectors · FlowCV handles conventional panels too, here we focus on spectral</small></div>
+            <div class="pc"><div><div class="pro">Unmixing resolves full emission signatures</div><div class="pro">More markers + autofluorescence as a reference</div></div>
+            <div><div class="con">Single-stain controls must match the panel</div><div class="con">More dimensions to interpret jointly</div></div></div></div>
         </div>
         <div class="problem" data-step="4">
           <div class="ph">Three analytical challenges</div>
@@ -132,7 +132,7 @@
         </div>
       </div>
       <div class="fact" data-step="2"><b>Data accumulation also creates storage constraints</b><span>FlowRepository reported a temporary suspension of new experiments due to storage limits (notice accessed 26 Oct 2026).</span></div>
-      <div class="fact" data-step="3" style="border-color:var(--blue)"><b>Reanalysis: the 10,000 Immunomes project</b><span>Studies already published in ImmPort, reanalyzed together: reference values for the human immune system by age, sex and ancestry, with no new experiment. <b class="in" style="color:var(--ink)">Reuse requires documented methods and analytical context.</b></span></div>
+      <div class="fact" data-step="3" style="border-color:var(--blue)"><b>Reanalysis at scale: the 10,000 Immunomes project</b><span>Studies already published in ImmPort, reanalyzed together across millions of cells with no new experiment. <b class="in" style="color:var(--ink)">Reuse requires preserving .fcs, .wsp and analytical context.</b></span></div>
     </div>
   </div>
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).<br>10,000 Immunomes: Zalocusky et al., <em>Cell Rep</em> 2018 · FlowRepository (26 Oct 2026).</span><span class="num"></span></div>
@@ -145,20 +145,20 @@
   <div class="body" style="flex-direction:column;gap:16px;margin-top:30px">
     <div class="routes">
       <div class="rh"></div><div class="rh">Signal<small>compensation · unmixing</small></div><div class="rh">Gating</div><div class="rh">Exploration<small>UMAP · clustering</small></div><div class="rh">Statistics and plots</div>
-      <div class="rn">Original study<small>commercial software workflow</small></div>
-      <div class="rb paid">SpectroFlo<small>Cytek · unmixing</small></div>
-      <div class="rb paid">FlowJo<small>BD · gates</small></div>
-      <div class="rb paid">OMIQ<small>Dotmatics · UMAP, FlowSOM</small></div>
+      <div class="rn">Original study<small>2–3 paid licenses / lab</small></div>
+      <div class="rb paid">SpectroFlo<small>Cytek · unmixing</small><span class="price inc">$ bundled w/ Aurora</span></div>
+      <div class="rb paid">FlowJo<small>BD · gates</small><span class="price">~$1,000–2,000 / yr</span></div>
+      <div class="rb paid">OMIQ<small>Dotmatics · UMAP, FlowSOM</small><span class="price">~$1,500–3,000 / yr</span></div>
       <div class="rn" data-step="1">Open-source example<small>one possible tool combination</small></div>
       <div class="rb gui" data-step="1">Honeychrome<small>or AutoSpectral · unmixing</small></div>
       <div class="rb code" data-step="1">flowCore · FlowKit<small>R / Python code · gates</small></div>
       <div class="rb code" data-step="1">CATALYST · FlowSOM<small>R code · UMAP, clusters</small></div>
-      <div class="rexit" data-step="2"><span class="k">Statistics and figures in a separate tool</span><b>GraphPad Prism</b><b>Excel</b><b>matplotlib · ggplot2</b><small>export a table of counts → re-import → test and plot</small></div>
-      <div class="rn fc" data-step="3">FlowCV<small>open · free for academia</small></div>
-      <div class="rb flowcv" data-step="3">open graphical workflow: unmixing → gates → clustering → linked figures, with dependency tracking</div>
+      <div class="rexit" data-step="2"><span class="k">Statistics &amp; figures in another tool</span><b>GraphPad Prism <span class="price-sm">~$300–500/yr</span></b><b>Excel · matplotlib · ggplot2</b><small>export count tables → re-import → test and plot</small></div>
+      <div class="rn fc" data-step="3">FlowCV<small>open · $0 for academia</small></div>
+      <div class="rb flowcv" data-step="3">one open workflow: .fcs &amp; .wsp → unmixing → gates → clustering → linked figures &amp; stats</div>
     </div>
     <div class="route-legend">
-      <span class="tag paid">paid license</span><span class="tag code">requires code</span><span class="tag gui">graphical interface</span>
+      <span class="tag paid">$ paid license</span><span class="tag code">requires code</span><span class="tag gui">graphical interface</span>
       <span class="tag hopk">⇢ transfers require consistent data and metadata</span>
     </div>
   </div>
@@ -210,7 +210,7 @@
         <video src="assets/video/workflow-start-thesis-en.mp4?v=20261120-synced-cues" poster="assets/video/workflow-start-thesis-en-poster.jpg" muted playsinline preload="auto"></video><div class="play"></div></div>
     </div>
     <div class="col grow chaps tour-side">
-      <div class="chap"><b>1</b><div><h3>Paired samples</h3><p>12 raw FCS files: blood and tumor from 6 patients.</p></div></div>
+      <div class="chap"><b>1</b><div><h3>Paired samples · .fcs &amp; .wsp</h3><p>12 raw FCS files (plus FlowJo .wsp import) — scales to large cohorts.</p></div></div>
       <div class="chap"><b>2</b><div><h3>Marker information</h3><p>Import the files and inspect their channels and markers.</p></div></div>
       <div class="chap"><b>3</b><div><h3>Analysis workspace</h3><p>Link the dataset to a saved workflow.</p></div></div>
       <p class="tour-bridge" data-step="3">Next: build the analysis.</p>
@@ -605,7 +605,7 @@ window.PRESENTER = {
 <script src="data/data.js"></script>
 <script src="data/rcc.js"></script>
 <script src="data/spectral.js"></script>
-<script src="data/spectral-rcc.js"></script>
+<script src="data/spectral-rcc.js?v=20261130-v2"></script>
 <script src="data/rcc-dims.js"></script>
 <script src="data/cd8-figure-markers.js?v=20261120-polish"></script>
 <script src="code/figure-assistant-demo.js?v=20261130-ai"></script>
@@ -623,7 +623,7 @@ window.PRESENTER = {
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>
 <script src="code/apptour.js?v=20261130-raw"></script>
-<script src="data/presenter-notes.js?v=20261130-raw"></script>
+<script src="data/presenter-notes.js?v=20261130-v2"></script>
 <script src="code/deck.js?v=20261129-keymsg"></script>
 <script src="code/presenter-tools.js?v=20261129-final"></script>
 </body>

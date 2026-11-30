@@ -844,7 +844,11 @@ p .saved { margin: 0 8px 0 0; }
 .routes .rn.fc { color: var(--blue); }
 .routes .rb { position: relative; border-radius: 14px; padding: 14px 18px; font-size: 27px; font-weight: 700; display: flex; flex-direction: column; justify-content: center; line-height: 1.15; border: 2px solid transparent; }
 .routes .rb small { font-size: 18px; font-weight: 400; color: var(--ink-2); margin-top: 6px; }
-.routes .rb.paid { background: repeating-linear-gradient(135deg, #eef2f7 0 10px, #e2e8f0 10px 20px); border-color: #cbd5e1; }
+.routes .rb.paid { background: repeating-linear-gradient(135deg, #ecfdf3 0 10px, #dcfce7 10px 20px); border-color: #4ade80; color: #14532d; }
+.routes .rb.paid small { color: #166534; }
+.routes .rb .price { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 6px; background: #15803d; color: #fff; font-size: 16px; font-weight: 700; width: fit-content; letter-spacing: .01em; }
+.routes .rb .price.inc { background: #166534; opacity: .85; }
+.routes .rexit .price-sm { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: #15803d; color: #fff; font-size: 15px; font-weight: 700; vertical-align: middle; }
 .routes .rb.code { background: #fff; border: 2px dashed #94a3b8; font-family: 'Liberation Mono', monospace; font-size: 23px; }
 .routes .rb.code small { font-family: 'Source Sans 3', sans-serif; }
 .routes .rb.gui { background: #fde9c8; border-color: #f0d9b0; }
@@ -858,7 +862,7 @@ p .saved { margin: 0 8px 0 0; }
 .routes .rexit b { font-size: 29px; line-height: 1.15; }
 .routes .rexit small { font-size: 18px; color: var(--ink-2); margin-top: 6px; line-height: 1.25; }
 .route-legend { display: flex; gap: 22px; align-items: center; margin-top: 10px; }
-.route-legend .tag.paid { background: repeating-linear-gradient(135deg, #eef2f7 0 8px, #e2e8f0 8px 16px); }
+.route-legend .tag.paid { background: #dcfce7; border: 1.5px solid #4ade80; color: #166534; font-weight: 700; }
 .route-legend .tag.code { background: #fff; border: 2px dashed #94a3b8; }
 .route-legend .tag.gui { background: #fde9c8; color: #8a5a12; }
 .route-legend .tag.hopk { background: #fdecec; color: var(--bad); }
