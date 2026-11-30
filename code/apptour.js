@@ -349,7 +349,7 @@
     on: [-1, 0, 0, 1, 1, 2, 2, 3, 3],
     chapters: [
       [
-        { img: "thesis/gt-00-canvas.jpg", cam: [800, 500, 1], ring: null, cur: null, cap: "<b>Patient 5 tumor</b>: 11,502 T cells from the processed kidney-study files.", hold: 1600 },
+        { img: "thesis/gt-00-canvas.jpg", cam: [800, 500, 1], ring: null, cur: null, cap: "<b>Patient 5 tumor</b>: 11,502 T cells from the kidney-study files.", hold: 1600 },
         { cam: [1216, 592, 1.5], cur: [1265, 608], hold: 1200 },
         { tap: true, hold: 400 },
         { img: "thesis/gt-01-studio.jpg", cam: [800, 500, 1], cur: null, hold: 1200 },

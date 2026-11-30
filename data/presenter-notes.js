@@ -130,13 +130,13 @@ window.DECK_NOTES = {
       "en": "All 12 FCS files are loaded into one dataset, marker names are verified, and everything stays linked to a persistent workspace."
     },
     "en": [
-      "We begin the reanalysis by importing the twelve processed FCS files into FlowCV.",
+      "We begin the reanalysis by importing the twelve raw FCS files into FlowCV.",
       "First, we upload the twelve paired blood and tumor FCS files from our six patients, preserving the paired structure of the experiment.",
       "Next, we inspect the available channels and their corresponding marker names directly within the platform.",
       "Finally, the dataset is linked to an analysis workspace, where the experimental information, markers, metadata, and workflow stay connected together. Next, we build the analysis."
     ],
     "es": [
-      "Para esta demostración importamos doce archivos FCS reconstruidos desde los datos procesados del estudio. Representan los pares anonimizados de sangre y tumor de P1 a P6, no los archivos crudos del citómetro.",
+      "Para esta demostración importamos los doce archivos FCS crudos del estudio, correspondientes a los pares de sangre y tumor de P1 a P6.",
       "Primero subimos los doce archivos pareados a un solo dataset.",
       "Luego nombramos el dataset y verificamos los canales y nombres de marcadores leídos directamente desde los encabezados FCS. Esto asegura nombres consistentes en todas las muestras antes de correr cualquier análisis.",
       "Finalmente conectamos el dataset a un workspace guardado. Desde aquí, los archivos, metadatos y pasos analíticos permanecen unidos. Ahora construyamos el flujo de trabajo."
