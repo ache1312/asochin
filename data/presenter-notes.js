@@ -6,7 +6,7 @@ window.DECK_NOTES = {
       "en": "FlowCV runs multiparameter flow cytometry analysis end to end and keeps every step in one place."
     },
     "en": [
-      "Thank you. Today I'm going to show you FlowCV, a platform we've been developing to run multiparameter cytometry analyses from start to finish—and keep every step of the process in one place."
+      "Good afternoon, everyone.\n\nToday, I would like to introduce FlowCV, a free software platform we have been developing to integrate the analysis of multiparameter cytometry data."
     ],
     "es": [
       "Soy Sergio Hernández. Hoy presentaré FlowCV, una plataforma abierta para el análisis integrado de citometría de flujo de alta dimensión. Les mostraré cómo conectamos los datos, las decisiones analíticas y la interpretación biológica en un solo flujo de trabajo."
@@ -18,11 +18,11 @@ window.DECK_NOTES = {
       "en": "Pairwise marker inspection scales combinatorially (7 markers yield 21 plots), and conventional cytometry hits a ceiling around 20–30 markers."
     },
     "en": [
-      "In a classic two-marker setup—say, CD4 and CD8—each cell maps to a single point in a two-dimensional plot.",
-      "Thousands of events resolve into discrete populations,",
-      "and a single manual gate isolates our CD4 T cells.",
-      "Scale that up to just seven markers, and we already face twenty-one pairwise plots.",
-      "Conventional systems assign one detector per fluorophore and hit a practical ceiling around twenty to thirty markers. Capturing the full emission spectrum opens the door to larger panels—and a much higher-dimensional space to explore."
+      "To understand the analytical challenges of multiparameter cytometry, let's start with a simple example.\n\nIn a classic two-marker setup—say, CD4 and CD8—each cell is represented as a single point in a two-dimensional plot.",
+      "Across thousands of events, several cellular populations emerge.",
+      "A simple manual gate then allows us to select a population of interest.",
+      "But as we add more markers to better characterize these cells, the analytical complexity grows rapidly. With just seven markers, we already have twenty-one possible pairwise plots.",
+      "However, increasing the number of markers is not only an analytical challenge—it's also a technical one.\n\nIn conventional flow cytometry, fluorescence is measured within predefined wavelength bands, and spectral overlap becomes increasingly challenging as panels expand.\n\nCompensation allows us to account for fluorescence spillover, but spectral overlap remains an important constraint in panel design."
     ],
     "es": [
       "Partamos con un ejemplo familiar de citometría de flujo convencional. Cada punto representa las mediciones de fluorescencia de una célula. Aquí estamos mirando CD4 y CD8.",
@@ -38,11 +38,11 @@ window.DECK_NOTES = {
       "en": "Spectral unmixing enables larger panels and shifts the bottleneck from acquisition to analysis, creating three challenges: phenotypic complexity, reuse, and integration."
     },
     "en": [
-      "Here is a real T cell from our clear cell renal carcinoma study, measured simultaneously across sixty-four detectors.",
-      "Single-stain controls provide eighteen reference spectra for this panel: seventeen markers plus the viability dye.",
-      "Spectral unmixing estimates the contribution of each fluorophore. Biological interpretation comes afterward. Coexpression of CD8, PD-1, TIM-3 and CD39 supports the exhaustion phenotype defined in the study, while unmixing only provides fluorescence intensities.",
-      "With accurate reference controls, including autofluorescence, we can measure many more markers in a single tube. The main limitation is no longer acquisition; it is data analysis.",
-      "This creates three main challenges: phenotypic complexity, data reuse, and method integration. Let's look at the first challenge using our renal carcinoma T cells."
+      "Spectral flow cytometry addresses this acquisition challenge by changing how fluorescence is measured.\n\nInstead of relying on selected emission bands, it captures fluorescence across a broad range of wavelengths.\n\nHere, we have a single T cell isolated from a renal tumor, with its fluorescence spectrum measured across sixty-four detectors.",
+      "Using single-stained controls, we obtain reference spectra for each fluorophore included in our panel.",
+      "Through spectral unmixing, we estimate the contribution of each fluorophore to the measured signal.\n\nThese individual fluorescence intensities allow us to characterize the phenotype of the cell based on its marker expression.",
+      "This approach allows us to measure more markers simultaneously and account for autofluorescence as an additional reference signal.",
+      "But by expanding what we can measure, we also expand what we need to interpret.\n\nFrom an analytical perspective, we identify three major challenges: phenotypic complexity, data reuse, and method integration."
     ],
     "es": [
       "Aquí hay una célula T real de nuestro estudio de carcinoma renal de células claras, medida simultáneamente en sesenta y cuatro detectores.",
@@ -58,11 +58,10 @@ window.DECK_NOTES = {
       "en": "Classic memory gates group distinct functional states under one label: 97% of exhausted CD8 T cells fall into EM, so explicit criteria and multidimensional analysis are needed."
     },
     "en": [
-      "Here we have six thousand T cells from our renal study and seven of its seventeen markers. Together, they generate twenty-one possible 2D plots.",
-      "A standard memory strategy uses only two of them: CD4 versus CD8 to select CD8 T cells, and CCR7 versus CD45RO to define naive and memory subsets.",
-      "Among these CD8 T cells, six hundred and eighteen meet the exhaustion definition of the study: PD-1, TIM-3 and CD39 positive. Five hundred and ninety-nine, or ninety-seven percent, fall inside the effector-memory quadrant. Of course, if you look for exhaustion, you open additional markers. The point is that standard memory gates group different functional states under one label, so key phenotypes stay hidden unless you know which plots to check.",
-      "With fifty markers, spectral panels generate one thousand two hundred and twenty-five possible 2D plots.",
-      "So we need explicit gating criteria complemented by multidimensional analysis. That is the first challenge. The second challenge appears when we try to reuse data later."
+      "Let's consider the first challenge: phenotypic complexity.\n\nHere, we have CD8 T cells from one of our renal tumor samples.\n\nUsing canonical memory markers, such as CCR7 and CD45RO, we can classify these cells into conventional memory populations.",
+      "This illustrative gating strategy uses only two of the twenty-one possible pairwise plots available in a seven-marker dataset.",
+      "However, when we examine additional markers associated with T-cell exhaustion, such as PD-1, TIM-3, and CD39, we identify 618 triple-positive cells, representing approximately twenty-one percent of the population.\n\nInterestingly, ninety-seven percent of these cells fall within the effector-memory gate.\n\nThe limitation is not that the original gates are incorrect, but that they capture only part of the phenotypic information available in our data.",
+      "And if we consider a fifty-marker panel, we have more than twelve hundred possible two-dimensional plots.\n\nThe challenge is therefore not simply generating more plots, but integrating information across multiple markers to better resolve cellular phenotypes."
     ],
     "es": [
       "Aquí tenemos seis mil células T de nuestro estudio renal y siete de sus diecisiete marcadores. Juntos generan veintiún gráficos 2D posibles.",
@@ -78,10 +77,10 @@ window.DECK_NOTES = {
       "en": "FCS files store measurements but not analytical decisions, so reusing data requires preserving that context alongside the files."
     },
     "en": [
-      "Saving FCS files preserves the raw measurements, but looking at these six thousand cells alone does not show how populations were defined.",
-      "Reproducing even a basic CD4 and CD8 separation requires the scaling transformation, cofactors, gate limits and annotations. An FCS file does not save all of those decisions, while an active lab easily accumulates tens of thousands of files over ten years.",
-      "Public storage also has limits. In October, FlowRepository temporarily suspended new experiment uploads due to storage capacity.",
-      "Projects like 10,000 Immunomes show the value of reanalyzing published data, but reuse requires preserving the analytical context together with the files. Next is the third challenge: fragmented tools."
+      "Phenotypic complexity is only one dimension of the problem.\n\nA second challenge emerges when we consider how much cytometry data a laboratory accumulates over time.",
+      "Here, we can estimate the number of FCS files and cellular events generated by a laboratory based on its experimental activity.\n\nEven under relatively modest conditions, a laboratory can accumulate thousands of files and hundreds of millions of cellular measurements.",
+      "This accumulation also creates practical challenges related to data storage.\n\nFor example, FlowRepository recently reported a temporary suspension of new experiment submissions due to storage limitations.",
+      "But these accumulated datasets also represent an important scientific opportunity.\n\nThe 10,000 Immunomes Project is a particularly interesting example.\n\nBy integrating and reanalyzing previously published datasets, the authors established reference profiles of the human immune system across different demographic groups, without performing a new experiment.\n\nThe scientific value of these datasets therefore extends far beyond the original experiment.\n\nBut realizing that value requires preserving not only the original data, but also the analytical context."
     ],
     "es": [
       "Guardar archivos FCS conserva las mediciones crudas, pero mirar estas seis mil células solas no muestra cómo se definieron las poblaciones.",
@@ -96,10 +95,10 @@ window.DECK_NOTES = {
       "en": "Splitting analysis across separate tools breaks the direct link between the final figure and the analytical decisions behind it."
     },
     "en": [
-      "In our original renal carcinoma study, the commercial workflow used three separate programs: SpectroFlo for unmixing, FlowJo for gating, and OMIQ for UMAP and FlowSOM. Every transfer between programs requires keeping files, metadata and population labels consistent.",
-      "Open-source tools like Honeychrome, flowCore, CATALYST and FlowSOM are transparent and free. However, combining them requires programming skills and constant maintenance to keep the pipeline working.",
-      "In both cases, count tables are usually exported to GraphPad Prism, Excel, ggplot2 or matplotlib for statistics and figures. At that step, we lose the direct link between the final figure and the original gating or clustering decisions.",
-      "FlowCV integrates all of these stages in one open graphical workflow, from unmixing and gating to clustering, paired statistics and publication figures. Let me introduce the renal carcinoma cohort we used to test this approach."
+      "Preserving that analytical context becomes particularly challenging when a single experiment is analyzed across multiple software environments.\n\nA typical cytometry workflow includes signal processing, gating, high-dimensional exploration, statistical analysis, and figure generation.\n\nIn our original study, for example, we used SpectroFlo for spectral unmixing, FlowJo for gating, and OMIQ for dimensionality reduction and clustering.",
+      "Alternatively, these analytical steps can be performed using open-source tools.\n\nSeveral excellent methods are available for signal processing, gating, dimensionality reduction, and clustering.\n\nHowever, many of these tools require programming and operate within separate software environments.",
+      "Statistical analysis and figure generation often require yet another environment, involving additional exports and imports.\n\nEach transfer introduces the need to preserve sample identities, population definitions, parameters, and other analytical metadata.",
+      "This is the motivation behind FlowCV.\n\nRather than developing another isolated analytical method, our goal was to connect these different stages within a single graphical environment.\n\nFrom spectral unmixing to gating, clustering, and figure generation, each analytical step remains connected to the data and decisions that generated it."
     ],
     "es": [
       "En nuestro estudio original de carcinoma renal, el flujo comercial usó tres programas distintos: SpectroFlo para unmixing, FlowJo para gating y OMIQ para UMAP y FlowSOM. Cada transferencia entre programas exige mantener consistentes los archivos, metadatos y etiquetas de población.",
@@ -114,9 +113,9 @@ window.DECK_NOTES = {
       "en": "The test case is 6 untreated ccRCC patients with paired blood and tumor (12 samples, 138k T cells, 17 markers), with the patient as the biological unit."
     },
     "en": [
-      "Our cohort includes six untreated patients with clear cell renal carcinoma operated at Hospital Barros Luco Trudeau. Each contributed paired blood and tumor: twelve samples and one hundred and thirty-eight thousand T cells, with the patient as the biological unit.",
-      "Seventeen markers cover lineage, memory, tissue residence, exhaustion, regulation, cytotoxicity, proliferation and migration across T-cell subsets, not coexpression in one cell.",
-      "In the original study, the panel was acquired on a Cytek Aurora and analyzed with SpectroFlo, FlowJo and OMIQ, identifying twenty-three clusters. Now let's see the reanalysis in FlowCV, starting with data import."
+      "To evaluate this approach in a real biological setting, we revisited a spectral cytometry dataset from our study of T-cell heterogeneity in clear cell renal cell carcinoma.\n\nThe study includes six untreated patients, each contributing a peripheral blood sample and a tumor sample collected at surgery.\n\nThis gives us twelve paired samples and approximately 138,000 T cells.",
+      "Our seventeen-marker panel was designed to characterize different aspects of T-cell biology, including lineage, memory, tissue residency, exhaustion, regulation, cytotoxicity, and proliferation.\n\nThis combination allows us to explore cellular phenotypes beyond conventional lineage and memory classifications.",
+      "In the original study, the samples were processed and acquired using a Cytek Aurora spectral cytometer.\n\nThe data were then analyzed using SpectroFlo, FlowJo, and OMIQ, resulting in twenty-three annotated T-cell clusters.\n\nThis dataset provides an opportunity to evaluate whether an integrated analytical environment can recover the biological patterns identified in our original analysis."
     ],
     "es": [
       "Nuestra cohorte incluye seis pacientes sin tratamiento con carcinoma renal de células claras operados en el Hospital Barros Luco Trudeau. Cada uno aportó sangre y tumor pareados: doce muestras y ciento treinta y ocho mil células T, con el paciente como unidad biológica.",
@@ -130,10 +129,7 @@ window.DECK_NOTES = {
       "en": "All 12 FCS files are loaded into one dataset, marker names are verified, and everything stays linked to a persistent workspace."
     },
     "en": [
-      "For this demonstration, we import twelve FCS files reconstructed from the processed study data. They represent the anonymized blood and tumor pairs from P1 to P6, not the raw cytometer files.",
-      "First, we upload all twelve paired files into one dataset.",
-      "Next, we name the dataset and verify the channels and marker names read directly from the FCS headers. This ensures consistent marker naming across all samples before running any analysis.",
-      "Finally, we connect the dataset to a saved workspace. From here on, the files, metadata and analytical steps stay linked together. Next, let's build the workflow."
+      "We begin the reanalysis by importing the twelve processed FCS files into FlowCV.\n\nDuring the video\n\nThe files are organized according to their patient identity and tissue of origin, preserving the paired structure of the experiment.\n\nWe can inspect the available channels and their corresponding markers directly within the platform.\n\nThe dataset is then associated with an analysis workspace, where the experimental information and the analytical workflow are maintained together.\n\nThis organization preserves the relationship between samples, markers, metadata, and the subsequent analysis."
     ],
     "es": [
       "Para esta demostración importamos doce archivos FCS reconstruidos desde los datos procesados del estudio. Representan los pares anonimizados de sangre y tumor de P1 a P6, no los archivos crudos del citómetro.",
@@ -148,9 +144,7 @@ window.DECK_NOTES = {
       "en": "The workflow is an explicit graph: each module records its method, parameters, and input."
     },
     "en": [
-      "On the FlowCV canvas, we build an explicit workflow where every module records its method, its parameters and its input. Here we start by adding arcsinh scaling.",
-      "Next, we connect batch correction, choosing among methods like MNN, CyCombine or Harmony, followed by UMAP. Of course, applying batch correction should always be justified by the experimental design, so real biological differences between blood and tumor are not reduced.",
-      "FlowSOM clustering, population review and figure composition complete the workflow. Here we see the saved configuration before execution, ready to be reviewed or reused. Before looking at the multidimensional results, let's see how FlowCV handles classical hierarchical gating."
+      "Once the dataset is organized, we can define how those data will be analyzed.\n\nFlowCV represents the analysis as a connected graphical workflow.\n\nDuring the video\n\nEach module corresponds to a specific analytical method, and the connections define how information moves between modules.\n\nFor example, a scaling module can provide its output to a dimensionality reduction or clustering method.\n\nThe parameters associated with each method are recorded within the workflow.\n\nThis includes signal processing, scaling, batch correction, dimensionality reduction, and clustering.\n\nDifferent configurations can be saved, reviewed, shared, or executed again.\n\nThe workflow therefore becomes an explicit record of the analytical decisions underlying our results."
     ],
     "es": [
       "En el lienzo de FlowCV construimos un flujo explícito donde cada módulo registra su método, sus parámetros y su entrada. Aquí partimos agregando el módulo de unmixing espectral —cuando trabajamos desde archivos crudos— seguido de la escala arcsinh.",
@@ -164,15 +158,11 @@ window.DECK_NOTES = {
       "en": "Classic hierarchical gating is preserved with exact counts, explicit denominators, and automatic inheritance across all 12 samples."
     },
     "en": [
-      "Gating Studio preserves classical hierarchical gating with exact counts and explicit denominators. We start with patient five's tumor: eleven thousand five hundred and two T cells.",
-      "First, we select CD4 and CD8 on the axes.",
-      "The parent gate selects five thousand seven hundred and fifty-one CD8 cells, fifty percent of the input.",
-      "Inside CD8, we draw an illustrative two-marker child gate on PD-1 versus TIM-3, different from the study's three-marker definition.",
-      "This child gate contains four thousand two hundred and thirty-four double-positive cells.",
-      "Next, we expand the scope to the complete study.",
-      "All twelve FCS files inherit the same gate hierarchy automatically.",
-      "In Statistics, patient five's tumor shows both denominators: seventy-three point six percent of CD8 and thirty-six point eight percent of the input.",
-      "Across all twelve files, we get twenty-two thousand four hundred and sixty-seven cells: thirty-two point eight percent of CD8 and sixteen point three percent of total input. Now let's analyze all seventeen markers together."
+      "Within this environment, we can also perform conventional hierarchical gating.",
+      "Here, we are analyzing the tumor sample from patient five, which contains approximately eleven thousand five hundred T cells.\n\nUsing CD4 and CD8 expression, we define our CD8 T-cell population, corresponding to fifty percent of the input cells.",
+      "Within this population, we introduce a second gate based on PD-1 and TIM-3 expression, identifying more than four thousand double-positive cells.",
+      "The same gating hierarchy can then be applied across all twelve samples.",
+      "Importantly, FlowCV preserves the relationship between each gate and its parent population.\n\nFor example, these double-positive cells represent approximately seventy-four percent of the CD8 T cells in this tumor sample, but only thirty-seven percent of the original input population.\n\nBoth percentages are correct, but they answer different biological questions.\n\nBy explicitly preserving population definitions and denominators, we can interpret and compare these frequencies more consistently."
     ],
     "es": [
       "Gating Studio conserva el gating jerárquico clásico con conteos exactos y denominadores explícitos. Partimos con el tumor del paciente cinco: once mil quinientas dos células T.",
@@ -192,10 +182,7 @@ window.DECK_NOTES = {
       "en": "Using all 17 markers together, the main blood-to-tumor shift is the expansion of resident exhausted CD8 T cells (from <1% to ~one third of T cells)."
     },
     "en": [
-      "When we analyze all one hundred and thirty-eight thousand T cells and twelve samples together, the workflow connects four complementary views. First, we inspect transformed marker distributions and positivity thresholds by tissue. Here, CD69 increases from five percent in blood to sixty-two percent in tumor, reflecting activation and tissue residence.",
-      "Second, UMAP summarizes the global phenotypic structure while FlowSOM clusters cells using all seventeen markers simultaneously. As we know in cytometry, neither UMAP position nor cluster color alone defines a cell population.",
-      "Third, biological annotation is based directly on this median expression heatmap across markers. These labels were compared with the original study profiles and are still under final biological review with the team.",
-      "Fourth, we show the paired blood and tumor medians for the six patients right next to each cluster. The largest difference is the resident exhausted CD8 population, which increases from less than one percent in blood to about one third of tumor T cells. At the same time, circulating CD8 effectors decrease from thirty-two to five percent.\n\nBefore we explore CD8 differences between individual patients, let me spend two minutes showing how FlowCV builds linked publication figures and controls dependencies when a parameter changes."
+      "While manual gating allows us to quantify predefined populations, high-dimensional clustering provides a complementary approach to exploring cellular heterogeneity across multiple markers simultaneously.\n\nHere, we combine dimensionality reduction and FlowSOM clustering to characterize the T-cell landscape across our paired blood and tumor samples.\n\nDuring the visualization\n\nBased on their marker expression profiles, we can annotate cellular populations associated with different functional and differentiation states.\n\nAmong CD8 T cells, we identify naive and central-memory populations, effector cells, effector-memory cells, tissue-resident cells, and populations expressing markers associated with exhaustion.\n\nAmong CD4 T cells, we also identify several memory, cytotoxic, resident, and regulatory populations.\n\nComparing the distribution of these populations between blood and tumor reveals differences in the composition of the T-cell compartment across the two tissues.\n\nThis multidimensional approach allows us to characterize phenotypic diversity that would be difficult to resolve using a limited set of two-dimensional gates."
     ],
     "es": [
       "Cuando analizamos juntas las ciento treinta y ocho mil células T y las doce muestras, el flujo conecta cuatro vistas complementarias. Primero, inspeccionamos las distribuciones transformadas y los umbrales de positividad por tejido. Aquí CD69 aumenta de cinco por ciento en sangre a sesenta y dos por ciento en tumor, reflejando activación y residencia tisular.",
@@ -210,12 +197,7 @@ window.DECK_NOTES = {
       "en": "Multi-panel figures are assembled directly from saved results, and visual edits never touch the underlying data."
     },
     "en": [
-      "In Figure Studio, we build a multi-panel publication figure directly from saved CD8 results across all twelve samples. We do not need to export tables or recreate plots in another program.",
-      "Panel A shows UMAP projections separated by patient, together with each sample's CD8 composition.",
-      "Panel B shows the shared CD8 phenotype map with consistent colors and coordinates.",
-      "Panel C summarizes median marker expression across each annotated CD8 population.",
-      "Panel D compares stacked CD8 proportions between paired blood and tumor samples.",
-      "This prepared demonstration of the Figure assistant shows visual edits using natural language. Every change must be reviewed before applying it. Here we hide axis values in panel B, change panel C to the Magma color scale, label the colorbar limits, and format all twenty-one CD8 plots in a single request.\n\nThese edits only change visual appearance. No cells, medians or counts are modified, and the figure exports directly as PNG, SVG or PDF. Next, let's see what happens when we change an analysis parameter."
+      "Translating analytical results into scientific figures is also an important part of the research workflow.\n\nHere, we focus specifically on the CD8 T-cell compartment.\n\nUsing the Figure Studio, we can combine multiple analytical outputs into a single publication-oriented figure.\n\nThese include cellular embeddings, patient-level composition, marker expression profiles, and comparisons of population frequencies between blood and tumor.\n\nDuring the Figure Assistant demonstration\n\nThe visual properties of these plots can be customized individually or collectively.\n\nWe have also incorporated an assistant that allows users to describe the visual changes they want to make.\n\nFor example, we can modify axis labels, color maps, point sizes, or other graphical properties using natural language.\n\nThese changes can be reviewed before they are applied.\n\nImportantly, modifying the appearance of a figure does not modify the underlying analytical results.\n\nThe figure remains connected to the data and analytical outputs from which it was generated."
     ],
     "es": [
       "En Figure Studio construimos una figura multipanel de publicación directamente desde los resultados guardados de CD8 de las doce muestras. No necesitamos exportar tablas ni rehacer gráficos en otro programa.",
@@ -232,10 +214,7 @@ window.DECK_NOTES = {
       "en": "When a parameter changes, only dependent steps recompute, outdated results are blocked, and the output matches a full rerun."
     },
     "en": [
-      "To demonstrate dependency tracking on a separate public example, here is a workflow of six thousand lymphocytes. Suppose we want to test eight FlowSOM metaclusters instead of six.",
-      "We change that single parameter inside Clustering Studio.",
-      "When we run the module, the engine checks the dependency graph. It keeps UMAP untouched, runs only FlowSOM, and marks population review, figures and exports as dependent steps waiting for the new clusters.",
-      "FlowSOM finished in five seconds. More important than speed is scientific integrity. In a separate engine test on these same six thousand cells, changing the arcsinh cofactor from one hundred and fifty to five moved one third of the cells to a different cluster. FlowCV blocked the reuse of outdated results. Recomputing only the dependent steps produced the exact same cluster labels and the exact same CSV file as running the entire workflow again. With traceability confirmed, let's return to the biology of the renal carcinoma study."
+      "Connecting analytical results also means understanding what happens when an analytical decision changes.\n\nHere, we have an existing workflow containing dimensionality reduction and FlowSOM clustering.\n\nDuring the video\n\nWe change a single parameter in the FlowSOM module, increasing the number of groups from six to eight.\n\nFlowCV identifies which parts of the workflow are affected by this modification.\n\nBecause the dimensionality reduction was computed independently of the clustering result, it does not need to be recomputed.\n\nOnly the affected clustering step is executed again, while downstream outputs remain unavailable for reuse until their dependencies are updated.\n\nIn this example, the updated clustering is computed in approximately five seconds.\n\nValidation\n\nWe also evaluated this behavior by changing a scaling parameter earlier in the workflow.\n\nThis modification affected approximately one-third of the cellular group assignments.\n\nWhen the dependent steps were recomputed, the resulting labels and exported data matched those obtained by recomputing the entire workflow.\n\nReproducibility is therefore not just about recording what was done, but also about ensuring that every result remains consistent with the analytical decisions that generated it."
     ],
     "es": [
       "Para mostrar el control de dependencias en un ejemplo público separado, aquí tenemos un flujo de seis mil linfocitos. Supongamos que queremos probar ocho metaclústeres de FlowSOM en lugar de seis.",
@@ -250,10 +229,7 @@ window.DECK_NOTES = {
       "en": "The exhausted-to-progenitor ratio among tumor PD-1⁺ CD8 T cells varies ~7-fold across patients (from ~3:1 to 21:1)."
     },
     "en": [
-      "First, as a biological control, the direction of blood-versus-tumor changes agrees with the original study in all six patients. This confirms directional concordance, not full method equivalence. Beyond these expected tissue differences, our main question is how CD8 T-cell states vary from one renal tumor to another.\n\nUsing Slingshot inside FlowCV, we infer a phenotypic trajectory across CD8 T cells. It orders profiles from high CCR7 and TCF-1 toward PD-1 and CD69, then TIM-3 and CD39, and finally Ki-67.",
-      "Along this inferred trajectory, the exhausted segment contains fifty-nine percent of the assigned tumor CD8 T cells, compared with about one percent in blood.",
-      "Now let's look at each tumor individually, using all intratumoral PD-1-positive CD8 T cells independently of the trajectory. The ratio of TIM-3⁺ CD39⁺ exhausted cells to TCF-1⁺ progenitor-like cells varies almost eight times across these six untreated patients, from about three to one in P6 up to twenty-one to one in P5. In renal carcinoma, this balance between progenitor and exhausted CD8 cells is an important source of intratumoral heterogeneity.",
-      "Here is the trajectory projected onto the CD8 UMAP. Two important limitations apply. First, pseudotime orders phenotypic similarity from a single time point; it does not demonstrate cell differentiation or migration. Second, with six patients and annotations still under review, this result is exploratory and does not establish a clinical association. However, CD8 T cells do not follow only one trajectory."
+      "Beyond reproducing an existing analysis, we wanted to examine what these data could reveal about T-cell heterogeneity across individual patients.\n\nHere, we focus on the relationship between exhausted and progenitor-like CD8 T-cell populations.\n\nDuring the visualization\n\nWhen we examine the distribution of these populations individually, we observe substantial differences across patients.\n\nSome tumors exhibit a stronger representation of exhausted CD8 T cells relative to progenitor-like populations, whereas others exhibit a different balance.\n\nThese differences are particularly relevant because aggregated population frequencies can obscure important aspects of patient-level heterogeneity.\n\nAs an initial biological consistency check, the direction of the blood–tumor differences agrees with the original analysis in all six patients.\n\nAlthough this does not establish full equivalence between the analytical methods, it supports the consistency of the biological patterns recovered by FlowCV."
     ],
     "es": [
       "Primero, como control biológico, la dirección de los cambios entre sangre y tumor concuerda con el estudio original en los seis pacientes. Esto confirma coherencia direccional, no equivalencia completa de métodos. Más allá de estas diferencias esperables entre tejidos, nuestra pregunta principal es cómo varían los estados T CD8 de un tumor renal a otro.\n\nUsando Slingshot dentro de FlowCV inferimos una trayectoria fenotípica en las células T CD8. Ordena perfiles desde alta expresión de CCR7 y TCF-1 hacia PD-1 y CD69, luego TIM-3 y CD39, y finalmente Ki-67.",
@@ -268,7 +244,7 @@ window.DECK_NOTES = {
       "en": "Starting from naive CD8 T cells, four trajectories are inferred, and two (resident exhausted and CD103⁺ TRM) are enriched in the tumor."
     },
     "en": [
-      "When we place the root of Slingshot in naive CD8 T cells, the analysis infers four distinct phenotypic trajectories across blood and tumor.\n\nThe density plots on the right show clear tissue enrichment in the last part of each branch. The effector trajectory predominates in peripheral blood, with sixty percent in blood versus thirty-four percent in tumor, reflecting circulating cytotoxic cells. In contrast, two trajectories are strongly enriched inside the tumor: the resident exhausted branch, with forty-one percent in tumor versus one percent in blood, and the CD103-positive tissue-resident memory branch, reaching seventy-nine percent in tumor versus seven percent in blood. We also observe a smaller central-memory branch.\n\nAgain, these branches are reproducible hypotheses of phenotypic organization generated from the same explicit workflow. They are not cell fates proven by temporal lineage tracking. Now let's bring all of these populations and trajectories together into one interactive map."
+      "Population frequencies describe how abundant different cellular states are, but they do not directly describe the phenotypic relationships between those states.\n\nTo explore these relationships, we performed trajectory inference within the CD8 T-cell compartment.\n\nUsing naive CD8 T cells as the root, we identified four major inferred trajectories.\n\nDuring the visualization\n\nThese trajectories connect naive cells with effector, central-memory, tissue-resident memory, and exhausted tissue-resident phenotypes.\n\nBy examining the distribution of blood and tumor cells along each trajectory, we can investigate how these phenotypic states are represented across the two tissues.\n\nThe trajectories should not be interpreted as direct evidence of cellular lineage or experimentally observed differentiation.\n\nInstead, they provide a framework for exploring the relationships between cellular phenotypes based on their measured marker expression."
     ],
     "es": [
       "Cuando colocamos la raíz de Slingshot en las células T CD8 vírgenes, el análisis infiere cuatro trayectorias fenotípicas distintas entre sangre y tumor.\n\nDentro de las células asignadas a cada rama, los gráficos de densidad de la derecha muestran un enriquecimiento tisular claro en el tercio final. La trayectoria efectora predomina en sangre periférica, con sesenta por ciento en sangre frente a treinta y cuatro por ciento en tumor, reflejando células citotóxicas circulantes. En contraste, dos trayectorias están fuertemente enriquecidas dentro del tumor: la rama residente exhausta, con cuarenta y uno por ciento en tumor frente a uno por ciento en sangre, y la rama de memoria residente CD103 positiva, que alcanza setenta y nueve por ciento en tumor frente a siete por ciento en sangre. También observamos una rama menor de memoria central.\n\nDe nuevo, estas ramas son hipótesis reproducibles de organización fenotípica generadas desde el mismo flujo explícito. No son destinos celulares probados por rastreo temporal de linaje. Ahora reunamos todas estas poblaciones y trayectorias en un solo mapa interactivo."
@@ -280,7 +256,7 @@ window.DECK_NOTES = {
       "en": "An in-browser 3D explorer displays phenotype, tissue, pseudotime, and markers on the exact same annotated CD8 T cells."
     },
     "en": [
-      "We close the renal study by returning to the opening 3D map, now showing all sixty-eight thousand nine hundred and thirty-six CD8 T cells annotated from their marker profiles.\n\nIn this interactive explorer, we are not limited to a single static view. We can inspect the exact same cells colored by annotated phenotype, tissue of origin, inferred pseudotime or any individual marker, and overlay the Slingshot trajectories directly on top. As mentioned, these annotations remain under final biological review.\n\nEverything you just saw, from FCS import and hierarchical gating to clustering, linked figures and this 3D explorer, runs directly in the browser. Here is how you can access FlowCV today."
+      "We can explore this phenotypic organization in greater detail by combining different representations of the same single-cell dataset.\n\nHere, we have an interactive map of approximately sixty-nine thousand CD8 T cells.\n\nCell type\n\nWe can visualize the annotated cellular populations and examine their phenotypic organization.\n\nTissue\n\nWe can switch to tissue origin to explore how blood and tumor cells are distributed across the same cellular landscape.\n\nPseudotime\n\nWe can visualize the inferred pseudotime associated with the different trajectories, allowing us to explore the progression of marker expression across phenotypic states.\n\nMarker\n\nAnd we can examine the expression of individual markers directly within the same representation.\n\nThis allows us to investigate cellular identity, tissue origin, functional marker expression, and inferred phenotypic relationships without losing the connection between these different layers of information.\n\nRather than viewing each analytical result in isolation, we can explore them as complementary representations of the same cellular landscape."
     ],
     "es": [
       "Cerramos el estudio renal volviendo al mapa 3D de la portada, ahora mostrando las sesenta y ocho mil novecientas treinta y seis células T CD8 definidas en el análisis multidimensional y anotadas a partir de sus perfiles de marcadores.\n\nEn este explorador interactivo no estamos limitados a una sola vista estática. Podemos inspeccionar exactamente las mismas células coloreadas por fenotipo anotado, tejido de origen, pseudotiempo inferido o cualquier marcador individual, y superponer las trayectorias de Slingshot encima.\n\nTodo lo que acaban de ver, desde la importación de FCS y el gating jerárquico hasta el clustering, las figuras enlazadas y este explorador 3D, corre directamente en el navegador. Así pueden acceder hoy a FlowCV."
@@ -292,9 +268,9 @@ window.DECK_NOTES = {
       "en": "FlowCV is free on the web with an academic email or self-hostable via Docker; a Windows desktop installer is in development."
     },
     "en": [
-      "This link and QR code open the web platform. A verified academic email gives you a free Analyst account for research and teaching. As of November ninth, one hundred and thirty-seven Chilean institutions are enabled within more than three thousand across twenty-one countries.",
-      "Core facilities and labs needing local control over data can install FlowCV on their own server using Docker.",
-      "For offline desktop work, a Windows 11 installer including Python, R and the database is in development. To summarize, here are four main points and our next priorities."
+      "FlowCV is designed to support different research environments, with deployment options adapted to their computational infrastructure and data requirements.\n\nWeb access\n\nThe web platform is available through Fundación Ciencia & Vida.\n\nResearchers can register using their institutional email address, obtain free academic access, and begin analyzing their own FCS files.\n\nWe have already incorporated institutional access from Chile and several other countries.",
+      "Self-hosted deployment\nFor laboratories that require greater control over their computational infrastructure and data, FlowCV also supports a self-hosted architecture based on Docker.\n\nThis allows institutions to manage their own users, projects, and data within their local infrastructure.",
+      "Windows version\nWe are also developing a standalone Windows version, which will include the computational dependencies required to perform analyses locally.\n\nOur objective is to make high-dimensional cytometry analysis accessible without requiring users to configure separate programming environments or transfer their data to external services."
     ],
     "es": [
       "Este enlace y código QR abren la plataforma web. Un correo académico verificado otorga una cuenta gratuita de analista para investigación y docencia. Al nueve de noviembre hay ciento treinta y siete dominios institucionales chilenos habilitados en el catálogo, dentro de más de tres mil en veintiún países.",
@@ -308,8 +284,8 @@ window.DECK_NOTES = {
       "en": "FlowCV connects data, analytical decisions, and results in an open, traceable, accessible workflow."
     },
     "en": [
-      "Four main points summarize what FlowCV offers for high-dimensional flow cytometry. First, it integrates unmixing, hierarchical gating, multidimensional clustering and publication figures in one open graphical workflow. Second, it records every method, parameter and dependency, so parameter edits never leave outdated results. Third, it preserves the full analytical context when sharing workspaces or exporting figures and tables. Fourth, it provides accessible institutional web access for research and teaching.",
-      "Our immediate priorities focus on four goals: expanding cell-by-cell comparisons against OMIQ across more laboratories, completing biological review of the renal annotations and connecting CD8 states to clinical data, validating automated gating on our own panels, and releasing the public repository together with the local Windows installer. Finally, I would like to thank the team and institutions who made this work possible."
+      "The increasing measurement capacity of flow cytometry creates new opportunities to characterize cellular heterogeneity, but also introduces important analytical challenges.\n\nWith FlowCV, we aim to address these challenges through four main contributions.\n\nIntegrated methods\n\nFirst, by connecting different analytical methods, from spectral unmixing and gating to high-dimensional clustering and figure generation, within a single graphical workflow.\n\nRecorded analytical decisions\n\nSecond, by preserving analytical parameters and dependencies, ensuring that results remain consistent with the decisions that generated them.\n\nShared analytical context\n\nThird, by allowing datasets and workflows to be shared together, preserving the information needed to review, reproduce, or extend an existing analysis.\n\nResearch and teaching access\n\nAnd fourth, by providing an accessible analytical environment for research and teaching, without requiring programming experience.",
+      "Our ongoing prioritiesinclude extending validation across additional datasets and laboratories, performing more detailed comparisons with established analytical platforms, and integrating cellular phenotypes with clinical outcomes.\n\nWe are also working toward the public release of the code and the standalone Windows installer.\n\nUltimately, our goal is not simply to integrate more computational methods, but to preserve the connection between experimental data, analytical decisions, and biological interpretation."
     ],
     "es": [
       "Cuatro puntos principales resumen lo que ofrece FlowCV para citometría de flujo de alta dimensión. Primero, integra unmixing, gating jerárquico, clustering multidimensional y figuras de publicación en un solo flujo gráfico abierto. Segundo, registra cada método, parámetro y dependencia, de modo que editar parámetros bloquea la reutilización de resultados desactualizados. Tercero, conserva el contexto analítico completo al compartir workspaces o exportar figuras y tablas. Cuarto, ofrece acceso web institucional para investigación y docencia.",
@@ -322,7 +298,7 @@ window.DECK_NOTES = {
       "en": "Acknowledgements."
     },
     "en": [
-      "First, I want to thank the patients of Hospital Barros Luco Trudeau, whose donation made this study possible. I am grateful to our Immunoncology Laboratory team at Centro Ciencia & Vida and Universidad San Sebastián, especially Catalina Bustamante for the renal study and Alvaro Lladser for leading the group. Thanks also to the Immunology Laboratory at Universidad de Chile for access to the Aurora cytometer, and to ANID Basal, FONDECYT and FONDEQUIP for funding.\n\nThank you very much. I will be happy to take your questions."
+      "Finally, I would like to acknowledge all the people and institutions that made this work possible.\n\nFirst, the patients from Hospital Barros Luco Trudeau who generously donated their blood and tumor samples for research.\n\nI would also like to thank our collaborators, the members of our laboratory, and everyone who contributed to the experimental work, computational analysis, and development of this platform.\n\nI would like to acknowledge Fundación Ciencia & Vida, Universidad San Sebastián, our collaborators at Universidad de Chile, and the funding agencies that supported this research.\n\nThank you very much for your attention."
     ],
     "es": [
       "Primero, quiero agradecer a las y los pacientes del Hospital Barros Luco Trudeau, cuya donación hizo posible este estudio. Agradezco a nuestro equipo del Laboratorio de Inmunooncología del Centro Ciencia & Vida y la Universidad San Sebastián, especialmente a Catalina Bustamante por el estudio renal y a Álvaro Lladser por liderar el grupo. Gracias también al Laboratorio de Inmunología de la Universidad de Chile por el acceso al citómetro Aurora, y a ANID Basal, FONDECYT y FONDEQUIP por el financiamiento.\n\nMuchas gracias. Con gusto respondo sus preguntas."
