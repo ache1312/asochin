@@ -212,20 +212,13 @@
       </div>
       <div class="pv-left">
         <div class="pv-slot-wrap"><div class="pv-slot" id="pv-slot"></div></div>
-        <div class="pv-meta">
-          <div>
-            <div class="now" id="pv-now"></div>
-            <div class="next" id="pv-next"></div>
-          </div>
-          <div class="step" id="pv-step"></div>
-        </div>
+        <div class="pv-summary" id="pv-summary"></div>
       </div>
       <div class="pv-right">
         <div class="pv-right-head">
           <span id="pv-script-label">Qué decir</span>
           <span id="pv-slide-num"></span>
         </div>
-        <div class="pv-summary" id="pv-summary"></div>
         <div class="pv-cues" id="pv-cues"></div>
       </div>`;
     p.querySelector("#pp").onclick = () => prev();
@@ -269,21 +262,19 @@
     initPresenterUI();
     const s = slides[cur], isEs = notesLang === "es";
     const labelNum = cur < mainCount ? `${cur + 1} / ${mainCount}` : `R${cur - mainCount + 1}`;
-    const nxt = nextSlideIndex();
-    document.getElementById("pv-now").textContent = `${cur < mainCount ? (cur + 1) + ". " : "R" + (cur - mainCount + 1) + ". "}${s.dataset.title || ""}`;
-    document.getElementById("pv-step").textContent = maxStep[cur] > 0 ? `${isEs ? "Clic" : "Click"} ${step} / ${maxStep[cur]}` : (isEs ? "Sin clics internos" : "Single view");
-    document.getElementById("pv-next").innerHTML = `${isEs ? "Siguiente" : "Next"}: <b>${esc(nxt !== null ? slides[nxt].dataset.title : "—")}</b>`;
+    const stepText = maxStep[cur] > 0 ? ` · ${isEs ? "Clic" : "Click"} ${step}/${maxStep[cur]}` : "";
     document.getElementById("pv-script-label").textContent = isEs ? "Qué decir (guion)" : "What to say (script)";
-    document.getElementById("pv-slide-num").textContent = `${isEs ? "Lámina" : "Slide"} ${labelNum}`;
+    document.getElementById("pv-slide-num").textContent = `${isEs ? "Lámina" : "Slide"} ${labelNum}${stepText}`;
     document.getElementById("plang").textContent = isEs ? "Guion: ES" : "Script: EN";
     document.getElementById("paud").textContent = isEs ? "Pestaña público" : "Audience tab";
     document.getElementById("pexit").textContent = isEs ? "Salir" : "Exit";
 
     const sumBox = document.getElementById("pv-summary");
-    const summaryText = window.DECK_NOTES?.[s.id]?.summary || "";
+    const sumObj = window.DECK_NOTES?.[s.id]?.summary;
+    const summaryText = typeof sumObj === "string" ? sumObj : (sumObj?.[notesLang] || sumObj?.en || sumObj?.es || "");
     if (sumBox) {
       sumBox.hidden = !summaryText;
-      if (summaryText) sumBox.innerHTML = `<b>Mensaje clave</b>${esc(summaryText)}`;
+      if (summaryText) sumBox.innerHTML = `<b>${isEs ? "Mensaje clave" : "Key message"}</b>${esc(summaryText)}`;
     }
 
     const cues = cuesOf(cur);

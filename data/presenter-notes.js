@@ -1,7 +1,10 @@
-// Generated from final EN/ES scripts + per-slide key messages
+// Generated from final EN/ES scripts + bilingual per-slide key messages
 window.DECK_NOTES = {
   "s-title": {
-    "summary": "FlowCV hace el análisis de citometría multiparamétrica de principio a fin y guarda cada paso en un solo lugar.",
+    "summary": {
+      "es": "FlowCV hace el análisis de citometría multiparamétrica de principio a fin y guarda cada paso en un solo lugar.",
+      "en": "FlowCV runs multiparameter flow cytometry analysis end to end and keeps every step in one place."
+    },
     "en": [
       "Thank you. Today I'm going to show you FlowCV, a platform we've been developing to run multiparameter cytometry analyses from start to finish—and keep every step of the process in one place."
     ],
@@ -10,7 +13,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-what": {
-    "summary": "Analizar marcadores de a pares crece combinatoriamente (7 marcadores dan 21 gráficos), y la citometría convencional llega a su límite cerca de 20–30 marcadores.",
+    "summary": {
+      "es": "Analizar marcadores de a pares crece combinatoriamente (7 marcadores dan 21 gráficos), y la citometría convencional llega a su límite cerca de 20–30 marcadores.",
+      "en": "Pairwise marker inspection scales combinatorially (7 markers yield 21 plots), and conventional cytometry hits a ceiling around 20–30 markers."
+    },
     "en": [
       "In a classic two-marker setup—say, CD4 and CD8—each cell maps to a single point in a two-dimensional plot.",
       "Thousands of events resolve into discrete populations,",
@@ -27,7 +33,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-spec": {
-    "summary": "El unmixing espectral permite paneles más grandes y mueve el cuello de botella de la adquisición al análisis, con tres desafíos: complejidad fenotípica, reutilización e integración.",
+    "summary": {
+      "es": "El unmixing espectral permite paneles más grandes y mueve el cuello de botella de la adquisición al análisis, con tres desafíos: complejidad fenotípica, reutilización e integración.",
+      "en": "Spectral unmixing enables larger panels and shifts the bottleneck from acquisition to analysis, creating three challenges: phenotypic complexity, reuse, and integration."
+    },
     "en": [
       "Here is a real T cell from our clear cell renal carcinoma study, measured simultaneously across sixty-four detectors.",
       "Single-stain controls provide eighteen reference spectra for this panel: seventeen markers plus the viability dye.",
@@ -44,7 +53,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-dims": {
-    "summary": "Las compuertas de memoria clásicas meten estados funcionales distintos bajo una misma etiqueta: el 97 % de las CD8 agotadas cae en EM. Por eso se necesitan criterios explícitos y análisis multidimensional.",
+    "summary": {
+      "es": "Las compuertas de memoria clásicas meten estados funcionales distintos bajo una misma etiqueta: el 97 % de las CD8 agotadas cae en EM. Por eso se necesitan criterios explícitos y análisis multidimensional.",
+      "en": "Classic memory gates group distinct functional states under one label: 97% of exhausted CD8 T cells fall into EM, so explicit criteria and multidimensional analysis are needed."
+    },
     "en": [
       "Here we have six thousand T cells from our renal study and seven of its seventeen markers. Together, they generate twenty-one possible 2D plots.",
       "A standard memory strategy uses only two of them: CD4 versus CD8 to select CD8 T cells, and CCR7 versus CD45RO to define naive and memory subsets.",
@@ -61,7 +73,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-gold": {
-    "summary": "El FCS guarda las mediciones pero no las decisiones analíticas, así que para reutilizar datos hay que preservar ese contexto junto a los archivos.",
+    "summary": {
+      "es": "El FCS guarda las mediciones pero no las decisiones analíticas, así que para reutilizar datos hay que preservar ese contexto junto a los archivos.",
+      "en": "FCS files store measurements but not analytical decisions, so reusing data requires preserving that context alongside the files."
+    },
     "en": [
       "Saving FCS files preserves the raw measurements, but looking at these six thousand cells alone does not show how populations were defined.",
       "Reproducing even a basic CD4 and CD8 separation requires the scaling transformation, cofactors, gate limits and annotations. An FCS file does not save all of those decisions, while an active lab easily accumulates tens of thousands of files over ten years.",
@@ -76,7 +91,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-gap": {
-    "summary": "Repartir el análisis entre varios programas corta el vínculo entre la figura final y las decisiones que la produjeron.",
+    "summary": {
+      "es": "Repartir el análisis entre varios programas corta el vínculo entre la figura final y las decisiones que la produjeron.",
+      "en": "Splitting analysis across separate tools breaks the direct link between the final figure and the analytical decisions behind it."
+    },
     "en": [
       "In our original renal carcinoma study, the commercial workflow used three separate programs: SpectroFlo for unmixing, FlowJo for gating, and OMIQ for UMAP and FlowSOM. Every transfer between programs requires keeping files, metadata and population labels consistent.",
       "Open-source tools like Honeychrome, flowCore, CATALYST and FlowSOM are transparent and free. However, combining them requires programming skills and constant maintenance to keep the pipeline working.",
@@ -91,7 +109,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-rcc": {
-    "summary": "El caso de prueba son 6 pacientes con ccRCC sin tratamiento, con sangre y tumor pareados (12 muestras, 138 mil células T, 17 marcadores), y el paciente es la unidad biológica.",
+    "summary": {
+      "es": "El caso de prueba son 6 pacientes con ccRCC sin tratamiento, con sangre y tumor pareados (12 muestras, 138 mil células T, 17 marcadores), y el paciente es la unidad biológica.",
+      "en": "The test case is 6 untreated ccRCC patients with paired blood and tumor (12 samples, 138k T cells, 17 markers), with the patient as the biological unit."
+    },
     "en": [
       "Our cohort includes six untreated patients with clear cell renal carcinoma operated at Hospital Barros Luco Trudeau. Each contributed paired blood and tumor: twelve samples and one hundred and thirty-eight thousand T cells, with the patient as the biological unit.",
       "Seventeen markers cover lineage, memory, tissue residence, exhaustion, regulation, cytotoxicity, proliferation and migration across T-cell subsets, not coexpression in one cell.",
@@ -104,7 +125,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-flowcv": {
-    "summary": "Los 12 FCS se cargan en un solo dataset, se verifican los nombres de marcadores y todo queda vinculado a un workspace persistente.",
+    "summary": {
+      "es": "Los 12 FCS se cargan en un solo dataset, se verifican los nombres de marcadores y todo queda vinculado a un workspace persistente.",
+      "en": "All 12 FCS files are loaded into one dataset, marker names are verified, and everything stays linked to a persistent workspace."
+    },
     "en": [
       "For this demonstration, we import twelve FCS files reconstructed from the processed study data. They represent the anonymized blood and tumor pairs from P1 to P6, not the raw cytometer files.",
       "First, we upload all twelve paired files into one dataset.",
@@ -119,7 +143,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-chain": {
-    "summary": "El workflow es un grafo explícito: cada módulo registra su método, sus parámetros y su insumo.",
+    "summary": {
+      "es": "El workflow es un grafo explícito: cada módulo registra su método, sus parámetros y su insumo.",
+      "en": "The workflow is an explicit graph: each module records its method, parameters, and input."
+    },
     "en": [
       "On the FlowCV canvas, we build an explicit workflow where every module records its method, its parameters and its input. Here we start by adding arcsinh scaling.",
       "Next, we connect batch correction, choosing among methods like MNN, CyCombine or Harmony, followed by UMAP. Of course, applying batch correction should always be justified by the experimental design, so real biological differences between blood and tumor are not reduced.",
@@ -132,7 +159,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-gate-app": {
-    "summary": "Se mantiene el gating jerárquico clásico, con conteos exactos, denominadores explícitos y herencia automática a las 12 muestras.",
+    "summary": {
+      "es": "Se mantiene el gating jerárquico clásico, con conteos exactos, denominadores explícitos y herencia automática a las 12 muestras.",
+      "en": "Classic hierarchical gating is preserved with exact counts, explicit denominators, and automatic inheritance across all 12 samples."
+    },
     "en": [
       "Gating Studio preserves classical hierarchical gating with exact counts and explicit denominators. We start with patient five's tumor: eleven thousand five hundred and two T cells.",
       "First, we select CD4 and CD8 on the axes.",
@@ -157,7 +187,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-rccsteps": {
-    "summary": "Con los 17 marcadores a la vez, el principal cambio de sangre a tumor es la expansión de las CD8 residentes agotadas (de menos de 1 % a cerca de un tercio de las T).",
+    "summary": {
+      "es": "Con los 17 marcadores a la vez, el principal cambio de sangre a tumor es la expansión de las CD8 residentes agotadas (de menos de 1 % a cerca de un tercio de las T).",
+      "en": "Using all 17 markers together, the main blood-to-tumor shift is the expansion of resident exhausted CD8 T cells (from <1% to ~one third of T cells)."
+    },
     "en": [
       "When we analyze all one hundred and thirty-eight thousand T cells and twelve samples together, the workflow connects four complementary views. First, we inspect transformed marker distributions and positivity thresholds by tissue. Here, CD69 increases from five percent in blood to sixty-two percent in tumor, reflecting activation and tissue residence.",
       "Second, UMAP summarizes the global phenotypic structure while FlowSOM clusters cells using all seventeen markers simultaneously. As we know in cytometry, neither UMAP position nor cluster color alone defines a cell population.",
@@ -172,7 +205,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-figure": {
-    "summary": "Las figuras multipanel se arman directamente desde los resultados guardados, y las ediciones visuales no tocan los datos.",
+    "summary": {
+      "es": "Las figuras multipanel se arman directamente desde los resultados guardados, y las ediciones visuales no tocan los datos.",
+      "en": "Multi-panel figures are assembled directly from saved results, and visual edits never touch the underlying data."
+    },
     "en": [
       "In Figure Studio, we build a multi-panel publication figure directly from saved CD8 results across all twelve samples. We do not need to export tables or recreate plots in another program.",
       "Panel A shows UMAP projections separated by patient, together with each sample's CD8 composition.",
@@ -191,7 +227,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-deps": {
-    "summary": "Si cambia un parámetro, solo se recalculan los pasos dependientes, se bloquean los resultados obsoletos y el resultado es idéntico al de correr todo de nuevo.",
+    "summary": {
+      "es": "Si cambia un parámetro, solo se recalculan los pasos dependientes, se bloquean los resultados obsoletos y el resultado es idéntico al de correr todo de nuevo.",
+      "en": "When a parameter changes, only dependent steps recompute, outdated results are blocked, and the output matches a full rerun."
+    },
     "en": [
       "To demonstrate dependency tracking on a separate public example, here is a workflow of six thousand lymphocytes. Suppose we want to test eight FlowSOM metaclusters instead of six.",
       "We change that single parameter inside Clustering Studio.",
@@ -206,7 +245,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-rccres": {
-    "summary": "La razón agotadas/progenitoras entre las CD8 PD-1⁺ del tumor varía unas 7 veces entre pacientes (de ≈3:1 a 21:1).",
+    "summary": {
+      "es": "La razón agotadas/progenitoras entre las CD8 PD-1⁺ del tumor varía unas 7 veces entre pacientes (de ≈3:1 a 21:1).",
+      "en": "The exhausted-to-progenitor ratio among tumor PD-1⁺ CD8 T cells varies ~7-fold across patients (from ~3:1 to 21:1)."
+    },
     "en": [
       "First, as a biological control, the direction of blood-versus-tumor changes agrees with the original study in all six patients. This confirms directional concordance, not full method equivalence. Beyond these expected tissue differences, our main question is how CD8 T-cell states vary from one renal tumor to another.\n\nUsing Slingshot inside FlowCV, we infer a phenotypic trajectory across CD8 T cells. It orders profiles from high CCR7 and TCF-1 toward PD-1 and CD69, then TIM-3 and CD39, and finally Ki-67.",
       "Along this inferred trajectory, the exhausted segment contains fifty-nine percent of the assigned tumor CD8 T cells, compared with about one percent in blood.",
@@ -221,7 +263,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-traj-all": {
-    "summary": "Partiendo de CD8 naïve se infieren cuatro trayectorias, y dos de ellas (agotada residente y TRM CD103⁺) están enriquecidas en el tumor.",
+    "summary": {
+      "es": "Partiendo de CD8 naïve se infieren cuatro trayectorias, y dos de ellas (agotada residente y TRM CD103⁺) están enriquecidas en el tumor.",
+      "en": "Starting from naive CD8 T cells, four trajectories are inferred, and two (resident exhausted and CD103⁺ TRM) are enriched in the tumor."
+    },
     "en": [
       "When we place the root of Slingshot in naive CD8 T cells, the analysis infers four distinct phenotypic trajectories across blood and tumor.\n\nThe density plots on the right show clear tissue enrichment in the last part of each branch. The effector trajectory predominates in peripheral blood, with sixty percent in blood versus thirty-four percent in tumor, reflecting circulating cytotoxic cells. In contrast, two trajectories are strongly enriched inside the tumor: the resident exhausted branch, with forty-one percent in tumor versus one percent in blood, and the CD103-positive tissue-resident memory branch, reaching seventy-nine percent in tumor versus seven percent in blood. We also observe a smaller central-memory branch.\n\nAgain, these branches are reproducible hypotheses of phenotypic organization generated from the same explicit workflow. They are not cell fates proven by temporal lineage tracking. Now let's bring all of these populations and trajectories together into one interactive map."
     ],
@@ -230,7 +275,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-ctend": {
-    "summary": "Un explorador 3D en el navegador muestra fenotipo, tejido, pseudotiempo y marcadores sobre las mismas CD8 anotadas.",
+    "summary": {
+      "es": "Un explorador 3D en el navegador muestra fenotipo, tejido, pseudotiempo y marcadores sobre las mismas CD8 anotadas.",
+      "en": "An in-browser 3D explorer displays phenotype, tissue, pseudotime, and markers on the exact same annotated CD8 T cells."
+    },
     "en": [
       "We close the renal study by returning to the opening 3D map, now showing all sixty-eight thousand nine hundred and thirty-six CD8 T cells annotated from their marker profiles.\n\nIn this interactive explorer, we are not limited to a single static view. We can inspect the exact same cells colored by annotated phenotype, tissue of origin, inferred pseudotime or any individual marker, and overlay the Slingshot trajectories directly on top. As mentioned, these annotations remain under final biological review.\n\nEverything you just saw, from FCS import and hierarchical gating to clustering, linked figures and this 3D explorer, runs directly in the browser. Here is how you can access FlowCV today."
     ],
@@ -239,7 +287,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-access": {
-    "summary": "Se puede acceder por web gratis con correo académico o instalar localmente con Docker; el instalador para Windows está en desarrollo.",
+    "summary": {
+      "es": "Se puede acceder por web gratis con correo académico o instalar localmente con Docker; el instalador para Windows está en desarrollo.",
+      "en": "FlowCV is free on the web with an academic email or self-hostable via Docker; a Windows desktop installer is in development."
+    },
     "en": [
       "This link and QR code open the web platform. A verified academic email gives you a free Analyst account for research and teaching. As of November ninth, one hundred and thirty-seven Chilean institutions are enabled within more than three thousand across twenty-one countries.",
       "Core facilities and labs needing local control over data can install FlowCV on their own server using Docker.",
@@ -252,7 +303,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-concl": {
-    "summary": "FlowCV conecta datos, decisiones y resultados en un flujo abierto, trazable y accesible.",
+    "summary": {
+      "es": "FlowCV conecta datos, decisiones y resultados en un flujo abierto, trazable y accesible.",
+      "en": "FlowCV connects data, analytical decisions, and results in an open, traceable, accessible workflow."
+    },
     "en": [
       "Four main points summarize what FlowCV offers for high-dimensional flow cytometry. First, it integrates unmixing, hierarchical gating, multidimensional clustering and publication figures in one open graphical workflow. Second, it records every method, parameter and dependency, so parameter edits never leave outdated results. Third, it preserves the full analytical context when sharing workspaces or exporting figures and tables. Fourth, it provides accessible institutional web access for research and teaching.",
       "Our immediate priorities focus on four goals: expanding cell-by-cell comparisons against OMIQ across more laboratories, completing biological review of the renal annotations and connecting CD8 states to clinical data, validating automated gating on our own panels, and releasing the public repository together with the local Windows installer. Finally, I would like to thank the team and institutions who made this work possible."
@@ -263,7 +317,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-ack": {
-    "summary": "Agradecimientos.",
+    "summary": {
+      "es": "Agradecimientos.",
+      "en": "Acknowledgements."
+    },
     "en": [
       "First, I want to thank the patients of Hospital Barros Luco Trudeau, whose donation made this study possible. I am grateful to our Immunoncology Laboratory team at Centro Ciencia & Vida and Universidad San Sebastián, especially Catalina Bustamante for the renal study and Alvaro Lladser for leading the group. Thanks also to the Immunology Laboratory at Universidad de Chile for access to the Aurora cytometer, and to ANID Basal, FONDECYT and FONDEQUIP for funding.\n\nThank you very much. I will be happy to take your questions."
     ],
@@ -272,7 +329,10 @@ window.DECK_NOTES = {
     ]
   },
   "s-branches": {
-    "summary": "Con ramas paralelas se prueba si las conclusiones se mantienen al cambiar el método de corrección de batch, sin duplicar datos.",
+    "summary": {
+      "es": "Con ramas paralelas se prueba si las conclusiones se mantienen al cambiar el método de corrección de batch, sin duplicar datos.",
+      "en": "Parallel branches test whether conclusions hold across batch-correction methods without duplicating datasets."
+    },
     "en": [
       "Parallel workflow branches allow us to test analytical sensitivity from the exact same scaled input without duplicating datasets. Here, we copy a branch and change only the batch-correction method, comparing MNN, CyCombine and Harmony, each with its own UMAP and FlowSOM. This lets us verify which biological conclusions remain consistent across methods."
     ],
