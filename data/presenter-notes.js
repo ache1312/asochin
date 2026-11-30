@@ -159,11 +159,15 @@ window.DECK_NOTES = {
       "en": "Classic hierarchical gating is preserved with exact counts, explicit denominators, and automatic inheritance across all 12 samples."
     },
     "en": [
-      "Within this environment, we can also perform conventional hierarchical gating.",
-      "Here, we are analyzing the tumor sample from patient five, which contains approximately eleven thousand five hundred T cells.\n\nUsing CD4 and CD8 expression, we define our CD8 T-cell population, corresponding to fifty percent of the input cells.",
-      "Within this population, we introduce a second gate based on PD-1 and TIM-3 expression, identifying more than four thousand double-positive cells.",
-      "The same gating hierarchy can then be applied across all twelve samples.",
-      "Importantly, FlowCV preserves the relationship between each gate and its parent population.\n\nFor example, these double-positive cells represent approximately seventy-four percent of the CD8 T cells in this tumor sample, but only thirty-seven percent of the original input population.\n\nBoth percentages are correct, but they answer different biological questions.\n\nBy explicitly preserving population definitions and denominators, we can interpret and compare these frequencies more consistently."
+      "Within this environment, we can also perform conventional hierarchical gating. Here, we are analyzing the tumor sample from patient five.",
+      "First, we select CD4 and CD8 on the axes to separate the main T-cell lineages.",
+      "Using CD4 and CD8 expression, we define our CD8 T-cell population, corresponding to fifty percent of the input cells.",
+      "Within this CD8 population, we add a child gate and switch to PD-1 versus TIM-3.",
+      "We then draw the double-positive gate to isolate the PD-1 and TIM-3 positive subset.",
+      "The same gating hierarchy can then be applied across all twelve samples, so every file automatically inherits the parent CD8 gate.",
+      "And each sample also inherits the nested PD-1 and TIM-3 double-positive gate within its CD8 T cells.",
+      "Importantly, FlowCV preserves the relationship between each gate and its parent population.\n\nFor example, in this tumor sample these double-positive cells represent approximately seventy-four percent of the CD8 T cells, but only thirty-seven percent of the original input population.\n\nBoth percentages are correct, but they answer different biological questions.",
+      "When we pool all twelve samples together, both denominators remain explicit—about thirty-three percent of gated CD8 T cells and sixteen percent of total input.\n\nBy explicitly preserving population definitions and denominators, we can interpret and compare these frequencies consistently."
     ],
     "es": [
       "Gating Studio conserva el gating jerárquico clásico con conteos exactos y denominadores explícitos. Partimos con el tumor del paciente cinco: once mil quinientas dos células T.",
