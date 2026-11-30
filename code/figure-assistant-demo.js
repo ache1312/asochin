@@ -184,7 +184,7 @@
       if (final) this.drawPages();
       this.slide.classList.toggle("figure-ai-result-shown", final);
       this.slide.querySelector(".figure-context").textContent = final ? "Four requests. The last edited all 21 scatterplots." : "Combine saved results on one page for an article.";
-      if (number === 5 && !window.DECK_STATE?.printing && !document.body.classList.contains("presenter")) this.start();
+      if (number === 5 && !window.DECK_STATE?.printing) this.start();
       else this.close();
     }
 
