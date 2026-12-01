@@ -146,48 +146,48 @@ window.DECK_NOTES = {
   },
   "s-gold": {
     "summary": {
-      "en": "Raw .fcs files omit 5 high-dimensional analytical layers (unmixing, scaling, gates, clustering parameters, annotations); preserving them is essential for audit, handover, and large-scale reuse.",
-      "es": "Los archivos .fcs omiten 5 capas analíticas clave (unmixing, escalado, gates, parámetros de clustering y anotaciones); conservarlas es indispensable para auditar, traspasar y reutilizar cohortes."
+      "en": "Raw .fcs files are only the 15% tip of the iceberg; 85% of the study is hidden analytical context (and missing just one cofactor changes 33% of FlowSOM clusters).",
+      "es": "Los archivos .fcs son solo la punta visible (15%); el 85% del estudio es contexto analítico oculto (y perder un solo cofactor cambia el 33% de los clústeres FlowSOM)."
     },
     "en": [
-      "The second analytical challenge is data volume, reproducibility, and reuse.\n\nA single study has twelve files, a thesis accumulates hundreds, and one active laboratory easily exceeds fourteen thousand FCS files and four billion cells over ten years. Yet an FCS file on disk stores only raw detector numbers. It omits five essential analytical layers: the spectral unmixing and autofluorescence matrix, scaling cofactors, the gating hierarchy, multidimensional parameters for batch correction, UMAP, and FlowSOM, and the biological and clinical annotations.",
-      "When those five layers are scattered across separate tools, everyday laboratory work breaks down: re-checking one marker for a reviewer a year later fails, new students inherit folders of raw files after a thesis finishes, and pooling two cohorts requires reconstructing preprocessing from scratch. At the same time, copying raw FCS files across multiple programs increases storage pressure, which already forced FlowRepository to temporarily suspend new uploads.",
-      "Conversely, projects like 10,000 Immunomes show what becomes possible when published cohorts are reanalyzed together across millions of cells with no new wet-lab experiments. Achieving that level of reuse requires keeping raw FCS files, FlowJo workspaces, and all five analytical layers linked inside one reproducible workspace."
+      "The second analytical challenge is reproducibility and data reuse at scale.\n\nWhat stays archived on disk is only the small tip of the iceberg: raw FCS fluorescence numbers. Underneath the waterline sit five essential analytical layers that do not live inside the FCS file: spectral unmixing and autofluorescence, scaling cofactors, gating hierarchies, high-dimensional parameters, and biological annotations. To show how sensitive this is, changing just one unrecorded parameter, an arcsinh cofactor from one hundred fifty to five, reassigns thirty-three percent of cells to different FlowSOM clusters. Meanwhile, one active laboratory accumulates roughly fourteen thousand FCS files and four billion cells over ten years.",
+      "This rapid growth also creates infrastructure pressure: FlowRepository recently had to pause new uploads due to storage limits, a problem made worse when labs duplicate raw FCS files across multiple disconnected programs.",
+      "By contrast, large meta-analyses such as the 10,000 Immunomes project show that millions of published cells can be reanalyzed with zero new experiments, provided that the whole iceberg, the raw files and their analytical context, travels together."
     ],
     "es": [
-      "El segundo desafío analítico es el volumen de datos, la reproducibilidad y la reutilización.\n\nUn estudio tiene doce archivos, una tesis acumula cientos, y un laboratorio activo supera fácilmente catorce mil archivos FCS y cuatro mil millones de células en diez años. Sin embargo, el archivo FCS en disco guarda solo intensidades crudas y omite cinco capas analíticas esenciales: la matriz de unmixing y autofluorescencia, los cofactores de escalado, la jerarquía de gates, los parámetros multidimensionales de batch, UMAP y FlowSOM, y las anotaciones biológicas y clínicas.",
-      "Cuando esas cinco capas quedan dispersas en programas distintos, el trabajo diario del laboratorio se quiebra: revisar un marcador para un revisor un año después falla, al terminar una tesis el siguiente estudiante hereda carpetas de FCS sueltos y combinar cohortes exige rehacer todo el preprocesamiento. Además, duplicar FCS entre programas agrava la presión de almacenamiento que ya llevó a FlowRepository a suspender temporalmente nuevas cargas.",
-      "En contraste, proyectos como 10,000 Immunomes demuestran que es posible reanalizar cohortes publicadas juntas sobre millones de células sin nuevos experimentos, siempre que los archivos FCS, workspaces y las cinco capas de contexto permanezcan vinculados en un solo espacio reproducible."
+      "El segundo desafío analítico es la reproducibilidad y reutilización de datos a gran escala.\n\nLo que queda archivado en disco es solo la pequeña punta del iceberg: las intensidades crudas del archivo FCS. Bajo la superficie están las cinco capas analíticas que el archivo FCS no guarda: unmixing espectral y autofluorescencia, cofactores de escalado, jerarquías de gates, parámetros multidimensionales y anotaciones biológicas. Para dimensionar su impacto, cambiar un solo parámetro no registrado, el cofactor arcsinh de ciento cincuenta a cinco, cambia de clúster FlowSOM al treinta y tres por ciento de las células. Y mientras tanto, un solo laboratorio activo acumula cerca de catorce mil archivos FCS y cuatro mil millones de células en diez años.",
+      "Este crecimiento también tensiona la infraestructura pública: recientemente FlowRepository debió pausar nuevas cargas por límites de almacenamiento, un problema que empeora cuando duplicamos archivos FCS en distintos programas.",
+      "En contraste, proyectos como 10,000 Immunomes demuestran que millones de células publicadas pueden reanalizarse sin nuevos experimentos, siempre que viaje el iceberg completo: datos crudos y contexto analítico juntos."
     ],
     "cues": {
       "en": [
         {
-          "show": "5 missing layers (left) + lab scale ladder (right)",
-          "point": "1 study (12 FCS) -> 1 thesis (~300) -> 1 lab 10 yrs (~14k FCS, ~4B cells). Raw .fcs omits 5 layers: unmixing/AF, cofactors, .wsp gates, high-D params, annotations."
+          "show": "Iceberg (15% .fcs tip vs 85% submerged) + Lab volume card (~14k FCS / 4B cells)",
+          "point": "Raw .fcs omits 5 layers (unmixing, cofactors, .wsp gates, high-D params, labels); missing just 1 cofactor (150 -> 5) flips 33% of FlowSOM clusters."
         },
         {
-          "show": "3 lab failure cards (bottom-left) + FlowRepository (mid-right)",
-          "point": "Breaks reviewer checks, student handovers, and pooling cohorts; duplicating FCS across tools worsens storage limits (FlowRepository upload pause)."
+          "show": "Middle red card: FlowRepository paused uploads (Oct 2026)",
+          "point": "Public repositories hit storage caps; duplicating raw .fcs files across separate programs multiplies storage waste."
         },
         {
-          "show": "10,000 Immunomes card (bottom-right)",
-          "point": "Cross-study reanalysis with zero new experiments only works when .fcs, .wsp, and all 5 context layers stay bound together.",
-          "bridge": "Keeping those five layers connected is difficult when analysis is split across tools, which is our third challenge."
+          "show": "Bottom blue card: 10,000 Immunomes",
+          "point": "Reanalyzing millions of published cells with zero new experiments only works when the whole iceberg travels together.",
+          "bridge": "Keeping that whole iceberg connected is difficult when analysis is split across separate programs."
         }
       ],
       "es": [
         {
-          "show": "5 capas ausentes (izq) + escala de laboratorio (der)",
-          "point": "1 estudio (12 FCS) -> 1 tesis (~300) -> 1 lab 10 años (~14 mil FCS, ~4B células). El .fcs omite 5 capas: unmixing/AF, cofactores, gates .wsp, parámetros high-D y anotaciones."
+          "show": "Iceberg (15% .fcs vs 85% sumergido) + volumen (~14k FCS / 4B células)",
+          "point": "El .fcs omite 5 capas (unmixing, cofactores, gates .wsp, parámetros high-D, etiquetas); perder 1 solo cofactor (150 -> 5) cambia el 33% de los clústeres."
         },
         {
-          "show": "3 quiebres de lab (abajo izq) + FlowRepository (der)",
-          "point": "Falla al responder revisores, heredar tesis o juntar cohortes; duplicar FCS agrava límites de almacenamiento (pausa en FlowRepository)."
+          "show": "Tarjeta roja: FlowRepository pausó cargas (oct 2026)",
+          "point": "Límites de almacenamiento en repositorios, agravados al duplicar .fcs entre herramientas separadas."
         },
         {
-          "show": "Tarjeta 10,000 Immunomes (abajo der)",
-          "point": "Reanalizar millones de células sin nuevos experimentos exige conservar .fcs, .wsp y las 5 capas en un solo workspace reproducible.",
-          "bridge": "Keeping those five layers connected is difficult when analysis is split across tools, which is our third challenge."
+          "show": "Tarjeta azul: 10,000 Immunomes",
+          "point": "Reanalizar millones de células sin nuevos experimentos solo funciona si viaja el iceberg completo.",
+          "bridge": "Keeping that whole iceberg connected is difficult when analysis is split across separate programs."
         }
       ]
     }

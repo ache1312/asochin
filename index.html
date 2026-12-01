@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261201-v18">
+<link rel="stylesheet" href="code/deck.css?v=20261201-v19">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -83,56 +83,182 @@
 
 <section class="slide act1" id="s-gold" data-time="55" data-title="Raw FCS files alone cannot reproduce or reuse a study">
   <h1>Raw FCS files alone cannot <em>reproduce or reuse a study</em></h1>
-  <div class="body ctx-body">
-    <div class="col ctx-stage">
-      <div class="ctx-disk">
-        <div class="ctx-disk-head">
-          <span class="ctx-badge raw">On disk: raw .fcs only</span>
-          <span class="ctx-meta">Example: 12 ccRCC files · 64 detectors · 138,024 cells</span>
-        </div>
-        <p>Raw FCS files preserve detector intensities per cell, but none of the analytical decisions that turn numbers into biology.</p>
-      </div>
+  <div class="body ice-body">
+    <div class="ice-stage">
+      <svg class="ice-svg" viewBox="0 0 1140 745" width="1140" height="745" role="img" aria-label="Iceberg diagram showing raw FCS files as only the small 15 percent tip above water while 85 percent of the analysis context lies submerged across 5 hidden layers">
+        <defs>
+          <linearGradient id="ice-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0f7ff"/>
+            <stop offset="100%" stop-color="#dbeafe"/>
+          </linearGradient>
+          <linearGradient id="ice-sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0369a1"/>
+            <stop offset="32%" stop-color="#1e40af"/>
+            <stop offset="72%" stop-color="#172554"/>
+            <stop offset="100%" stop-color="#0b132b"/>
+          </linearGradient>
+          <linearGradient id="ice-sub-mid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.95"/>
+            <stop offset="42%" stop-color="#38bdf8" stop-opacity="0.82"/>
+            <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.72"/>
+          </linearGradient>
+          <linearGradient id="ice-sub-left" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.9"/>
+            <stop offset="55%" stop-color="#2563eb" stop-opacity="0.78"/>
+            <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.75"/>
+          </linearGradient>
+          <linearGradient id="ice-sub-right" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.86"/>
+            <stop offset="60%" stop-color="#1d4ed8" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#172554" stop-opacity="0.82"/>
+          </linearGradient>
+          <linearGradient id="ice-ray" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
 
-      <div class="ctx-panel">
-        <div class="ctx-panel-head">
-          <span class="ctx-badge miss">5 analytical layers missing from .fcs</span>
-          <span class="ctx-meta">Required to reproduce, audit, or pool a spectral study</span>
-        </div>
-        <ol class="ctx-layers">
-          <li><b>1</b><div><strong>Spectral unmixing &amp; AF</strong><span>single-stain controls, spillover matrix, autofluorescence</span></div></li>
-          <li><b>2</b><div><strong>Scaling &amp; transforms</strong><span>arcsinh cofactors and channel display ranges</span></div></li>
-          <li><b>3</b><div><strong>Gating hierarchy (.wsp)</strong><span>parent populations, clean-up, and manual gates</span></div></li>
-          <li><b>4</b><div><strong>High-D parameters</strong><span>batch correction, UMAP, and FlowSOM settings</span></div></li>
-          <li><b>5</b><div><strong>Biological annotations</strong><span>cluster labels, patient pairing, and clinical groups</span></div></li>
-        </ol>
-      </div>
+        <!-- Sky & deep ocean backdrop -->
+        <rect x="0" y="0" width="1140" height="206" fill="url(#ice-sky)"/>
+        <rect x="0" y="206" width="1140" height="539" fill="url(#ice-sea)"/>
 
-      <div class="ctx-breaks" data-step="1">
-        <div class="ctx-breaks-head">Where lost context breaks everyday lab work</div>
-        <div class="ctx-break-grid">
-          <div><b>Reviewer check (1 yr later)</b><span>Re-checking one marker fails if cofactors or unmixing were not saved.</span></div>
-          <div><b>Student handover</b><span>A thesis ends and the next analyst inherits folders of raw .fcs files.</span></div>
-          <div><b>Pooling cohorts</b><span>Combining 2024 and 2026 studies requires identical preprocessing lineage.</span></div>
-        </div>
-      </div>
+        <!-- Subtle underwater light shafts -->
+        <polygon points="160,206 270,206 185,745 45,745" fill="url(#ice-ray)"/>
+        <polygon points="390,206 510,206 620,745 430,745" fill="url(#ice-ray)"/>
+
+        <!-- Left proportion gauge: ~15% above / ~85% below -->
+        <g stroke-linecap="round">
+          <path d="M58,52 H46 V196 H58" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+          <text x="68" y="118" fill="#1e3a8a" font-size="30" font-weight="800">15%</text>
+          <text x="68" y="142" fill="#475569" font-size="14.5" font-weight="700">ON DISK</text>
+
+          <path d="M58,224 H46 V706 H58" fill="none" stroke="#7dd3fc" stroke-width="2.2"/>
+          <text x="68" y="458" fill="#ffffff" font-size="32" font-weight="800">85%</text>
+          <text x="68" y="483" fill="#bae6fd" font-size="14.5" font-weight="700">HIDDEN</text>
+          <text x="68" y="501" fill="#bae6fd" font-size="14.5" font-weight="700">CONTEXT</text>
+        </g>
+
+        <!-- ABOVE-WATER ICEBERG TIP -->
+        <g>
+          <polygon points="338,44 228,206 322,206" fill="#ffffff"/>
+          <polygon points="282,126 228,206 286,206" fill="#e0f2fe"/>
+          <polygon points="338,44 322,206 402,206 374,112" fill="#e0f2fe"/>
+          <polygon points="374,112 402,206 460,206 418,128" fill="#bae6fd"/>
+          <polyline points="228,206 338,44 374,112 418,128 460,206" fill="none" stroke="#93c5fd" stroke-width="1.6"/>
+        </g>
+
+        <!-- SUBMERGED MASSIVE ICEBERG -->
+        <g>
+          <!-- Left facet -->
+          <polygon points="228,206 146,326 172,516 266,686 336,712 296,466 290,206" fill="url(#ice-sub-left)"/>
+          <!-- Center luminous facet -->
+          <polygon points="290,206 296,466 336,712 428,654 446,422 402,206" fill="url(#ice-sub-mid)"/>
+          <!-- Right shadow facet -->
+          <polygon points="402,206 446,422 428,654 522,504 536,318 460,206" fill="url(#ice-sub-right)"/>
+          <!-- Sculptural inner crystalline ridge lines -->
+          <path d="M290,206 L296,466 L336,712 M402,206 L446,422 L428,654 M146,326 L296,466 L446,422 L536,318 M172,516 L336,712 M296,466 L428,654" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.4"/>
+          <polygon points="228,206 146,326 172,516 266,686 336,712 428,654 522,504 536,318 460,206" fill="none" stroke="rgba(186,230,253,0.42)" stroke-width="1.6"/>
+        </g>
+
+        <!-- Crisp ocean waterline wave -->
+        <path d="M0,206 Q95,199 190,206 T380,206 T570,206 T760,206 T950,206 T1140,206" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="3"/>
+        <path d="M210,213 Q344,207 478,213" fill="none" stroke="rgba(224,242,254,0.7)" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="1114" y="196" text-anchor="end" fill="#1d4ed8" font-size="12.5" font-weight="800" letter-spacing="0.08em">WATERLINE · WHAT GETS ARCHIVED ON DISK</text>
+
+        <!-- Leader line + floating white card for Tip (Raw .fcs) -->
+        <line x1="428" y1="126" x2="574" y2="126" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <circle cx="428" cy="126" r="4.5" fill="#2563eb"/>
+        <g transform="translate(574, 58)">
+          <rect x="0" y="0" width="540" height="116" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.6"/>
+          <rect x="18" y="16" width="166" height="24" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+          <text x="101" y="32" text-anchor="middle" fill="#1d4ed8" font-size="12.5" font-weight="800" letter-spacing="0.05em">RAW .FCS FILE ONLY</text>
+          <text x="18" y="68" fill="#0f172a" font-size="22" font-weight="700">Fluorescence numbers per cell</text>
+          <text x="18" y="95" fill="#475569" font-size="15.5" font-weight="600">Example: 12 ccRCC files · 64 raw detectors · 138,024 cells</text>
+        </g>
+
+        <!-- 5 Submerged Hidden Context Strata (right side, connected to iceberg) -->
+        <!-- Layer 1 -->
+        <line x1="494" y1="278" x2="574" y2="278" stroke="#7dd3fc" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <circle cx="494" cy="278" r="4.5" fill="#7dd3fc"/>
+        <g transform="translate(574, 240)">
+          <rect x="0" y="0" width="540" height="76" rx="12" fill="rgba(15,23,42,0.52)" stroke="rgba(125,211,252,0.34)" stroke-width="1.3"/>
+          <circle cx="28" cy="38" r="14" fill="#0284c7"/>
+          <text x="28" y="43" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">1</text>
+          <text x="54" y="33" fill="#ffffff" font-size="19.5" font-weight="700">Spectral unmixing &amp; autofluorescence</text>
+          <text x="54" y="56" fill="#bae6fd" font-size="15" font-weight="500">Single-stain reference controls, spillover matrix, AF extraction</text>
+        </g>
+
+        <!-- Layer 2 (Empirical 33% Cofactor Proof!) -->
+        <line x1="530" y1="370" x2="574" y2="370" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="530" cy="370" r="5" fill="#fbbf24"/>
+        <g transform="translate(574, 330)">
+          <rect x="0" y="0" width="540" height="82" rx="12" fill="rgba(120,53,15,0.42)" stroke="#fbbf24" stroke-width="1.8"/>
+          <circle cx="28" cy="41" r="14" fill="#f59e0b"/>
+          <text x="28" y="46" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">2</text>
+          <text x="54" y="33" fill="#ffffff" font-size="19.5" font-weight="700">Scaling &amp; arcsinh cofactors</text>
+          <text x="54" y="58" fill="#fde68a" font-size="15.5" font-weight="700">Real test: 1 missing cofactor (150 → 5) flips 33% of clusters</text>
+        </g>
+
+        <!-- Layer 3 -->
+        <line x1="522" y1="464" x2="574" y2="464" stroke="#7dd3fc" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <circle cx="522" cy="464" r="4.5" fill="#7dd3fc"/>
+        <g transform="translate(574, 426)">
+          <rect x="0" y="0" width="540" height="76" rx="12" fill="rgba(15,23,42,0.52)" stroke="rgba(125,211,252,0.34)" stroke-width="1.3"/>
+          <circle cx="28" cy="38" r="14" fill="#0284c7"/>
+          <text x="28" y="43" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">3</text>
+          <text x="54" y="33" fill="#ffffff" font-size="19.5" font-weight="700">Gating hierarchy (.wsp)</text>
+          <text x="54" y="56" fill="#bae6fd" font-size="15" font-weight="500">Clean-up gates, live singlets, and parent T-cell lineage</text>
+        </g>
+
+        <!-- Layer 4 -->
+        <line x1="482" y1="556" x2="574" y2="556" stroke="#7dd3fc" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <circle cx="482" cy="556" r="4.5" fill="#7dd3fc"/>
+        <g transform="translate(574, 518)">
+          <rect x="0" y="0" width="540" height="76" rx="12" fill="rgba(15,23,42,0.52)" stroke="rgba(125,211,252,0.34)" stroke-width="1.3"/>
+          <circle cx="28" cy="38" r="14" fill="#0284c7"/>
+          <text x="28" y="43" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">4</text>
+          <text x="54" y="33" fill="#ffffff" font-size="19.5" font-weight="700">High-D parameters &amp; seeds</text>
+          <text x="54" y="56" fill="#bae6fd" font-size="15" font-weight="500">Batch correction method, UMAP coordinates, FlowSOM grid</text>
+        </g>
+
+        <!-- Layer 5 -->
+        <line x1="428" y1="648" x2="574" y2="648" stroke="#7dd3fc" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <circle cx="428" cy="648" r="4.5" fill="#7dd3fc"/>
+        <g transform="translate(574, 610)">
+          <rect x="0" y="0" width="540" height="76" rx="12" fill="rgba(15,23,42,0.52)" stroke="rgba(125,211,252,0.34)" stroke-width="1.3"/>
+          <circle cx="28" cy="38" r="14" fill="#0284c7"/>
+          <text x="28" y="43" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">5</text>
+          <text x="54" y="33" fill="#ffffff" font-size="19.5" font-weight="700">Biological labels &amp; study pairing</text>
+          <text x="54" y="56" fill="#bae6fd" font-size="15" font-weight="500">Curated population names, blood/tumor pairs, clinical metadata</text>
+        </g>
+      </svg>
     </div>
 
-    <div class="col grow facts gold-facts">
-      <div class="card scale-card">
-        <div class="scale-head"><span>Data accumulation in one active lab</span><span class="tag gold">high volume</span></div>
-        <div class="scale-ladder">
-          <div><small>1 study</small><b>12 FCS</b><span>~140k T cells</span></div>
-          <span class="scale-arr" aria-hidden="true">→</span>
-          <div><small>1 thesis</small><b>~300 FCS</b><span>~90M cells</span></div>
-          <span class="scale-arr" aria-hidden="true">→</span>
-          <div class="hi"><small>1 lab · 10 yrs</small><b>~14,000 FCS</b><span>~4 billion cells</span></div>
+    <div class="col grow ice-side">
+      <div class="ice-kpi gold">
+        <span class="ice-k-eye">Lab volume · 10 years</span>
+        <div class="ice-k-big">~14,000 FCS <span>· 4B cells</span></div>
+        <div class="ice-bars" aria-hidden="true">
+          <div><small>1 study</small><i style="width:12%"></i><b>12</b></div>
+          <div><small>1 thesis</small><i style="width:36%"></i><b>~300</b></div>
+          <div class="hi"><small>1 lab · 10 yrs</small><i style="width:100%"></i><b>~14k</b></div>
         </div>
       </div>
-      <div class="fact" data-step="1"><b>Storage pressure &amp; file duplication</b><span>FlowRepository suspended new uploads due to storage limits (26 Oct 2026). Copying raw .fcs files across 3 to 4 disconnected tools multiplies that burden.</span></div>
-      <div class="fact reuse-card" data-step="2"><b>The payoff: reanalysis at scale (10,000 Immunomes)</b><span>Published ImmPort studies were pooled across millions of cells with zero new wet-lab experiments. <b class="in">Reuse only works when .fcs, .wsp, and all 5 context layers stay bound in one reproducible workspace.</b></span></div>
+
+      <div class="ice-kpi warn" data-step="1">
+        <span class="ice-k-eye">Storage limit · Oct 2026</span>
+        <h3>FlowRepository paused new uploads</h3>
+        <p>Public storage limits hit, worsened when labs duplicate raw .fcs files across separate programs.</p>
+      </div>
+
+      <div class="ice-kpi blue" data-step="2">
+        <span class="ice-k-eye">Reuse at scale · Cell Rep 2018</span>
+        <h3>10,000 Immunomes</h3>
+        <p>Millions of published cells reanalyzed with zero new experiments. <b>Only possible when the whole iceberg travels together.</b></p>
+      </div>
     </div>
   </div>
-  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).<br>10,000 Immunomes: Zalocusky et al., <em>Cell Rep</em> 2018 · FlowRepository (26 Oct 2026).</span><span class="num"></span></div>
+  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Cofactor sensitivity test (arcsinh 150 → 5, 33% FlowSOM reassignment, 6,000 T cells) · Hidalgo et al., <em>bioRxiv</em> 2026.<br>10,000 Immunomes: Zalocusky et al., <em>Cell Rep</em> 2018 · FlowRepository storage notice (26 Oct 2026).</span><span class="num"></span></div>
   
 </section>
 
@@ -757,7 +883,7 @@ window.PRESENTER = {
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>
 <script src="code/apptour.js?v=20261201-v11"></script>
-<script src="data/presenter-notes.js?v=20261201-v18"></script>
+<script src="data/presenter-notes.js?v=20261201-v19"></script>
 <script src="code/deck.js?v=20261201-v15"></script>
 <script src="code/presenter-tools.js?v=20261129-final"></script>
 </body>
