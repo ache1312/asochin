@@ -30,68 +30,68 @@ window.DECK_NOTES = {
   },
   "s-spec": {
     "summary": {
-      "en": "Spectral unmixing decomposes a 64-detector mixed signal into one intensity per marker; expanding panels shifts the bottleneck to analysis.",
-      "es": "El unmixing espectral descompone la señal mezclada de 64 detectores en una intensidad por marcador; ampliar paneles traslada el cuello de botella al análisis."
+      "en": "One kidney tumor T cell illustrates how 64-detector unmixing yields clean marker intensities, shifting the bottleneck to three analytical challenges.",
+      "es": "Una célula T de tumor renal muestra cómo el unmixing en 64 detectores separa cada marcador, desplazando el cuello de botella a tres desafíos analíticos."
     },
     "en": [
-      "Spectral flow cytometry increases the number of markers measured per cell by recording the complete emission spectrum.\n\nHere we show one real T cell from a human renal tumor measured across sixty-four detectors. The instrument records a single combined fluorescence curve.",
-      "Using single-stain controls, we obtain the pure reference spectrum of each fluorophore in the panel. In this study we have eighteen reference signatures plus cellular autofluorescence.",
-      "Spectral unmixing resolves that combined spectrum mathematically into one intensity value per fluorophore. On the right, this cell resolves as a CD8, CD69, PD-1, TIM-3, and CD39 positive tumor-resident exhausted T cell.",
-      "This allows larger panels in a single tube while modeling autofluorescence directly. FlowCV supports conventional flow cytometry as well, though today we focus on spectral data.",
-      "Measuring more parameters per cell shifts the bottleneck from acquisition to data analysis, creating three main challenges: phenotypic complexity, high-volume data reuse, and method integration."
+      "Here we have a single T cell from a human kidney tumor measured on a spectral cytometer. Instead of one detector per dye, sixty-four detectors capture its full fluorescence spectrum as one mixed curve.",
+      "From single-stain controls, we know the pure spectral signature of each fluorophore in our eighteen-color panel, including cellular autofluorescence.",
+      "Spectral unmixing separates that mixed curve into one clean intensity per marker. On the right, we can now read this cell's phenotype directly, here an exhausted tumor-resident CD8 T cell.",
+      "That lets us measure far more markers in a single tube and account for autofluorescence. Of course, FlowCV works with conventional panels too, though today I will focus on spectral data. The trade-off is that controls must be well matched, and we end up with many more dimensions to interpret together.",
+      "As a result, data analysis becomes the main limit, with three concrete challenges: phenotypic complexity, data volume and reuse, and fragmented tools. Let's look at each one."
     ],
     "es": [
-      "La citometría espectral amplía el número de marcadores medidos por célula al registrar el espectro completo de emisión.\n\nAquí mostramos una célula T real de un tumor renal humano medida en sesenta y cuatro detectores. El equipo registra una sola curva combinada de fluorescencia.",
-      "Mediante controles de tinción individual obtenemos la firma espectral pura de cada fluoróforo del panel. En este estudio tenemos dieciocho firmas de referencia más la autofluorescencia celular.",
-      "El unmixing espectral resuelve matemáticamente esa curva en un valor de intensidad por fluoróforo. A la derecha, esta célula se identifica como una CD8 residente agotada positiva para CD69, PD-1, TIM-3 y CD39.",
-      "Esto permite paneles más amplios en un solo tubo y modelar la autofluorescencia directamente. FlowCV también soporta citometría convencional, aunque hoy nos enfocaremos en espectral.",
-      "Medir más parámetros por célula traslada el cuello de botella desde la adquisición hacia el análisis, generando tres desafíos principales: complejidad fenotípica, volumen y reutilización de datos, e integración de métodos."
+      "Aquí tenemos una sola célula T de un tumor renal humano medida en un citómetro espectral. En lugar de un detector por fluoróforo, sesenta y cuatro detectores capturan su espectro completo de fluorescencia como una sola curva mezclada.",
+      "A partir de controles de tinción individual conocemos la firma espectral pura de cada fluoróforo en nuestro panel de dieciocho colores, incluyendo la autofluorescencia celular.",
+      "El unmixing espectral separa esa curva mezclada en una intensidad limpia por marcador. A la derecha ya podemos leer directamente el fenotipo de esta célula: aquí, una célula T CD8 residente agotada de tumor.",
+      "Esto nos permite medir muchos más marcadores en un solo tubo y descontar la autofluorescencia. Por supuesto, FlowCV también funciona con paneles convencionales, aunque hoy me enfocaré en datos espectrales. La contrapartida es que los controles deben coincidir bien con el panel y terminamos con muchas más dimensiones que interpretar en conjunto.",
+      "En consecuencia, el análisis de datos pasa a ser el principal límite, con tres desafíos concretos: complejidad fenotípica, volumen y reutilización de datos, y herramientas fragmentadas. Revisemos cada uno."
     ],
     "cues": {
       "en": [
         {
-          "show": "1 real ccRCC tumor T cell across 64 detectors",
-          "point": "The cytometer records one mixed fluorescence curve, not isolated marker channels."
+          "show": "1 real kidney tumor T cell across 64 detectors",
+          "point": "64 detectors capture the full emission spectrum as one mixed curve."
         },
         {
           "show": "Single-stain reference fingerprints below",
-          "point": "18 pure dye signatures + cellular autofluorescence."
+          "point": "Pure spectral signature for each dye in our 18-color panel + autofluorescence."
         },
         {
-          "show": "Decomposed spectrum + marker bar chart on right",
-          "point": "Unmixing assigns one value per marker: CD8+ CD69+ PD-1+ TIM-3+ CD39+ resident exhausted T cell."
+          "show": "Unmixed spectrum + marker bars on right",
+          "point": "Unmixing yields one clean value per marker; cell reads directly as an exhausted tumor-resident CD8 T cell."
         },
         {
-          "show": "Spectral summary card",
-          "point": "More markers per tube + explicit autofluorescence. FlowCV also supports conventional panels."
+          "show": "Spectral flow cytometry (+/- box)",
+          "point": "Gain: more markers + autofluorescence (FlowCV also supports conventional). Trade-off: matched controls + many more dimensions to interpret jointly."
         },
         {
-          "show": "Three analytical challenges box",
-          "point": "Bottleneck shifts to analysis: 1) complexity, 2) data volume & reuse, 3) method integration.",
-          "bridge": "Let's examine the first challenge: phenotypic complexity."
+          "show": "Three analytical challenges cards",
+          "point": "Analysis becomes the limit: 1) phenotypic complexity, 2) data volume & reuse, 3) fragmented tools.",
+          "bridge": "Let's look at the first challenge: phenotypic complexity."
         }
       ],
       "es": [
         {
           "show": "1 célula T real de tumor renal en 64 detectores",
-          "point": "El equipo registra una curva mezclada, no señales separadas por anticuerpo."
+          "point": "64 detectores capturan todo el espectro de emisión como una sola curva mezclada."
         },
         {
-          "show": "Huellas espectrales single-stain abajo",
-          "point": "18 firmas puras de fluoróforos + autofluorescencia celular."
+          "show": "Firmas espectrales single-stain abajo",
+          "point": "Firma pura de cada fluoróforo del panel de 18 colores + autofluorescencia."
         },
         {
           "show": "Espectro descompuesto + barras a la derecha",
-          "point": "Un valor por marcador: célula CD8+ CD69+ PD-1+ TIM-3+ CD39+ residente agotada."
+          "point": "Unmixing da una intensidad limpia por marcador; a la derecha se lee una CD8 residente agotada."
         },
         {
-          "show": "Resumen de citometría espectral",
-          "point": "Más marcadores por tubo + autofluorescencia explícita. FlowCV también soporta convencional."
+          "show": "Caja Spectral flow cytometry (+/-)",
+          "point": "Ventaja: más marcadores + autofluorescencia (FlowCV también soporta convencional). Costo: controles bien pareados y muchas más dimensiones juntas."
         },
         {
-          "show": "Caja de tres desafíos analíticos",
-          "point": "Cuello de botella pasa al análisis: 1) complejidad, 2) volumen y reúso, 3) integración.",
-          "bridge": "Let's examine the first challenge: phenotypic complexity."
+          "show": "Tarjetas Three analytical challenges",
+          "point": "El análisis es el límite: 1) complejidad fenotípica, 2) volumen y reúso, 3) herramientas fragmentadas.",
+          "bridge": "Let's look at the first challenge: phenotypic complexity."
         }
       ]
     }
