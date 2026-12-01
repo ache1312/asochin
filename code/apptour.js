@@ -191,7 +191,7 @@
     chapters: [
       [
         { img: "cd8/share-viewer.jpg", cam: FULL, ring: [[17, 89, 1566, 40]], cur: null,
-          cap: "A collaborator opens <b>ccRCC – CD8 blood and tumor</b> with read-only access." },
+          cap: "A collaborator opens <b>ccRCC · CD8 blood and tumor</b> with read-only access." },
       ],
       [
         { img: "cd8/share-layout.jpg", cam: FULL, ring: null, cur: null,
@@ -282,7 +282,7 @@
       ],
       [
         { img: "chain/c-figure-fit.jpg", cam: [640, 520, 2.32], ring: [[495, 495, 430, 82]], cur: null,
-          cap: "<b>Upstream preparation:</b> Spectral Unmixing, arcsinh scaling, and Batch Correction—every method and parameter saved." },
+          cap: "<b>Upstream preparation:</b> Spectral Unmixing, arcsinh scaling, and Batch Correction, with every method and parameter saved." },
       ],
       [
         { img: "chain/c-figure-fit.jpg", cam: [1205, 520, 2.32], ring: [[920, 495, 580, 82]], cur: null,

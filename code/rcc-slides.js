@@ -314,7 +314,7 @@
       if (this.cap) {
         const caps = [
           "Real FlowCV <b>Spectral Unmixing Studio</b>: <b>2 focused methods</b> (FlowCV reference windows + Honeychrome) and <b>64 / 64 Cytek Aurora detectors</b> with AF extraction.",
-          "<b>Result diagnostics:</b> normalized reference spectra across 64 detectors and cosine similarity matrix—<b>0 outputs to review · 0 very similar pairs</b>.",
+          "<b>Result diagnostics:</b> normalized reference spectra across 64 detectors and cosine similarity matrix: <b>0 outputs to review · 0 very similar pairs</b>.",
           "<b>Before vs after across 3 real ccRCC patients:</b> strong 45° diagonal spillover in raw detectors (V13-A vs V15-A) resolves into clean orthogonal <b>CD45RO vs CX3CR1</b> populations.",
         ];
         this.cap.innerHTML = caps[k];
@@ -511,7 +511,7 @@
       if (this.cap) {
         const caps = [
           "One scaled input, three parallel branches tested: <b>MNN · CyCombine · Harmony</b>, each with its own UMAP and FlowSOM.",
-          "<b>MNN batch correction result:</b> removes technical inter-patient drift while preserving blood–tumor shifts in <b>6 / 6 patients</b>.",
+          "<b>MNN batch correction result:</b> removes technical inter-patient drift while preserving blood and tumor shifts in <b>6 / 6 patients</b>.",
           "<b>FlowCV vs Cata's original OMIQ analysis:</b> median cluster marker-profile correlation <b>r = 0.91 (CD8)</b> and <b>r = 0.95 (CD4)</b>.",
         ];
         this.cap.innerHTML = caps[k];
