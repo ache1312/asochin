@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261201-v5">
+<link rel="stylesheet" href="code/deck.css?v=20261201-v6">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -397,8 +397,85 @@
 </section>
 
 
+<section class="slide" id="s-unique" data-time="75" data-title="Capabilities not found in any other cytometry software">
+  <h1>Capabilities <em>not found in any other</em> cytometry software</h1>
+  <p class="uq-sub">Six production features unique to FlowCV—absent from commercial suites (FlowJo, OMIQ, Cytobank, FCS Express, SpectroFlo) and free tools alike.</p>
+  <div class="body uq-wrap">
+    <div class="uq-grid">
+      <article class="uq-card">
+        <div class="uq-top">
+          <span class="uq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+          <span class="uq-tag ai">AI · MCP Protocol</span>
+        </div>
+        <h3>Native MCP Server for AI Agents</h3>
+        <p>Connect <b>ChatGPT, Claude, or lab agents</b> via OAuth2 (<b>16 live tools</b>) to inspect datasets, QC reports, and workflow drafts.</p>
+        <div class="uq-foot">First cytometry platform with native MCP · human review enforced</div>
+      </article>
 
+      <article class="uq-card">
+        <div class="uq-top">
+          <span class="uq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span>
+          <span class="uq-tag ai">AI · Voice &amp; Diff</span>
+        </div>
+        <h3>Natural-Language &amp; Voice Figure Assistant</h3>
+        <p>Type or <b>dictate</b> styling edits across <b>20+ linked panels at once</b>—inspect a <b>Current → Proposed</b> diff table before applying.</p>
+        <div class="uq-foot">Zero mutation of underlying cells, gates, or statistics</div>
+      </article>
 
+      <article class="uq-card">
+        <div class="uq-top">
+          <span class="uq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="9" height="12" rx="1.5"/><rect x="13" y="4" width="9" height="12" rx="1.5"/><path d="M5 20h3M16 20h3M6.5 16v4M17.5 16v4"/></svg></span>
+          <span class="uq-tag ux">Dual-Screen Web</span>
+        </div>
+        <h3>Live Synced Dual-Screen Studios</h3>
+        <p>Auto-detects external monitors (<b>2nd Screen</b>): keep the DAG on Screen 1 while gating, unmixing, or inspecting SOM trees live on Screen 2.</p>
+        <div class="uq-foot">Browser-native multi-monitor sync · zero desktop install</div>
+      </article>
+
+      <article class="uq-card" data-step="1">
+        <div class="uq-top">
+          <span class="uq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 17 9 5 9-5"/><path d="m3 12 9 5 9-5"/></svg></span>
+          <span class="uq-tag exp">3D &amp; Publication Export</span>
+        </div>
+        <h3>Interactive 3D HTML, MP4 &amp; Prism <code>.pzfx</code></h3>
+        <p>Export <b>standalone interactive 3D HTML</b> for reviewers (no install), <b>3D orbit MP4</b> videos, editable <b>.pptx</b>, and native <b>GraphPad .pzfx</b>.</p>
+        <div class="uq-foot">All four formats directly from one linked Figure Studio</div>
+      </article>
+
+      <article class="uq-card" data-step="1">
+        <div class="uq-top">
+          <span class="uq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="uq-tag rep">Cryptographic Lineage</span>
+        </div>
+        <h3>Stale-Output Guard &amp; Portable <code>.fcv</code></h3>
+        <p>Hash-verified DAG lineage <b>refuses outdated results</b>, runs surgical partial updates, and packs data + workflow + results into one <b>.fcv</b> bundle.</p>
+        <div class="uq-foot">Bit-identical partial runs · self-contained offline reproducibility</div>
+      </article>
+
+      <article class="uq-card" data-step="1">
+        <div class="uq-top">
+          <span class="uq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 11 15.5 6M8.5 12h7M8.5 13l7 5"/></svg></span>
+          <span class="uq-tag open">Parallel Open Engine</span>
+        </div>
+        <h3>Parallel 4×8×6 Engine &amp; FlowJo <code>.wsp</code></h3>
+        <p>Benchmark <b>4 unmixing</b>, <b>8 batch</b>, and <b>6 3D trajectory</b> methods in parallel without duplicating FCS files—plus native <b>.wsp</b> &amp; <b>Gating-by-Example</b>.</p>
+        <div class="uq-foot">Slingshot · PAGA · VIA · CytoTree · Wishbone · Wanderlust</div>
+      </article>
+    </div>
+
+    <div class="uq-vs" data-step="2">
+      <div class="uq-vs-left">
+        <span class="uq-vs-k">Not available together in</span>
+        <span class="uq-vs-list">FlowJo · OMIQ · Cytobank · FCS Express · SpectroFlo · Floreada · R / CATALYST</span>
+      </div>
+      <div class="uq-vs-right">
+        <b>All 6 live in FlowCV today</b>
+        <span>$0 for academia · Self-hostable via Docker</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Verified across FlowCV production modules (v2026) vs commercial and open-source cytometry suites.</span><span class="num"></span></div>
+</section>
 
 
 <section class="slide" id="s-access" data-time="50" data-title="FlowCV runs free on the web for academia or locally via Docker">
@@ -546,7 +623,7 @@ window.PRESENTER = {
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>
 <script src="code/apptour.js?v=20261130-v4"></script>
-<script src="data/presenter-notes.js?v=20261201-v5"></script>
+<script src="data/presenter-notes.js?v=20261201-v6"></script>
 <script src="code/deck.js?v=20261129-keymsg"></script>
 <script src="code/presenter-tools.js?v=20261129-final"></script>
 </body>
