@@ -639,13 +639,11 @@ window.DECK_NOTES = {
     },
     "en": [
       "Beyond replicating commercial workflows on real ccRCC data, FlowCV includes six capabilities that are already running in production.\n\nIn the top row, FlowCV provides a native Model Context Protocol server with sixteen OAuth-scoped tools so ChatGPT, Claude, or lab agents can inspect datasets and draft workflows under mandatory human review. Next is our natural-language and voice Figure Assistant for batch-styling twenty or more panels through a diff table. Third are live synced dual-screen web studios, keeping the workflow graph on Screen 1 while gating, unmixing, or inspecting SOM trees on Screen 2.",
-      "In the bottom row, Figure Studio exports self-contained interactive 3D HTML files for reviewers, orbit MP4 videos, editable PowerPoint slides, and native GraphPad Prism files.\n\nFor reproducibility, hash-verified lineage blocks reuse of outdated outputs whenever an upstream parameter changes, and packages data, workflow, and results into one portable .fcv file. Finally, the parallel engine compares two unmixing, six batch, eight embedding, four clustering, and six trajectory methods without duplicating FCS files, alongside native FlowJo workspace import.",
-      "No single commercial or open cytometry suite combines all six capabilities today. All six are live in FlowCV, free for academia and self-hostable via Docker."
+      "In the bottom row, Figure Studio exports self-contained interactive 3D HTML files for reviewers, orbit MP4 videos, editable PowerPoint slides, and native GraphPad Prism files.\n\nFor reproducibility, hash-verified lineage blocks reuse of outdated outputs whenever an upstream parameter changes, and packages data, workflow, and results into one portable .fcv file. Finally, the parallel engine compares two unmixing, six batch, eight embedding, four clustering, and six trajectory methods without duplicating FCS files, alongside native FlowJo workspace import."
     ],
     "es": [
       "Más allá de replicar flujos comerciales en datos reales de ccRCC, FlowCV incorpora seis capacidades ya operativas en producción.\n\nEn la fila superior, FlowCV ofrece un servidor MCP nativo con dieciséis herramientas vía OAuth2 para conectar ChatGPT, Claude o agentes de laboratorio bajo revisión humana obligatoria; el asistente de figuras por texto y voz para editar en bloque más de veinte paneles revisando cambios previos; y estudios web sincronizados en doble pantalla para mantener el flujo en una pantalla mientras se hace gating, unmixing o revisión SOM en la segunda.",
-      "En la fila inferior, Figure Studio exporta archivos HTML 3D interactivos para revisores, videos orbitales MP4, presentaciones editables y archivos nativos de GraphPad Prism.\n\nEn reproducibilidad, el linaje verificado por hash bloquea la reutilización de salidas obsoletas cuando cambia un parámetro previo y empaqueta datos, flujo y resultados en un archivo portable .fcv. Finalmente, el motor paralelo compara dos métodos de unmixing, seis de batch, ocho de embedding, cuatro de clustering y seis trayectorias sin duplicar FCS, con importación nativa de workspaces FlowJo.",
-      "Ninguna plataforma comercial o abierta reúne estas seis capacidades hoy. Las seis están funcionando en FlowCV, gratis para la academia y desplegables con Docker."
+      "En la fila inferior, Figure Studio exporta archivos HTML 3D interactivos para revisores, videos orbitales MP4, presentaciones editables y archivos nativos de GraphPad Prism.\n\nEn reproducibilidad, el linaje verificado por hash bloquea la reutilización de salidas obsoletas cuando cambia un parámetro previo y empaqueta datos, flujo y resultados en un archivo portable .fcv. Finalmente, el motor paralelo compara dos métodos de unmixing, seis de batch, ocho de embedding, cuatro de clustering y seis trayectorias sin duplicar FCS, con importación nativa de workspaces FlowJo."
     ],
     "cues": {
       "en": [
@@ -655,11 +653,7 @@ window.DECK_NOTES = {
         },
         {
           "show": "Bottom 3 cards (Export, Lineage, Parallel Engine)",
-          "point": "4) Interactive 3D HTML, MP4, .pptx, Prism .pzfx; 5) Hash lineage blocking stale outputs + .fcv bundle; 6) Parallel engine (2/6/8/4/6) + FlowJo .wsp."
-        },
-        {
-          "show": "Bottom comparison bar",
-          "point": "Not combined in FlowJo, OMIQ, Cytobank, FCS Express, SpectroFlo, Floreada, or R/CATALYST. Live today, $0 for academia.",
+          "point": "4) Interactive 3D HTML, MP4, .pptx, Prism .pzfx; 5) Hash lineage blocking stale outputs + .fcv bundle; 6) Parallel engine (2/6/8/4/6) + FlowJo .wsp.",
           "bridge": "Here is how your laboratory can access FlowCV today."
         }
       ],
@@ -670,11 +664,7 @@ window.DECK_NOTES = {
         },
         {
           "show": "3 tarjetas inferiores (Exportación, linaje, motor)",
-          "point": "4) 3D HTML interactivo, MP4, .pptx, Prism .pzfx; 5) Bloqueo de salidas obsoletas + paquete .fcv; 6) Motor paralelo (2/6/8/4/6) + .wsp FlowJo."
-        },
-        {
-          "show": "Barra inferior comparativa",
-          "point": "No disponibles juntas en FlowJo, OMIQ, Cytobank, FCS Express, SpectroFlo, Floreada ni R/CATALYST. Gratis academia.",
+          "point": "4) 3D HTML interactivo, MP4, .pptx, Prism .pzfx; 5) Bloqueo de salidas obsoletas + paquete .fcv; 6) Motor paralelo (2/6/8/4/6) + .wsp FlowJo.",
           "bridge": "Here is how your laboratory can access FlowCV today."
         }
       ]
