@@ -818,6 +818,7 @@
   FIGS["s-gold"] = {
     init(el) {
       const g = (id) => el.querySelector("#" + id);
+      if (!g("gold-plots") || !g("e-years")) return;
       const upd = () => {
         const y = +g("e-years").value, e = +g("e-exp").value, s = +g("e-smp").value, ev = EV[+g("e-ev").value];
         g("o-years").textContent = y; g("o-exp").textContent = e; g("o-smp").textContent = s; g("o-ev").textContent = ev >= 1e6 ? nf(ev / 1e6) + " M" : nf(ev / 1000) + tr(" mil", "k");
@@ -831,6 +832,7 @@
       this.c = g("gold-plots"); this.cap = g("gold-cap"); this.a = 0; this.t = 0; this.step(0);
     },
     enter() {
+      if (!this.c || !this.years) return;
       // count the years up so the total grows in front of the audience
       const t0 = performance.now(), to = this.target, tick = (t) => {
         const f = Math.min(1, (t - t0) / 1800); this.years.value = Math.max(1, Math.round(1 + (to - 1) * (1 - Math.pow(1 - f, 2)))); this.upd();
@@ -843,6 +845,7 @@
     },
     leave() { this.active = false; },
     step(n) {
+      if (!this.c || !this.cap) return;
       this.t = n >= 1 ? 1 : 0; if (STATE.printing || !this.active) this.a = this.t;
       const KG = window.DECK_DIMS;
       if (KG) this.cap.innerHTML = n >= 1

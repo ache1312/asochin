@@ -146,58 +146,48 @@ window.DECK_NOTES = {
   },
   "s-gold": {
     "summary": {
-      "en": "Labs accumulate thousands of FCS files and millions of cells; scaling and reusing cohorts requires keeping .fcs, .wsp, and analytical context linked.",
-      "es": "Los laboratorios acumulan miles de FCS y millones de células; escalar y reutilizar cohortes exige conservar juntos .fcs, .wsp y el contexto analítico."
+      "en": "Raw .fcs files omit 5 high-dimensional analytical layers (unmixing, scaling, gates, clustering parameters, annotations); preserving them is essential for audit, handover, and large-scale reuse.",
+      "es": "Los archivos .fcs omiten 5 capas analíticas clave (unmixing, escalado, gates, parámetros de clustering y anotaciones); conservarlas es indispensable para auditar, traspasar y reutilizar cohortes."
     },
     "en": [
-      "The second challenge is data volume and reuse.\n\nEven a single active immunology laboratory accumulates thousands of FCS files and hundreds of millions of cells over several years. On the left is what is stored on disk: raw fluorescence measurements per cell.",
-      "Interpreting those numbers, or revisiting a cohort years later, depends on analytical context that is not stored in the FCS file itself: the transformation scale, the gating hierarchy, and the population annotations.",
-      "Data accumulation also creates infrastructure constraints. FlowRepository recently suspended new experiment uploads temporarily due to storage limits.",
-      "At the same time, initiatives like the 10,000 Immunomes project demonstrate the value of reanalyzing published cohorts together across millions of cells, provided that the FCS files, workspace files, and analytical context remain connected."
+      "The second analytical challenge is data volume, reproducibility, and reuse.\n\nA single study has twelve files, a thesis accumulates hundreds, and one active laboratory easily exceeds fourteen thousand FCS files and four billion cells over ten years. Yet an FCS file on disk stores only raw detector numbers. It omits five essential analytical layers: the spectral unmixing and autofluorescence matrix, scaling cofactors, the gating hierarchy, multidimensional parameters for batch correction, UMAP, and FlowSOM, and the biological and clinical annotations.",
+      "When those five layers are scattered across separate tools, everyday laboratory work breaks down: re-checking one marker for a reviewer a year later fails, new students inherit folders of raw files after a thesis finishes, and pooling two cohorts requires reconstructing preprocessing from scratch. At the same time, copying raw FCS files across multiple programs increases storage pressure, which already forced FlowRepository to temporarily suspend new uploads.",
+      "Conversely, projects like 10,000 Immunomes show what becomes possible when published cohorts are reanalyzed together across millions of cells with no new wet-lab experiments. Achieving that level of reuse requires keeping raw FCS files, FlowJo workspaces, and all five analytical layers linked inside one reproducible workspace."
     ],
     "es": [
-      "El segundo desafío es el volumen de datos y su reutilización.\n\nUn solo laboratorio activo de inmunología acumula miles de archivos FCS y cientos de millones de células en pocos años. A la izquierda vemos lo que queda en disco: mediciones crudas de fluorescencia por célula.",
-      "Interpretar esos números, o volver a analizar una cohorte años después, depende de contexto analítico que el archivo FCS no guarda por sí solo: la escala de transformación, la jerarquía de gates y las anotaciones de poblaciones.",
-      "Esta acumulación también genera límites de infraestructura. Recientemente FlowRepository suspendió temporalmente la carga de nuevos experimentos por restricciones de almacenamiento.",
-      "Al mismo tiempo, iniciativas como 10,000 Immunomes muestran el potencial de reanalizar cohortes publicadas en conjunto a través de millones de células, siempre que los archivos FCS, los workspaces y el contexto analítico permanezcan vinculados."
+      "El segundo desafío analítico es el volumen de datos, la reproducibilidad y la reutilización.\n\nUn estudio tiene doce archivos, una tesis acumula cientos, y un laboratorio activo supera fácilmente catorce mil archivos FCS y cuatro mil millones de células en diez años. Sin embargo, el archivo FCS en disco guarda solo intensidades crudas y omite cinco capas analíticas esenciales: la matriz de unmixing y autofluorescencia, los cofactores de escalado, la jerarquía de gates, los parámetros multidimensionales de batch, UMAP y FlowSOM, y las anotaciones biológicas y clínicas.",
+      "Cuando esas cinco capas quedan dispersas en programas distintos, el trabajo diario del laboratorio se quiebra: revisar un marcador para un revisor un año después falla, al terminar una tesis el siguiente estudiante hereda carpetas de FCS sueltos y combinar cohortes exige rehacer todo el preprocesamiento. Además, duplicar FCS entre programas agrava la presión de almacenamiento que ya llevó a FlowRepository a suspender temporalmente nuevas cargas.",
+      "En contraste, proyectos como 10,000 Immunomes demuestran que es posible reanalizar cohortes publicadas juntas sobre millones de células sin nuevos experimentos, siempre que los archivos FCS, workspaces y las cinco capas de contexto permanezcan vinculados en un solo espacio reproducible."
     ],
     "cues": {
       "en": [
         {
-          "show": "Raw FCS plot (left) + lab estimator (right)",
-          "point": "One lab accumulates thousands of FCS files and hundreds of millions of cells; FCS only stores raw numbers."
+          "show": "5 missing layers (left) + lab scale ladder (right)",
+          "point": "1 study (12 FCS) -> 1 thesis (~300) -> 1 lab 10 yrs (~14k FCS, ~4B cells). Raw .fcs omits 5 layers: unmixing/AF, cofactors, .wsp gates, high-D params, annotations."
         },
         {
-          "show": "Center context pills -> annotated CD4/CD8 plot",
-          "point": "Interpretation and reuse require scale, gates (.wsp), and population names linked to the files."
+          "show": "3 lab failure cards (bottom-left) + FlowRepository (mid-right)",
+          "point": "Breaks reviewer checks, student handovers, and pooling cohorts; duplicating FCS across tools worsens storage limits (FlowRepository upload pause)."
         },
         {
-          "show": "FlowRepository storage card",
-          "point": "Volume already strains repositories (FlowRepository temporary upload suspension)."
-        },
-        {
-          "show": "10,000 Immunomes card",
-          "point": "Cross-study reanalysis works when .fcs, .wsp, and analytical context stay together.",
-          "bridge": "Keeping that context connected is difficult with fragmented tools, which is our third challenge."
+          "show": "10,000 Immunomes card (bottom-right)",
+          "point": "Cross-study reanalysis with zero new experiments only works when .fcs, .wsp, and all 5 context layers stay bound together.",
+          "bridge": "Keeping those five layers connected is difficult when analysis is split across tools, which is our third challenge."
         }
       ],
       "es": [
         {
-          "show": "Gráfico FCS crudo (izq) + estimador (der)",
-          "point": "Un lab acumula miles de FCS y cientos de millones de células; el FCS solo guarda números crudos."
+          "show": "5 capas ausentes (izq) + escala de laboratorio (der)",
+          "point": "1 estudio (12 FCS) -> 1 tesis (~300) -> 1 lab 10 años (~14 mil FCS, ~4B células). El .fcs omite 5 capas: unmixing/AF, cofactores, gates .wsp, parámetros high-D y anotaciones."
         },
         {
-          "show": "Contexto central -> CD4/CD8 anotado",
-          "point": "Reutilizar exige conservar escala, gates (.wsp) y nombres de poblaciones junto al archivo."
+          "show": "3 quiebres de lab (abajo izq) + FlowRepository (der)",
+          "point": "Falla al responder revisores, heredar tesis o juntar cohortes; duplicar FCS agrava límites de almacenamiento (pausa en FlowRepository)."
         },
         {
-          "show": "Tarjeta FlowRepository",
-          "point": "El volumen ya tensiona repositorios (suspensión temporal de subidas por almacenamiento)."
-        },
-        {
-          "show": "Tarjeta 10,000 Immunomes",
-          "point": "Reanalizar cohortes juntas requiere mantener .fcs, .wsp y contexto conectados.",
-          "bridge": "Keeping that context connected is difficult with fragmented tools, which is our third challenge."
+          "show": "Tarjeta 10,000 Immunomes (abajo der)",
+          "point": "Reanalizar millones de células sin nuevos experimentos exige conservar .fcs, .wsp y las 5 capas en un solo workspace reproducible.",
+          "bridge": "Keeping those five layers connected is difficult when analysis is split across tools, which is our third challenge."
         }
       ]
     }
@@ -444,58 +434,48 @@ window.DECK_NOTES = {
   },
   "s-rccsteps": {
     "summary": {
-      "en": "Jointly clustering all ~138,000 ccRCC T cells across 17 markers resolves the main blood-to-tumor shift: expansion of resident exhausted CD8 T cells and drop in circulating CD8 effector cells.",
-      "es": "Agrupar juntas las ~138 mil células T renales con 17 marcadores muestra el gran cambio sangre-tumor: expansión de CD8 residentes agotadas y caída de CD8 efectoras circulantes."
+      "en": "Directly solving Challenge 1 (136 manual 2D plots), FlowCV resolves all 17 markers across 138,024 CD4 and CD8 T cells into 10 annotated states and quantifies paired blood-to-tumor shifts.",
+      "es": "Resolviendo el Desafío 1 (los 136 gráficos 2D), FlowCV integra los 17 marcadores en las 138.024 células T CD4 y CD8 en 10 poblaciones anotadas y cuantifica los cambios sangre-tumor."
     },
     "en": [
-      "Moving to the full cohort of one hundred thirty-eight thousand T cells across all seventeen markers, FlowCV links four analytical views.\n\nFirst, we inspect transformed marker distributions and positivity thresholds across blood and tumor. For example, CD69 rises from five percent in blood to sixty-two percent in tumor.",
-      "Second, UMAP summarizes the global phenotypic structure while FlowSOM clusters cells jointly using all seventeen markers.",
-      "Third, biological annotation is derived directly from the median marker expression heatmap. Within CD8 T cells we identify naive and central-memory, CD8 effector, effector-memory, resident, and resident exhausted subsets; within CD4 T cells we resolve naive, cytotoxic, memory, resident, and regulatory T cells.",
-      "Finally, comparing paired blood and tumor medians beside each cluster quantifies the compartment shift: resident exhausted CD8 T cells expand from less than one percent in blood to nearly one third of tumor T cells, whereas circulating CD8 effector cells decrease from thirty-two to five percent."
+      "This slide directly answers our first analytical challenge: replacing the one hundred thirty-six manual 2D plots we saw earlier with a single joint 17-marker analysis across all one hundred thirty-eight thousand CD4 and CD8 T cells.\n\nOn the left, transformed marker distributions show global shifts between blood and tumor, such as CD69 rising from five to sixty-two percent. Next to it, UMAP and FlowSOM integrate all seventeen markers into one joint map separating CD4 and CD8 compartments across tissues.",
+      "In panel three, biological annotation is read directly across ten defining markers simultaneously, resolving five CD8 subsets and five CD4 subsets, including CD8 effector, resident exhausted CD8, and CD4 regulatory T cells.",
+      "Finally, panel four quantifies the paired blood-to-tumor shift row by row across all ten populations. Three major shifts stand out immediately: resident exhausted CD8 T cells expand from less than one percent in blood to thirty-three percent in tumor, circulating CD8 effector cells drop from thirty-two to five percent, and within CD4 T cells, regulatory Tregs double from four to eight percent alongside tumor-resident CD4 cells expanding to seventeen percent."
     ],
     "es": [
-      "Pasando a la cohorte completa de ciento treinta y ocho mil células T y diecisiete marcadores, FlowCV conecta cuatro vistas analíticas.\n\nPrimero inspeccionamos las distribuciones transformadas y umbrales entre sangre y tumor. Por ejemplo, CD69 aumenta de cinco por ciento en sangre a sesenta y dos por ciento en tumor.",
-      "Segundo, UMAP resume la estructura fenotípica global mientras FlowSOM agrupa las células en conjunto usando los diecisiete marcadores.",
-      "Tercero, la anotación biológica se define directamente desde el heatmap de expresión mediana. En CD8 identificamos vírgenes y memoria central, CD8 efectoras, memoria efectora, residentes y residentes agotadas; en CD4 distinguimos vírgenes, citotóxicas, memoria, residentes y células Treg.",
-      "Finalmente, comparar las medianas pareadas de sangre y tumor junto a cada clúster cuantifica el cambio: las CD8 residentes agotadas pasan de menos del uno por ciento en sangre a casi un tercio de las células T tumorales, mientras las CD8 efectoras circulantes bajan de treinta y dos a cinco por ciento."
+      "Esta lámina responde directamente al primer desafío analítico: reemplazar los ciento treinta y seis gráficos 2D manuales por un solo análisis conjunto de los diecisiete marcadores sobre las ciento treinta y ocho mil células T CD4 y CD8.\n\nA la izquierda, las distribuciones transformadas muestran cambios globales entre sangre y tumor, como CD69 subiendo de cinco a sesenta y dos por ciento. Junto a ellas, UMAP y FlowSOM integran todos los marcadores en un solo mapa separando CD4 y CD8 por tejido.",
+      "En el panel tres, la anotación biológica se lee de forma simultánea en diez marcadores definitorios, resolviendo cinco subtipos CD8 y cinco CD4, incluyendo CD8 efectoras, CD8 residentes agotadas y células T reguladoras CD4.",
+      "Finalmente, el panel cuatro cuantifica el cambio pareado sangre-tumor fila por fila en las diez poblaciones. Destacan tres cambios mayores: las CD8 residentes agotadas pasan de menos del uno por ciento en sangre a treinta y tres por ciento en tumor, las CD8 efectoras circulantes bajan de treinta y dos a cinco por ciento, y en CD4 las Treg se duplican de cuatro a ocho por ciento junto a las CD4 residentes que alcanzan diecisiete por ciento."
     ],
     "cues": {
       "en": [
         {
-          "show": "Panel 1: Marker distributions (blood vs tumor)",
-          "point": "Full cohort (~138k T cells, 17 markers); e.g. CD69 shifts from 5% in blood to 62% in tumor."
+          "show": "Panels 1 + 2: Scale histograms & joint CD4+CD8 UMAP",
+          "point": "Answers Challenge 1 (136 2D plots -> 1 joint 17-marker view across all ~138k CD4 & CD8 T cells); CD69 5% -> 62%."
         },
         {
-          "show": "Panel 2: Joint UMAP + FlowSOM clusters",
-          "point": "Global phenotypic map clustered jointly across all 17 markers."
+          "show": "Panel 3: 10-marker heatmap (CD8 + CD4 brackets)",
+          "point": "Simultaneous annotation of 5 CD8 states (including effector & resident exhausted) + 5 CD4 states (including Treg)."
         },
         {
-          "show": "Panel 3: Median expression heatmap",
-          "point": "Direct biological annotation of CD8 (including CD8 effector & resident exhausted) and CD4 (including Treg) subsets."
-        },
-        {
-          "show": "Panel 4: Paired blood vs tumor medians",
-          "point": "Resident exhausted CD8: <1% -> ~33% in tumor; circulating CD8 effector: 32% -> 5%.",
-          "bridge": "Next, let's focus on the CD8 compartment and build a linked publication figure directly from these outputs."
+          "show": "Panel 4: Blood -> Tumor dumbbells + bottom takeaway cards",
+          "point": "CD8 resident exhausted <1% -> 33%; CD8 effector 32% -> 5%; CD4 Treg 4% -> 8% (2x) & CD4 resident <1% -> 17%.",
+          "bridge": "From this full CD4 and CD8 landscape, let's zoom into CD8 T cells to build a linked publication figure."
         }
       ],
       "es": [
         {
-          "show": "Panel 1: Distribuciones de marcadores",
-          "point": "Cohorte completa (~138k células T, 17 marcadores); ej. CD69 sube de 5% en sangre a 62% en tumor."
+          "show": "Paneles 1 + 2: Escala + UMAP conjunto CD4 y CD8",
+          "point": "Responde Desafío 1 (136 gráficos 2D -> 1 vista conjunta 17D de todas las ~138k T CD4+CD8); CD69 5% -> 62%."
         },
         {
-          "show": "Panel 2: UMAP + FlowSOM conjunto",
-          "point": "Estructura global agrupada simultáneamente con los 17 marcadores."
+          "show": "Panel 3: Heatmap 10 marcadores (CD8 + CD4)",
+          "point": "Anotación simultánea de 5 estados CD8 (efectoras, residentes agotadas) + 5 estados CD4 (Treg, residentes)."
         },
         {
-          "show": "Panel 3: Heatmap de medianas",
-          "point": "Anotación directa de subtipos CD8 (efectoras, residentes agotadas) y CD4 (Treg)."
-        },
-        {
-          "show": "Panel 4: Medianas pareadas sangre vs tumor",
-          "point": "CD8 residentes agotadas: <1% -> ~33% en tumor; CD8 efectoras circulantes: 32% -> 5%.",
-          "bridge": "Next, let's focus on the CD8 compartment and build a linked publication figure directly from these outputs."
+          "show": "Panel 4: Cambios sangre -> tumor + tarjetas resumen",
+          "point": "CD8 residentes agotadas <1% -> 33%; CD8 efectoras 32% -> 5%; CD4 Treg 4% -> 8% (2x) y CD4 residentes <1% -> 17%.",
+          "bridge": "From this full CD4 and CD8 landscape, let's zoom into CD8 T cells to build a linked publication figure."
         }
       ]
     }

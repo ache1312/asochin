@@ -68,8 +68,8 @@
       x.font = `600 17px ${FONT}`; x.textAlign = "left"; x.fillStyle = BLOOD; x.fillText("● blood", P[0], bot - 4);
       x.fillStyle = TUMOR; x.fillText("● tumor", P[0] + 84, bot - 4);
       x.fillStyle = MUTED; x.font = `15px ${FONT}`; x.fillText("% = cells above the dashed line", P[0] + 172, bot - 4);
-      // 2 · Map & group: the same cells twice, coloured by group (top) and by tissue (bottom)
-      pw = PW[1]; x.globalAlpha = this.n >= 1 ? 1 : 0.18; head(x, P[1], 2, "Map & group", "UMAP · by group, then by tissue");
+      // 2 · Map & group: the same cells twice, coloured by group (top) and by tissue (bottom), shown immediately at step 0
+      pw = PW[1]; x.globalAlpha = 1; head(x, P[1], 2, "Map & group", "UMAP · by group, then by tissue");
       const m = D.map, sx0 = m.xr[1] - m.xr[0], sy0 = m.yr[1] - m.yr[0], mh = (bot - top - 16) / 2;
       [0, 1].forEach((row) => {
         const by = top + row * (mh + 16), s = Math.min(pw / sx0, (mh - 24) / sy0);
@@ -77,7 +77,6 @@
         x.font = `600 18px ${FONT}`; x.textAlign = "left"; x.fillStyle = row ? INK : MUTED;
         if (row) { x.fillStyle = BLOOD; x.fillText("● blood", P[1], by + 16); x.fillStyle = TUMOR; x.fillText("● tumor", P[1] + 86, by + 16); }
         else x.fillText("FlowSOM groups", P[1], by + 16);
-        if (this.n < 1) { x.strokeStyle = GRID; x.strokeRect(P[1], by + 24, pw, mh - 24); return; }
         const idx = Array.from({ length: m.x.length }, (_, i) => i);
         for (const i of idx) {
           x.globalAlpha = row ? 0.55 : 1;
@@ -90,65 +89,69 @@
           const xs = [], ys = []; for (let i = 0; i < m.x.length; i++) if (sel(m.f[i])) { xs.push(m.x[i]); ys.push(m.y[i]); }
           const md = (a) => a.sort((u, v) => u - v)[a.length >> 1];
           const lx = ox + (md(xs) - m.xr[0]) * s, ly = oy + s * sy0 - (md(ys) - m.yr[0]) * s;
-          x.font = `700 26px ${FONT}`; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round";
+          x.font = `700 25px ${FONT}`; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round";
           x.lineWidth = 7; x.strokeStyle = "rgba(255,255,255,.95)"; x.strokeText(lab, lx, ly); x.fillStyle = INK; x.fillText(lab, lx, ly);
           x.textBaseline = "alphabetic";
         });
       });
-      // 3 · Review: groups bracketed by lineage (CD8 / CD4), named, with their median level of 10 key markers
-      pw = PW[2]; x.globalAlpha = this.n >= 2 ? 1 : 0.18; head(x, P[2], 3, "Review", "median marker level per group");
+      // 3 · Review: groups bracketed by lineage (CD8 / CD4), named, with their median level of 10 key markers (step 1)
+      pw = PW[2]; x.globalAlpha = this.n >= 1 ? 1 : 0.16; head(x, P[2], 3, "Review", "median marker level per group");
       const hm = D.heat, KEEP = ["CCR7", "TCF-1", "CD45RO", "CD69", "CD103", "PD-1", "TIM-3", "CD39", "GZMB", "FOXP3"];
       const ki = KEEP.map((k) => hm.markers.indexOf(k)).filter((i) => i >= 0);
       const brW = 30, nameW = 232, hx0 = P[2] + brW + 16 + nameW, cw = (P[2] + pw - hx0) / ki.length;
-      const cd8 = hm.rows.filter((r) => r.fam <= 4), cd4 = hm.rows.filter((r) => r.fam > 4), gapR = 18;
-      const rowH = Math.min(62, (bot - top - 108 - gapR - 26) / hm.rows.length); // 26 px reserved for the panel-4 axis labels
-      x.save(); x.font = `600 19px ${FONT}`; x.fillStyle = INK; x.textAlign = "left";
-      ki.forEach((mi, c) => { x.save(); x.translate(hx0 + (c + 0.5) * cw + 6, top + 82); x.rotate(-Math.PI / 2.6); x.fillText(hm.markers[mi], 0, 0); x.restore(); });
+      const cd8 = hm.rows.filter((r) => r.fam <= 4), cd4 = hm.rows.filter((r) => r.fam > 4), gapR = 16;
+      const rowH = Math.min(54, (bot - top - 102 - gapR - 24) / hm.rows.length); // 24 px reserved for panel-4 axis labels
+      x.save(); x.font = `600 18px ${FONT}`; x.fillStyle = INK; x.textAlign = "left";
+      ki.forEach((mi, c) => { x.save(); x.translate(hx0 + (c + 0.5) * cw + 6, top + 78); x.rotate(-Math.PI / 2.6); x.fillText(hm.markers[mi], 0, 0); x.restore(); });
       x.restore();
       // colour key: viridis, low → high (relative median per marker)
-      if (this.n >= 2) {
-        const kx = P[2] + brW + 4, ky = top + 44, kw = 170, kh = 14;
+      if (this.n >= 1) {
+        const kx = P[2] + brW + 4, ky = top + 40, kw = 164, kh = 13;
         for (let i = 0; i < kw; i++) { x.fillStyle = viridis(i / (kw - 1)); x.fillRect(kx + i, ky, 1.2, kh); }
-        x.fillStyle = MUTED; x.font = `15px ${FONT}`; x.textBaseline = "alphabetic";
-        x.textAlign = "left"; x.fillText("low", kx, ky + kh + 17); x.textAlign = "right"; x.fillText("high", kx + kw, ky + kh + 17);
-        x.textAlign = "left"; x.fillText("median, per marker", kx, ky - 7);
+        x.fillStyle = MUTED; x.font = `14.5px ${FONT}`; x.textBaseline = "alphabetic";
+        x.textAlign = "left"; x.fillText("low", kx, ky + kh + 16); x.textAlign = "right"; x.fillText("high", kx + kw, ky + kh + 16);
+        x.textAlign = "left"; x.fillText("median, per marker", kx, ky - 6);
       }
-      let y = top + 96; const rowY = [];
+      let y = top + 90; const rowY = [];
       [["CD8 T", cd8], ["CD4 T", cd4]].forEach(([lin, rows]) => {
         const y0 = y;
         rows.forEach((r) => {
-          x.fillStyle = fam[r.fam].color; x.fillRect(P[2] + brW + 4, y + 4, 12, rowH - 8);
-          x.fillStyle = INK; x.font = `18px ${FONT}`; x.textAlign = "left"; x.textBaseline = "middle";
+          x.fillStyle = fam[r.fam].color; x.fillRect(P[2] + brW + 4, y + 3, 12, rowH - 6);
+          x.fillStyle = INK; x.font = `17.5px ${FONT}`; x.textAlign = "left"; x.textBaseline = "middle";
           x.fillText(fam[r.fam].name.replace(/^CD[48] /, ""), P[2] + brW + 24, y + rowH / 2);
-          if (this.n >= 2) ki.forEach((mi, c) => { x.fillStyle = viridis(r.rel[mi]); x.fillRect(hx0 + c * cw, y + 1, cw - 1, rowH - 2); });
+          if (this.n >= 1) ki.forEach((mi, c) => { x.fillStyle = viridis(r.rel[mi]); x.fillRect(hx0 + c * cw, y + 1, cw - 1, rowH - 2); });
           rowY[r.fam] = [y, rowH];
           y += rowH;
         });
         // bracket + lineage label
         x.strokeStyle = INK; x.lineWidth = 1.5; x.beginPath(); x.moveTo(P[2] + brW, y0 + 3); x.lineTo(P[2] + brW - 6, y0 + 3); x.lineTo(P[2] + brW - 6, y - 3); x.lineTo(P[2] + brW, y - 3); x.stroke();
-        x.save(); x.translate(P[2] + brW - 18, (y0 + y) / 2); x.rotate(-Math.PI / 2); x.textAlign = "center"; x.textBaseline = "middle"; x.font = `700 20px ${FONT}`; x.fillStyle = INK; x.fillText(lin, 0, 0); x.restore();
+        x.save(); x.translate(P[2] + brW - 18, (y0 + y) / 2); x.rotate(-Math.PI / 2); x.textAlign = "center"; x.textBaseline = "middle"; x.font = `700 19px ${FONT}`; x.fillStyle = INK; x.fillText(lin, 0, 0); x.restore();
         y += gapR;
       });
       x.textBaseline = "alphabetic";
-      // 4 · Compare (11 Nov 2026, v2): one dumbbell per group, row-aligned with panel 3. Red = blood, blue = tumor
-      // (median % of T cells across the 6 patients); the arrow points from blood to tumor; values on the right.
-      pw = PW[3]; x.globalAlpha = this.n >= 3 ? 1 : 0.18; head(x, P[3], 4, "Compare", "% of T cells · median");
+      // 4 · Compare: one dumbbell per group, row-aligned with panel 3 (step 2), with featured shift highlights.
+      pw = PW[3]; x.globalAlpha = this.n >= 2 ? 1 : 0.16; head(x, P[3], 4, "Compare", "% of T cells · median");
       const med = (a) => { const b = [...a].sort((u, v) => u - v), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
       const valW = 86, ax0 = P[3] + 6, aw = pw - valW - 14, XMAX = 40, sx = (v) => ax0 + Math.min(v, XMAX) / XMAX * aw;
-      const yA = top + 96, yB = rowY.reduce((m, r) => (r ? Math.max(m, r[0] + r[1]) : m), 0);
+      const yA = top + 90, yB = rowY.reduce((m, r) => (r ? Math.max(m, r[0] + r[1]) : m), 0);
       // key
-      x.textBaseline = "middle"; x.font = `600 18px ${FONT}`; x.textAlign = "left";
-      const kd = (cx, cy, col) => { x.beginPath(); x.arc(cx, cy, 7, 0, 2 * Math.PI); x.fillStyle = col; x.fill(); };
-      kd(ax0 + 7, top + 74, BLOOD); x.fillStyle = BLOOD; x.fillText("blood", ax0 + 20, top + 74);
-      kd(ax0 + 92, top + 74, TUMOR); x.fillStyle = TUMOR; x.fillText("tumor", ax0 + 105, top + 74);
+      x.textBaseline = "middle"; x.font = `600 17.5px ${FONT}`; x.textAlign = "left";
+      const kd = (cx, cy, col) => { x.beginPath(); x.arc(cx, cy, 6.5, 0, 2 * Math.PI); x.fillStyle = col; x.fill(); };
+      kd(ax0 + 7, top + 68, BLOOD); x.fillStyle = BLOOD; x.fillText("blood", ax0 + 20, top + 68);
+      kd(ax0 + 92, top + 68, TUMOR); x.fillStyle = TUMOR; x.fillText("tumor", ax0 + 105, top + 68);
       // grid and axis
       x.strokeStyle = "#e2e8f0"; x.lineWidth = 1; [0, 10, 20, 30, 40].forEach((v) => { x.beginPath(); x.moveTo(sx(v), yA); x.lineTo(sx(v), yB); x.stroke(); });
-      x.fillStyle = MUTED; x.font = `15px ${FONT}`; x.textAlign = "center"; x.textBaseline = "alphabetic"; [0, 10, 20, 30, 40].forEach((v) => x.fillText(v + "%", sx(v), yB + 19));
-      x.textAlign = "right"; x.fillText("blood → tumor", P[3] + pw, yA - 8);
-      if (this.n >= 3) {
+      x.fillStyle = MUTED; x.font = `14.5px ${FONT}`; x.textAlign = "center"; x.textBaseline = "alphabetic"; [0, 10, 20, 30, 40].forEach((v) => x.fillText(v + "%", sx(v), yB + 18));
+      x.textAlign = "right"; x.fillText("blood → tumor", P[3] + pw, yA - 7);
+      if (this.n >= 2) {
         const pct = (v) => (v < 1 ? "<1" : String(Math.round(v)));
+        const hlBg = { 1: "rgba(8,145,178,.09)", 4: "rgba(124,58,237,.11)", 9: "rgba(219,39,119,.09)" };
         fam.forEach((f, k) => {
-          const r = rowY[k]; if (!r) return; const [y, h] = r, cy = y + h / 2;
+          const r = rowY[k]; if (!r) return; const [ry, h] = r, cy = ry + h / 2;
+          if (hlBg[k]) {
+            x.fillStyle = hlBg[k];
+            x.beginPath(); x.roundRect(P[3] - 4, ry + 1, pw + 10, h - 2, 6); x.fill();
+          }
           const b = med(D.comp.filter((c) => c.sample.endsWith("blood")).map((c) => c.pct[k])), t = med(D.comp.filter((c) => c.sample.endsWith("tumor")).map((c) => c.pct[k]));
           const xb = sx(b), xt = sx(t), up = t > b, big = Math.abs(t - b) >= 5;
           // connector + arrowhead toward tumor
@@ -157,12 +160,12 @@
           if (Math.abs(xt - xb) > 16) { x.beginPath(); x.moveTo(xb, cy); x.lineTo(tip, cy); x.stroke();
             x.fillStyle = x.strokeStyle; x.beginPath(); x.moveTo(tip + dir * 2, cy); x.lineTo(tip - dir * 9, cy - 8); x.lineTo(tip - dir * 9, cy + 8); x.closePath(); x.fill(); }
           x.lineCap = "butt";
-          const dot = (cx, col) => { x.beginPath(); x.arc(cx, cy, 8, 0, 2 * Math.PI); x.fillStyle = col; x.fill(); x.lineWidth = 2; x.strokeStyle = "#fff"; x.stroke(); };
+          const dot = (cx, col) => { x.beginPath(); x.arc(cx, cy, 7.5, 0, 2 * Math.PI); x.fillStyle = col; x.fill(); x.lineWidth = 2; x.strokeStyle = "#fff"; x.stroke(); };
           dot(xb, BLOOD); dot(xt, TUMOR);
           // values: blood → tumor
-          x.textBaseline = "middle"; x.textAlign = "right"; x.font = `700 18px ${FONT}`; x.fillStyle = TUMOR; const tt = pct(t) + "%"; x.fillText(tt, P[3] + pw, cy);
-          const tw = x.measureText(tt).width; x.font = `500 17px ${FONT}`; x.fillStyle = MUTED; x.fillText("→", P[3] + pw - tw - 4, cy);
-          const aw2 = x.measureText("→").width; x.font = `600 17px ${FONT}`; x.fillStyle = BLOOD; x.fillText(pct(b), P[3] + pw - tw - aw2 - 8, cy);
+          x.textBaseline = "middle"; x.textAlign = "right"; x.font = `700 17.5px ${FONT}`; x.fillStyle = TUMOR; const tt = pct(t) + "%"; x.fillText(tt, P[3] + pw, cy);
+          const tw = x.measureText(tt).width; x.font = `500 16.5px ${FONT}`; x.fillStyle = MUTED; x.fillText("→", P[3] + pw - tw - 4, cy);
+          const aw2 = x.measureText("→").width; x.font = `600 16.5px ${FONT}`; x.fillStyle = BLOOD; x.fillText(pct(b), P[3] + pw - tw - aw2 - 8, cy);
         });
       }
       x.textBaseline = "alphabetic"; x.globalAlpha = 1;
