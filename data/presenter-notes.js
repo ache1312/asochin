@@ -6,10 +6,10 @@ window.DECK_NOTES = {
       "es": "FlowCV integra la citometría de alta dimensión desde archivos espectrales crudos hasta figuras vinculadas en una plataforma académica abierta."
     },
     "en": [
-      "Good afternoon, everyone. I am Sergio Hernández from the Immunoncology Laboratory at Fundación Ciencia & Vida and Universidad San Sebastián.\n\nToday I will present FlowCV, an open platform we developed to run high-dimensional flow cytometry analysis end to end, keeping raw data, analytical decisions, and publication figures connected."
+      "Today I will present FlowCV, an open platform we developed to run high-dimensional flow cytometry analysis end to end, keeping raw data, analytical decisions, and publication figures connected."
     ],
     "es": [
-      "Buenas tardes a todos. Soy Sergio Hernández, del Laboratorio de Inmunooncología de Fundación Ciencia & Vida y la Universidad San Sebastián.\n\nHoy presentaré FlowCV, una plataforma abierta que desarrollamos para analizar citometría de flujo de alta dimensión de principio a fin, manteniendo conectados los datos crudos, las decisiones analíticas y las figuras."
+      "Hoy presentaré FlowCV, una plataforma abierta que desarrollamos para analizar citometría de flujo de alta dimensión de principio a fin, manteniendo conectados los datos crudos, las decisiones analíticas y las figuras."
     ],
     "cues": {
       "en": [
