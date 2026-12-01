@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261201-v10">
+<link rel="stylesheet" href="code/deck.css?v=20261201-v12">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -215,26 +215,72 @@
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">FlowCV Spectral Unmixing Studio &amp; real human ccRCC PBMC samples (P1–P3, 64-detector Cytek Aurora) · Hidalgo et al., <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
 
-<section class="slide" id="s-batch" data-time="85" data-title="Batch correction aligns cohorts and preserves biology">
-  <h1>Batch correction aligns cohorts <em>and preserves biology</em></h1>
-  <div class="body" style="gap:40px;align-items:flex-start;margin-top:26px">
+<section class="slide" id="s-batch" data-time="85" data-title="Parallel workflow branches replicate the 2025 OMIQ analysis">
+  <h1>Parallel workflow branches <em>replicate the 2025 OMIQ analysis</em></h1>
+  <div class="body" style="gap:36px;align-items:flex-start;margin-top:26px">
     <div class="tour">
       <div class="batch-stage">
-        <span class="tag blue tour-badge">FlowCV · parallel batch branches · real screen</span>
-        <img src="assets/app/chain/br-final.jpg" alt="FlowCV parallel batch-correction branches: MNN, CyCombine, Harmony">
-        <div class="batch-cv-wrap" aria-label="Batch correction result and OMIQ comparison"><canvas id="batch-cv" width="2320" height="1450" style="width:1160px;height:725px"></canvas></div>
+        <span class="tag blue tour-badge" id="batch-badge">FlowCV · linear &amp; branching workflow · live animation</span>
+        <button type="button" class="batch-replay-btn" id="batch-replay" title="Replay workflow animation">↻ Replay</button>
+        <canvas id="batch-dag-cv" width="2320" height="1450" style="width:1160px;height:725px" aria-label="Animated FlowCV workflow branching across Batch Correction, Embedding, and Clustering"></canvas>
+        <div class="batch-omiq-stage" aria-label="Side by side CD8 tumor UMAP comparison: FlowCV from scratch vs 2025 OMIQ pipeline">
+          <div class="bo-head">
+            <h3>CD8 tumor T cells from scratch: FlowCV vs 2025 fragmented pipeline</h3>
+            <p>6 ccRCC tumors · 36,894 CD8⁺ T cells · 12 high-resolution populations · shared color legend</p>
+          </div>
+          <div class="bo-grid">
+            <div class="bo-card fc">
+              <div class="bo-card-top"><b>FlowCV</b><span class="bo-pill fc">1 open workflow</span></div>
+              <div class="bo-chain">Raw FCS → Unmixing → Comp → MNN → UMAP → FlowSOM</div>
+              <img src="assets/app/batch/cd8-umap-flowcv.png?v=20261201-v12" alt="FlowCV from-scratch CD8 tumor UMAP showing 12 curated populations">
+            </div>
+            <div class="bo-card omiq">
+              <div class="bo-card-top"><b>2025 pipeline (OMIQ)</b><span class="bo-pill omiq">3 paid tools</span></div>
+              <div class="bo-chain">SpectroFlo → FlowJo → OMIQ</div>
+              <img src="assets/app/batch/cd8-umap-omiq.png?v=20261201-v12" alt="2025 OMIQ reference CD8 tumor UMAP showing the same 12 populations">
+            </div>
+          </div>
+          <div class="bo-leg" aria-label="Shared 12-population CD8 legend">
+            <span><i style="background:#73295e"></i>Exh1</span>
+            <span><i style="background:#e187bb"></i>Exh2</span>
+            <span><i style="background:#9783e6"></i>Exh3</span>
+            <span><i style="background:#f35b68"></i>Exh4</span>
+            <span><i style="background:#75bc1e"></i>Trm</span>
+            <span><i style="background:#ace186"></i>Trm Prog</span>
+            <span><i style="background:#218a21"></i>Trm Exh</span>
+            <span><i style="background:#54b5ea"></i>Act</span>
+            <span><i style="background:#00458e"></i>Tcirc</span>
+            <span><i style="background:#2675ab"></i>Tcirc Tcm</span>
+            <span><i style="background:#ab7700"></i>Tcirc Tem</span>
+            <span><i style="background:#8c4809"></i>Tcirc Teff</span>
+          </div>
+          <div class="bo-proof">
+            <span><b>12 / 12</b> populations recovered</span>
+            <span><b>r = 0.999</b> 14-marker profiles</span>
+            <span><b>r = 0.999</b> abundances (median Δ 0.4 pp)</span>
+          </div>
+        </div>
       </div>
-      <p class="tour-cap">One scaled input, three parallel branches tested: <b>MNN · CyCombine · Harmony</b>, each with its own UMAP and FlowSOM.</p>
+      <p class="tour-cap">One workflow grows linearly and branches in parallel: <b>6 Batch</b>, <b>8 Embedding</b>, and <b>4 Clustering</b> options with zero file duplication.</p>
     </div>
     <div class="col grow chaps tour-side br-side">
-      <div class="chap on"><b>1</b><div><h3>8 methods available · 3 tested</h3><p>Test alternatives in parallel branches without duplicating datasets.</p>
-        <div class="batch-pills"><span class="tested">MNN ✓</span><span class="tested">CyCombine ✓</span><span class="tested">Harmony ✓</span><span>MNN robust</span><span>fastMNN</span><span>CytoNorm</span><span>gaussNorm</span><span>fdaNorm</span></div>
+      <div class="chap on"><b>1</b><div><h3>Grow linearly &amp; branch in parallel</h3><p>Compare real methods side by side in one workflow without duplicating FCS files.</p>
+        <div class="batch-groups">
+          <div class="bg-row"><small>Batch (6)</small><div class="batch-pills"><span class="tested">MNN ✓</span><span class="tested">CyCombine ✓</span><span class="tested">Harmony ✓</span><span>CytoNorm</span><span>gaussNorm</span><span>fdaNorm</span></div></div>
+          <div class="bg-row"><small>Embedding (8)</small><div class="batch-pills"><span class="tested">UMAP ✓</span><span>t-SNE</span><span>TriMap</span><span>EmbedSOM</span><span>Isomap</span><span>PaCMAP</span><span>PHATE</span><span>PCA</span></div></div>
+          <div class="bg-row"><small>Clustering (4)</small><div class="batch-pills"><span class="tested">FlowSOM ✓</span><span>SPADE</span><span>PhenoGraph</span><span>PARC</span></div></div>
+        </div>
       </div></div>
-      <div class="chap" data-step="1"><b>2</b><div><h3>MNN aligns cohorts &amp; keeps biology</h3><p>Inter-patient technical drift is corrected while paired blood-vs-tumor shifts hold in <b>6 / 6 patients</b> (CD8 exh ↑, CD8 effector ↓, Treg ↑).</p></div></div>
-      <div class="chap omiq-chap" data-step="2"><b>3</b><div><h3>Comparison vs Cata's OMIQ analysis</h3><p>Directional agreement in <b>6 / 6 patients</b>; cluster median marker-profile correlation <b>r = 0.91 (CD8)</b> and <b>r = 0.95 (CD4)</b> across 33 matched clusters.</p></div></div>
+      <div class="chap omiq-chap" data-step="1"><b>2</b><div><h3>Replicates the 2025 fragmented pipeline</h3><p>One FlowCV workflow from raw FCS matches our 2025 SpectroFlo + FlowJo + OMIQ analysis:</p>
+        <ul class="omiq-kpis">
+          <li><b>12 / 12</b><span>CD8 tumor populations matched (36,894 cells)</span></li>
+          <li><b>r = 0.999</b><span>marker profiles &amp; abundances (median Δ 0.4 pp)</span></li>
+          <li><b>6 / 6</b><span>paired patients concordant (blood vs tumor)</span></li>
+        </ul>
+      </div></div>
     </div>
   </div>
-  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
+  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Real human ccRCC tumor CD8⁺ T cells (6 tumors, 36,894 cells, 12 populations) · Hidalgo et al., <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
 
 <section class="slide" id="s-rccsteps" data-time="95" data-title="High-dimensional clustering separates blood and tumor T cells">
@@ -421,8 +467,8 @@
           <span class="uq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 11 15.5 6M8.5 12h7M8.5 13l7 5"/></svg></span>
           <span class="uq-tag open">Parallel Open Engine</span>
         </div>
-        <h3>Parallel 2×8×6 Engine &amp; FlowJo <code>.wsp</code></h3>
-        <p>Benchmark <b>2 unmixing</b>, <b>8 batch</b>, and <b>6 3D trajectory</b> methods in parallel without duplicating FCS files, plus native <b>.wsp</b> &amp; <b>Gating-by-Example</b>.</p>
+        <h3>Parallel Multi-Method Engine &amp; FlowJo <code>.wsp</code></h3>
+        <p>Benchmark <b>2 unmixing</b>, <b>6 batch</b>, <b>8 embedding</b>, <b>4 clustering</b>, and <b>6 3D trajectory</b> methods in parallel without duplicating FCS files, plus native <b>.wsp</b> &amp; <b>Gating-by-Example</b>.</p>
         <div class="uq-foot">Slingshot · PAGA · VIA · CytoTree · Wishbone · Wanderlust</div>
       </article>
     </div>
@@ -580,14 +626,14 @@ window.PRESENTER = {
 <script src="data/rcc-cd8-umap.js"></script>
 <script src="data/rcc-cd8-umap-12k.js"></script>
 <script src="data/pseudotime-cd8.js"></script>
-<script src="code/rcc-slides.js?v=20261201-v11"></script>
+<script src="code/rcc-slides.js?v=20261201-v12"></script>
 <script src="data/rcc-steps.js?v=20261201-v7"></script>
 <script src="code/rcc-steps-fig.js?v=20261120-axis"></script>
 <script src="data/rcc-trajectories.js"></script>
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>
 <script src="code/apptour.js?v=20261201-v11"></script>
-<script src="data/presenter-notes.js?v=20261201-v11"></script>
+<script src="data/presenter-notes.js?v=20261201-v12"></script>
 <script src="code/deck.js?v=20261129-keymsg"></script>
 <script src="code/presenter-tools.js?v=20261129-final"></script>
 </body>

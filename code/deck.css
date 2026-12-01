@@ -882,18 +882,51 @@ p .saved { margin: 0 8px 0 0; }
 #s-unmixing .unmix-side .batch-pills { gap: 8px; margin-top: 9px; }
 #s-unmixing .unmix-side .batch-pills span { padding: 4px 11px; font-size: 16px; }
 
-/* s-batch: 3-stage visual (zoomed parallel branches -> paired MNN result -> FlowCV vs OMIQ) */
+/* s-batch: 2-stage visual (animated linear + branching FlowCV DAG -> side-by-side FlowCV vs OMIQ CD8 UMAP) */
 #s-batch .batch-stage { position: relative; width: 1160px; height: 725px; overflow: hidden; border-radius: 14px; border: 1px solid var(--line-2); background: #f8fafc; box-shadow: 0 14px 40px rgba(15,23,42,.12); }
-#s-batch .batch-stage img { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; transform-origin: 0 0; transform: translate(-220px, -118px) scale(0.92); display: block; }
-#s-batch .batch-cv-wrap { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-#s-batch .batch-cv-wrap.on { opacity: 1; pointer-events: auto; }
-#s-batch .batch-cv-wrap canvas { width: 1160px; height: 725px; display: block; }
-.batch-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#s-batch #batch-dag-cv { display: block; width: 1160px; height: 725px; }
+#s-batch #batch-badge { top: 16px; left: 22px; bottom: auto; }
+#s-batch .batch-replay-btn { position: absolute; right: 18px; top: 16px; z-index: 5; font: 600 15px 'Source Sans 3', sans-serif; color: #1d4ed8; background: rgba(255,255,255,.94); border: 1px solid #bfdbfe; border-radius: 999px; padding: 6px 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(15,23,42,.08); transition: background .15s, transform .15s; }
+#s-batch .batch-replay-btn:hover { background: #eff6ff; transform: translateY(-1px); }
+#s-batch .batch-omiq-stage { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; transition: opacity .32s ease; padding: 18px 24px 14px; display: flex; flex-direction: column; gap: 11px; box-sizing: border-box; }
+#s-batch .batch-omiq-stage.on { opacity: 1; pointer-events: auto; }
+#s-batch .bo-head h3 { margin: 0; font-size: 24px; line-height: 1.15; color: var(--ink); font-weight: 700; }
+#s-batch .bo-head p { margin: 3px 0 0; font-size: 16px; color: var(--muted); }
+#s-batch .bo-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+#s-batch .bo-card { display: flex; flex-direction: column; align-items: center; padding: 12px 16px 10px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line-2); min-height: 0; }
+#s-batch .bo-card.fc { border-color: #93c5fd; background: linear-gradient(180deg, #fafdff 0%, #ffffff 28%); }
+#s-batch .bo-card-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#s-batch .bo-card-top b { font-size: 20px; color: var(--ink); font-weight: 700; }
+#s-batch .bo-card.fc .bo-card-top b { color: #1d4ed8; }
+#s-batch .bo-pill { font-size: 13.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+#s-batch .bo-pill.fc { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+#s-batch .bo-pill.omiq { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+#s-batch .bo-chain { width: 100%; font-size: 13.5px; font-weight: 600; color: var(--muted); margin: 3px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#s-batch .bo-card img { flex: 1 1 auto; min-height: 0; width: auto; max-width: 100%; height: 100%; object-fit: contain; display: block; }
+#s-batch .bo-leg { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 12px; padding: 9px 14px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--line); }
+#s-batch .bo-leg span { display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+#s-batch .bo-leg i { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(15,23,42,.15); }
+#s-batch .bo-proof { display: flex; align-items: center; justify-content: space-around; gap: 16px; padding: 8px 16px; border-radius: 10px; background: #f0fdf4; border: 1px solid #86efac; font-size: 15.5px; color: #166534; }
+#s-batch .bo-proof b { font-size: 17px; font-weight: 800; margin-right: 4px; color: #15803d; }
+#s-batch .br-side { gap: 14px; }
+#s-batch .br-side .chap { padding: 15px 18px; gap: 13px; }
+#s-batch .br-side .chap h3 { font-size: 24px; margin: 0 0 4px; }
+#s-batch .br-side .chap p { font-size: 18.5px; line-height: 1.3; margin: 0; }
+#s-batch .batch-groups { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+#s-batch .bg-row { display: flex; flex-direction: column; gap: 4px; }
+#s-batch .bg-row small { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.batch-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+#s-batch .batch-groups .batch-pills { margin-top: 0; gap: 5px; }
 .batch-pills span { padding: 4px 11px; border-radius: 999px; font-size: 16px; font-weight: 600; background: #f1f5f9; color: var(--ink-2); border: 1px solid var(--line-2); }
+#s-batch .batch-groups .batch-pills span { padding: 2.5px 9px; font-size: 14px; }
 .batch-pills span.tested { background: var(--blue-soft); color: var(--blue); border-color: #93c5fd; }
 #s-batch .chap.omiq-chap { background: #f0fdf4; border-color: #86efac; }
 #s-batch .chap.omiq-chap.on { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.16); }
 #s-batch .chap.omiq-chap h3 { color: #166534; }
+#s-batch .omiq-kpis { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+#s-batch .omiq-kpis li { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.85); border: 1px solid #bbf7d0; }
+#s-batch .omiq-kpis b { font-size: 18px; font-weight: 800; color: #15803d; font-variant-numeric: tabular-nums; }
+#s-batch .omiq-kpis span { font-size: 16px; color: var(--ink-2); line-height: 1.25; }
 
 /* s-rccres: rotating 3D UMAP centerpiece */
 .umap3d-hero { display: flex; gap: 36px; align-items: flex-start; margin-top: 18px; }
