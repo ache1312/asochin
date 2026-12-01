@@ -8,12 +8,6 @@
   const FIGS = window.FIGS || {};
   let isPresenter = new URLSearchParams(location.search).has("presenter");
   let notesLang = (() => { try { return localStorage.getItem("flowcv-presenter-lang") || "en"; } catch { return "en"; } })();
-  let notesMode = (() => {
-    try {
-      const m = localStorage.getItem("flowcv-presenter-mode");
-      return ["both", "cues", "full"].includes(m) ? m : "both";
-    } catch { return "both"; }
-  })();
   const chan = "BroadcastChannel" in window ? new BroadcastChannel("flowcv-deck") : null;
   const mainCount = slides.filter((s) => +s.dataset.time > 0).length;
   const maxStep = slides.map((s) => Math.max(0, ...[...s.querySelectorAll("[data-step]")].map((e) => +e.dataset.step)));
@@ -225,18 +219,12 @@
       <div class="pv-left">
         <div class="pv-slot-wrap"><div class="pv-slot" id="pv-slot"></div></div>
         <div class="pv-summary" id="pv-summary"></div>
+        <div class="pv-bridge" id="pv-bridge"></div>
       </div>
       <div class="pv-right">
         <div class="pv-right-head">
-          <div class="pv-head-left">
-            <span id="pv-script-label">Notes</span>
-            <span id="pv-slide-num"></span>
-          </div>
-          <div class="pv-mode-seg" id="pv-mode" role="group" aria-label="Presenter notes mode">
-            <button type="button" data-mode="cues" title="Option C: short scannable cues">C · Cues</button>
-            <button type="button" data-mode="full" title="Option A: full scientific script">A · Full</button>
-            <button type="button" data-mode="both" title="Show both Option C cues and Option A script">A + C</button>
-          </div>
+          <span id="pv-script-label">Script</span>
+          <span id="pv-slide-num"></span>
         </div>
         <div class="pv-cues" id="pv-cues"></div>
       </div>`;
@@ -257,13 +245,6 @@
       try { localStorage.setItem("flowcv-presenter-lang", notesLang); } catch {}
       updatePresenterContent();
     };
-    p.querySelectorAll("#pv-mode button").forEach((btn) => {
-      btn.onclick = () => {
-        notesMode = btn.dataset.mode;
-        try { localStorage.setItem("flowcv-presenter-mode", notesMode); } catch {}
-        updatePresenterContent();
-      };
-    });
     p.querySelector("#paud").onclick = () => openAudienceTab();
     p.querySelector("#pexit").onclick = () => setPresenterMode(false);
     const slot = p.querySelector("#pv-slot");
@@ -289,24 +270,13 @@
     const s = slides[cur], isEs = notesLang === "es";
     const labelNum = cur < mainCount ? `${cur + 1} / ${mainCount}` : `R${cur - mainCount + 1}`;
     const stepText = maxStep[cur] > 0 ? ` · ${isEs ? "Clic" : "Click"} ${step}/${maxStep[cur]}` : "";
-    const modeLabels = isEs
-      ? { cues: "Opción C · Guía rápida", full: "Opción A · Guion científico", both: "Opciones C + A" }
-      : { cues: "Option C · Quick cues", full: "Option A · Scientific script", both: "Options C + A" };
-    document.getElementById("pv-script-label").textContent = modeLabels[notesMode] || modeLabels.both;
+    document.getElementById("pv-script-label").textContent = isEs ? "Guion" : "Script";
     document.getElementById("pv-slide-num").textContent = `${isEs ? "Lámina" : "Slide"} ${labelNum}${stepText}`;
     document.getElementById("plang").textContent = isEs ? "Idioma: ES" : "Lang: EN";
     document.getElementById("plaser").textContent = isEs ? "Láser" : "Laser";
     document.getElementById("plens").textContent = isEs ? "Lupa" : "Lens";
     document.getElementById("paud").textContent = isEs ? "Pestaña público" : "Audience tab";
     document.getElementById("pexit").textContent = isEs ? "Salir" : "Exit";
-    document.querySelectorAll("#pv-mode button").forEach((btn) => {
-      const m = btn.dataset.mode;
-      btn.classList.toggle("on", m === notesMode);
-      btn.setAttribute("aria-pressed", m === notesMode ? "true" : "false");
-      if (m === "cues") btn.textContent = isEs ? "C · Guía" : "C · Cues";
-      else if (m === "full") btn.textContent = isEs ? "A · Guion" : "A · Full";
-      else btn.textContent = "A + C";
-    });
 
     const sumBox = document.getElementById("pv-summary");
     const sumObj = window.DECK_NOTES?.[s.id]?.summary;
@@ -316,39 +286,36 @@
       if (summaryText) sumBox.innerHTML = `<b>${isEs ? "Mensaje clave" : "Key message"}</b>${esc(summaryText)}`;
     }
 
-    const fullList = cuesOf(cur);
     const quickList = quickCuesOf(cur);
-    const count = Math.max(fullList.length, quickList.length);
+    const bridgeItem = [...quickList].reverse().find((q) => q && q.bridge);
+    const bridgeText = bridgeItem?.bridge || "";
+    const bridgeBox = document.getElementById("pv-bridge");
+    if (bridgeBox) {
+      bridgeBox.hidden = !bridgeText;
+      if (bridgeText) {
+        const isLastMain = cur === mainCount - 1;
+        const bLabel = isLastMain
+          ? (isEs ? "Cierre (EN)" : "Closing")
+          : (isEs ? "Puente (EN)" : "Bridge");
+        bridgeBox.innerHTML = `<b>${bLabel}</b><span>“${esc(bridgeText)}”</span>`;
+      }
+    }
+
+    const fullList = cuesOf(cur);
+    const count = fullList.length;
     const activeCue = count ? Math.min(step, count - 1) : -1;
     const box = document.getElementById("pv-cues");
-    const renderQuick = (q) => {
-      if (!q) return "";
-      const rows = [];
-      if (q.show) rows.push(`<li><b class="q-tag show">${isEs ? "Mostrar" : "Show"}</b><span>${esc(q.show)}</span></li>`);
-      if (q.point) rows.push(`<li><b class="q-tag point">${isEs ? "Clave" : "Point"}</b><span>${esc(q.point)}</span></li>`);
-      if (q.bridge) rows.push(`<li><b class="q-tag bridge">${isEs ? "Puente EN" : "Bridge"}</b><span class="q-bridge">“${esc(q.bridge)}”</span></li>`);
-      return rows.length ? `<ul class="pv-quick">${rows.join("")}</ul>` : "";
-    };
     const renderFull = (txt) => txt ? `<div class="pv-full">${txt.split(/\n\n+/).map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>` : "";
     if (!count) {
       box.innerHTML = `<div class="pv-cue cur"><p>${isEs ? "Sin notas para esta lámina." : "No notes for this slide."}</p></div>`;
     } else {
-      box.innerHTML = Array.from({ length: count }, (_, idx) => {
+      box.innerHTML = fullList.map((txt, idx) => {
         const cls = idx === activeCue ? "cur" : idx < activeCue ? "past" : "";
         const tag = count > 1
           ? (idx === 0 ? (isEs ? "Al entrar" : "On enter") : `${isEs ? "Clic" : "Click"} ${idx}`)
           : (isEs ? "Lámina completa" : "Full slide");
         const nowTag = idx === activeCue ? ` · ${isEs ? "AHORA" : "NOW"}` : "";
-        const qHtml = renderQuick(quickList[idx]);
-        const fHtml = renderFull(fullList[idx] || "");
-        let body = "";
-        if (notesMode === "cues") body = qHtml || fHtml;
-        else if (notesMode === "full") body = fHtml || qHtml;
-        else {
-          body = (qHtml ? `<div class="pv-block-c">${qHtml}</div>` : "")
-            + (fHtml ? `<div class="pv-block-a"><span class="pv-sub-tag">${isEs ? "Opción A · Guion completo" : "Option A · Full script"}</span>${fHtml}</div>` : "");
-        }
-        return `<div class="pv-cue ${cls} mode-${notesMode}" data-cue="${idx}"><span class="pv-cue-tag">${tag}${nowTag}</span>${body}</div>`;
+        return `<div class="pv-cue ${cls}" data-cue="${idx}"><span class="pv-cue-tag">${tag}${nowTag}</span>${renderFull(txt)}</div>`;
       }).join("");
       box.querySelectorAll(".pv-cue").forEach((el) => {
         el.onclick = () => go(cur, Math.min(maxStep[cur], +el.dataset.cue));
