@@ -117,79 +117,202 @@
     },
   };
 
-  // ---------- slide 8: Spectral Unmixing Studio + Before/After canvas (step 2) ----------
-  function drawUnmixBA(cv) {
-    const D = window.DECK_SPECTRAL_RCC; if (!D || !cv) return;
+  // ---------- slide 9: Batch Correction (parallel branches -> MNN paired result -> FlowCV vs OMIQ) ----------
+  function drawBatchPaired(cv) {
+    const D = window.DECK_BATCH_OMIQ; if (!D || !cv) return;
     const [x, W, H] = ctx(cv);
     x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
-    const pad = 28, mid = W * 0.49;
+    const pad = 34;
 
-    // Left: BEFORE unmixing (raw 64-detector mixed spectrum)
-    x.font = `700 22px ${FONT}`; x.fillStyle = "#b91c1c"; x.textAlign = "left";
-    x.fillText("BEFORE unmixing · raw 64-detector signal", pad, 34);
-    x.font = `15px ${FONT}`; x.fillStyle = MUTED;
-    x.fillText("Mixed fluorophores + AF across UV, V, B, YG, R detectors", pad, 58);
+    x.font = `700 26px ${FONT}`; x.fillStyle = INK; x.textAlign = "left"; x.textBaseline = "alphabetic";
+    x.fillText("Batch-correction result (MNN): paired blood vs tumor across all 6 patients", pad, 44);
+    x.font = `18px ${FONT}`; x.fillStyle = MUTED;
+    x.fillText("138,024 T cells · 17 markers · FlowSOM joint clustering on MNN-corrected intensities · Wilcoxon paired p = 0.031 each", pad, 72);
 
-    const bx = pad + 10, by = 84, bw = mid - pad - 36, bh = H - 150;
-    const yRaw = D.example.y, mx = Math.max(...yRaw);
-    const lasers = [[0, 16, "UV", "#6d28d9"], [16, 32, "Violet", "#4f46e5"], [32, 46, "Blue", "#16a34a"], [46, 56, "YG", "#ea580c"], [56, 64, "Red", "#b91c1c"]];
-    const barW = bw / yRaw.length;
-    lasers.forEach(([a, b, lab, col]) => {
-      const lx = bx + a * barW, lw = (b - a) * barW;
-      x.fillStyle = col; x.globalAlpha = 0.07; x.fillRect(lx, by, lw - 2, bh); x.globalAlpha = 1;
-      x.font = `700 14px ${FONT}`; x.fillStyle = col; x.textAlign = "center";
-      x.fillText(lab, lx + lw / 2, by + bh + 20);
+    const n = D.paired.length, gap = 36, cw = (W - 2 * pad - (n - 1) * gap) / n;
+    const top = 122, bot = H - 102, plotH = bot - top;
+
+    D.paired.forEach((p, k) => {
+      const ox = pad + k * (cw + gap);
+      // Card background
+      x.fillStyle = "#f8fafc"; x.strokeStyle = "#e2e8f0"; x.lineWidth = 1.5;
+      x.fillRect(ox, top - 34, cw, plotH + 92); x.strokeRect(ox, top - 34, cw, plotH + 92);
+
+      x.font = `700 22px ${FONT}`; x.fillStyle = INK; x.textAlign = "left";
+      x.fillText(p.name, ox + 16, top - 6);
+      x.font = `600 17px ${FONT}`; x.fillStyle = MUTED;
+      x.fillText(p.unit, ox + 16, top + 18);
+
+      // Badge: 6 / 6 ↑ or ↓
+      x.font = `700 17px ${FONT}`; x.fillStyle = p.color; x.textAlign = "right";
+      x.fillText(p.summary, ox + cw - 16, top + 18);
+
+      const gTop = top + 38, gBot = bot - 16, gH = gBot - gTop;
+      const gy = (v) => gBot - (v / 100) * gH;
+
+      // Grid lines
+      [0, 25, 50, 75, 100].forEach((t) => {
+        x.strokeStyle = "#e2e8f0"; x.lineWidth = 1;
+        x.beginPath(); x.moveTo(ox + 48, gy(t)); x.lineTo(ox + cw - 18, gy(t)); x.stroke();
+        x.fillStyle = "#64748b"; x.font = `14px ${FONT}`; x.textAlign = "right";
+        x.fillText(`${t}%`, ox + 42, gy(t) + 5);
+      });
+
+      const xa = ox + 104, xb = ox + cw - 68;
+      // Compute de-collided patient label y positions
+      const labels = p.tumor.map((v, i) => ({ i, y: gy(v) })).sort((a, b) => a.y - b.y);
+      const minGap = 15;
+      for (let m = 1; m < labels.length; m++) {
+        if (labels[m].y - labels[m - 1].y < minGap) labels[m].y = labels[m - 1].y + minGap;
+      }
+      if (labels[labels.length - 1].y > gBot + 2) {
+        const shift = labels[labels.length - 1].y - (gBot + 2);
+        labels.forEach((l) => { l.y -= shift; });
+      }
+      const labelY = new Map(labels.map((l) => [l.i, l.y]));
+
+      // Patient lines
+      for (let i = 0; i < p.blood.length; i++) {
+        const ya = gy(p.blood[i]), yb = gy(p.tumor[i]);
+        x.strokeStyle = p.color; x.lineWidth = 3; x.globalAlpha = 0.78;
+        x.beginPath(); x.moveTo(xa, ya); x.lineTo(xb, yb); x.stroke();
+        x.globalAlpha = 1;
+        // Blood circle
+        x.fillStyle = "#dc2626"; x.beginPath(); x.arc(xa, ya, 6.5, 0, 2 * Math.PI); x.fill();
+        x.strokeStyle = "#fff"; x.lineWidth = 1.5; x.stroke();
+        // Tumor square
+        x.fillStyle = p.color; x.fillRect(xb - 6, yb - 6, 12, 12);
+        x.strokeStyle = "#fff"; x.lineWidth = 1.5; x.strokeRect(xb - 6, yb - 6, 12, 12);
+        // Patient label next to tumor point (de-collided)
+        x.fillStyle = MUTED; x.font = `600 13px ${FONT}`; x.textAlign = "left";
+        x.fillText(`P${i + 1}`, xb + 12, labelY.get(i) + 4);
+      }
+
+      // X axis labels + medians
+      x.textAlign = "center"; x.font = `700 18px ${FONT}`;
+      x.fillStyle = "#dc2626"; x.fillText("Blood", xa, gBot + 28);
+      x.fillStyle = p.color; x.fillText("Tumor", xb, gBot + 28);
+      x.font = `600 16px ${FONT}`; x.fillStyle = INK;
+      x.fillText(`med ${p.medB.toFixed(1)}%`, xa, gBot + 50);
+      x.fillText(`med ${p.medT.toFixed(1)}%`, xb, gBot + 50);
     });
-    yRaw.forEach((v, i) => {
-      const h = (v / mx) * (bh - 14);
-      x.fillStyle = "#334155";
-      x.fillRect(bx + i * barW + 1, by + bh - h, Math.max(2, barW - 2), h);
-    });
-    x.strokeStyle = "#94a3b8"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(bx, by + bh); x.lineTo(bx + bw, by + bh); x.stroke();
-    x.font = `600 15px ${FONT}`; x.fillStyle = "#b91c1c"; x.textAlign = "left";
-    x.fillText("64 raw detector intensities · cannot gate markers directly", bx, H - 18);
 
-    // Arrow
-    const ax = mid - 10, ay = H * 0.5;
-    x.fillStyle = "#2563eb"; x.font = `700 32px ${FONT}`; x.textAlign = "center"; x.fillText("→", ax, ay + 10);
-
-    // Right: AFTER unmixing (clean fluorophore intensities)
-    const rx = mid + 24, rw = W - rx - pad;
-    x.font = `700 22px ${FONT}`; x.fillStyle = "#15803d"; x.textAlign = "left";
-    x.fillText("AFTER unmixing · 18 clean marker channels", rx, 34);
-    x.font = `16px ${FONT}`; x.fillStyle = MUTED;
-    x.fillText("OLS / WLS + autofluorescence extraction · R² = 0.9996 fit on this cell", rx, 58);
-
-    const items = D.fluors.map((f, i) => ({ ...f, amt: Math.max(0, D.example.amt[i]), pos: D.example.pos[i] }))
-      .sort((a, b) => b.amt - a.amt).slice(0, 12);
-    const rowH = (bh + 6) / items.length, labW = 148, maxBar = rw - labW - 22;
-    items.forEach((it, i) => {
-      const y = by + i * rowH;
-      x.font = `${it.pos ? "700" : "500"} 15px ${FONT}`; x.fillStyle = it.pos ? INK : MUTED; x.textAlign = "right"; x.textBaseline = "middle";
-      x.fillText(`${it.marker} (${it.name})`, rx + labW - 10, y + rowH / 2);
-      x.fillStyle = "#f1f5f9"; x.fillRect(rx + labW, y + 5, maxBar, rowH - 10);
-      x.fillStyle = it.color; x.globalAlpha = it.pos ? 0.92 : 0.3;
-      x.fillRect(rx + labW, y + 5, Math.max(3, it.amt * maxBar), rowH - 10);
-      x.globalAlpha = 1;
-    });
-    x.textBaseline = "alphabetic";
-    x.font = `600 15px ${FONT}`; x.fillStyle = "#15803d"; x.textAlign = "left";
-    x.fillText("Ready for arcsinh scaling, batch correction & clustering", rx, H - 18);
+    x.font = `600 17px ${FONT}`; x.fillStyle = "#166534"; x.textAlign = "left";
+    x.fillText("✓ MNN aligns inter-patient technical shifts while preserving paired biological enrichment in 6 / 6 patients.", pad, H - 16);
   }
 
-  window.addEventListener("DOMContentLoaded", () => {
-    const base = window.FIGS["s-unmixing"];
-    if (!base) return;
-    const origStep = base.step.bind(base);
-    base.step = function (n) {
-      origStep(n);
-      const ba = this.el?.querySelector(".unmix-ba");
-      if (ba) {
-        ba.classList.toggle("on", n >= 2);
-        if (n >= 2) drawUnmixBA(ba.querySelector("canvas"));
+  function drawBatchOmiq(cv) {
+    const D = window.DECK_BATCH_OMIQ; if (!D || !cv) return;
+    const [x, W, H] = ctx(cv);
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+    const pad = 32;
+
+    x.font = `700 26px ${FONT}`; x.fillStyle = INK; x.textAlign = "left"; x.textBaseline = "alphabetic";
+    x.fillText("FlowCV (MNN + FlowSOM) vs original OMIQ analysis (Catalina Bustamante, 2025)", pad, 42);
+    x.font = `17px ${FONT}`; x.fillStyle = MUTED;
+    x.fillText("Cluster median marker-profile Pearson correlation across 14 phenotypic markers (all 33 matched T-cell clusters)", pad, 68);
+
+    // Top KPI cards
+    const kpis = [
+      { big: "6 / 6", tx: 108, sub: "patients concordant", note: "CD8 exh ↑ · CD8 TEMRA ↓ · Treg ↑", bg: "#ecfdf3", bd: "#4ade80", fg: "#166534" },
+      { big: `r = ${D.omiq.cd8Median.toFixed(2)}`, tx: 136, sub: "median CD8 correlation", note: "17 clusters · up to r = 0.99", bg: "#eef2ff", bd: "#818cf8", fg: "#3730a3" },
+      { big: `r = ${D.omiq.cd4Median.toFixed(2)}`, tx: 136, sub: "median CD4 correlation", note: "16 clusters · up to r = 1.00", bg: "#fdf2f8", bd: "#f472b6", fg: "#9d174d" },
+    ];
+    const kw = (W - 2 * pad - 32) / 3;
+    kpis.forEach((k, i) => {
+      const kx = pad + i * (kw + 16), ky = 84, kh = 84;
+      x.fillStyle = k.bg; x.strokeStyle = k.bd; x.lineWidth = 1.8;
+      x.fillRect(kx, ky, kw, kh); x.strokeRect(kx, ky, kw, kh);
+      x.font = `800 32px ${FONT}`; x.fillStyle = k.fg; x.textAlign = "left";
+      x.fillText(k.big, kx + 14, ky + 44);
+      x.font = `700 17px ${FONT}`; x.fillStyle = INK;
+      x.fillText(k.sub, kx + k.tx, ky + 34);
+      x.font = `500 14.5px ${FONT}`; x.fillStyle = MUTED;
+      x.fillText(k.note, kx + k.tx, ky + 58);
+    });
+
+    // Side-by-side correlation bar charts: CD8 (left) and CD4 (right)
+    const cols = [
+      { title: "CD8 T-cell clusters (17 matched to OMIQ)", rows: D.omiq.cd8, med: D.omiq.cd8Median, col: "#4f46e5", ox: pad },
+      { title: "CD4 T-cell clusters (16 matched to OMIQ)", rows: D.omiq.cd4, med: D.omiq.cd4Median, col: "#db2777", ox: W / 2 + 12 },
+    ];
+    const colW = W / 2 - pad - 12, top = 210, bot = H - 46;
+
+    cols.forEach((c) => {
+      x.font = `700 19px ${FONT}`; x.fillStyle = INK; x.textAlign = "left";
+      x.fillText(c.title, c.ox, top - 12);
+      const labW = 196, barW = colW - labW - 56;
+      const rh = (bot - top) / 17;
+      const bx = c.ox + labW;
+
+      // X grid (0.0, 0.5, 0.8, 1.0)
+      [0.0, 0.5, 0.8, 1.0].forEach((v) => {
+        const gx = bx + v * barW;
+        x.strokeStyle = "#e2e8f0"; x.lineWidth = 1;
+        x.beginPath(); x.moveTo(gx, top); x.lineTo(gx, top + c.rows.length * rh); x.stroke();
+        x.fillStyle = "#64748b"; x.font = `13px ${FONT}`; x.textAlign = "center";
+        x.fillText(v.toFixed(1), gx, bot + 18);
+      });
+
+      c.rows.forEach((row, i) => {
+        const y = top + i * rh;
+        x.font = `${row.r >= 0.94 ? "700" : "500"} 14.5px ${FONT}`;
+        x.fillStyle = row.r >= 0.94 ? INK : "#334155";
+        x.textAlign = "right"; x.textBaseline = "middle";
+        x.fillText(row.label, bx - 10, y + rh / 2);
+
+        x.fillStyle = "#f1f5f9"; x.fillRect(bx, y + 4, barW, rh - 8);
+        x.fillStyle = c.col; x.globalAlpha = row.r >= c.med ? 0.92 : 0.62;
+        x.fillRect(bx, y + 4, row.r * barW, rh - 8);
+        x.globalAlpha = 1;
+
+        // Place r value right-aligned inside bar when below median so it never collides with dashed median line
+        if (row.r < c.med) {
+          x.font = `700 13.5px ${FONT}`; x.fillStyle = "#ffffff";
+          x.textAlign = "right";
+          x.fillText(row.r.toFixed(2), bx + row.r * barW - 6, y + rh / 2);
+        } else {
+          x.font = `700 14px ${FONT}`; x.fillStyle = c.col;
+          x.textAlign = "left";
+          x.fillText(row.r.toFixed(2), bx + row.r * barW + 6, y + rh / 2);
+        }
+      });
+
+      // Median dashed line
+      const mx = bx + c.med * barW;
+      x.strokeStyle = "#0f172a"; x.lineWidth = 2; x.setLineDash([5, 4]);
+      x.beginPath(); x.moveTo(mx, top - 2); x.lineTo(mx, top + c.rows.length * rh + 2); x.stroke();
+      x.setLineDash([]);
+      x.textBaseline = "alphabetic";
+      x.font = `700 14px ${FONT}`; x.fillStyle = "#0f172a"; x.textAlign = "center";
+      x.fillText(`med ${c.med.toFixed(2)}`, mx, top + c.rows.length * rh + 32);
+    });
+  }
+
+  FIGS["s-batch"] = {
+    init(el) {
+      this.el = el;
+      this.wrap = el.querySelector(".batch-cv-wrap");
+      this.cv = el.querySelector("#batch-cv");
+      this.cap = el.querySelector(".tour-cap");
+      this.items = [...el.querySelectorAll(".chap")];
+    },
+    step(n) {
+      const k = Math.min(n, 2);
+      this.items.forEach((e, i) => { e.classList.toggle("on", i === k); e.classList.toggle("done", i < k); });
+      if (this.wrap) this.wrap.classList.toggle("on", k >= 1);
+      if (k === 1) drawBatchPaired(this.cv);
+      if (k === 2) drawBatchOmiq(this.cv);
+      if (this.cap) {
+        const caps = [
+          "One scaled input, three parallel branches tested: <b>MNN · CyCombine · Harmony</b>, each with its own UMAP and FlowSOM.",
+          "<b>MNN batch correction result:</b> removes technical inter-patient drift while preserving blood–tumor shifts in <b>6 / 6 patients</b>.",
+          "<b>FlowCV vs Cata's original OMIQ analysis:</b> median cluster marker-profile correlation <b>r = 0.91 (CD8)</b> and <b>r = 0.95 (CD4)</b>.",
+        ];
+        this.cap.innerHTML = caps[k];
       }
-    };
-  });
+    },
+  };
 
   // ---------- backup: blood vs tumor composition, separate clustering, 2D/3D ----------
   const S = window.DECK_RCC_SEP;

@@ -271,48 +271,28 @@
       ],
     ],
   });
-  // Slide 7 (s-workflow): loaded 8-module workflow, zoomed in for legibility (no step-by-step building).
+  // Slide 7 (s-workflow): loaded 8-module workflow, zoomed cleanly above inspector panel (no step-by-step building).
   FIGS["s-workflow"] = tour({
     on: [0, 1, 2],
     cut: true,
     chapters: [
       [
-        { img: "chain/c-figure-fit.jpg", cam: [925, 536, 1.38], ring: [[349, 495, 1152, 82]], cur: null,
+        { img: "chain/c-figure-fit.jpg", cam: [925, 448, 1.38], ring: [[349, 495, 1152, 82]], cur: null,
           cap: "Complete loaded workflow: <b>Dataset (.fcs / .wsp) → Spectral Unmixing → Scaling → Batch Correction → UMAP → FlowSOM → Review → Figure</b>." },
       ],
       [
-        { img: "chain/c-figure-fit.jpg", cam: [640, 536, 2.25], ring: [[495, 495, 430, 82]], cur: null,
+        { img: "chain/c-figure-fit.jpg", cam: [640, 520, 2.32], ring: [[495, 495, 430, 82]], cur: null,
           cap: "<b>Upstream preparation:</b> Spectral Unmixing, arcsinh scaling, and Batch Correction—every method and parameter saved." },
       ],
       [
-        { img: "chain/c-figure-fit.jpg", cam: [1190, 536, 2.25], ring: [[920, 495, 580, 82]], cur: null,
+        { img: "chain/c-figure-fit.jpg", cam: [1205, 520, 2.32], ring: [[920, 495, 580, 82]], cur: null,
           cap: "<b>Downstream exploration:</b> UMAP, FlowSOM, population review, and linked publication figures." },
       ],
     ],
   });
 
-  // Slide 8 (s-unmixing): loaded Spectral Unmixing Studio (controls -> matrix result -> before/after).
-  FIGS["s-unmixing"] = tour({
-    on: [0, 1, 2],
-    cut: true,
-    chapters: [
-      [
-        { img: "unmix/unmix-controls.jpg", cam: [760, 420, 1.28], ring: [[24, 118, 1552, 76]], cur: null,
-          cap: "<b>Spectral Unmixing Studio (loaded):</b> 30 single-stain + AF controls assigned, plus SpectroFlo / .wsp import." },
-      ],
-      [
-        { img: "unmix/unmix-result.jpg", cam: [800, 480, 1.32], ring: [[24, 300, 1552, 115]], cur: null,
-          cap: "<b>Matrix ready:</b> 30 unmixed outputs from 64 detectors, cosine similarity matrix, and zero residual flags." },
-      ],
-      [
-        { img: "unmix/unmix-result.jpg", cam: [800, 500, 1.0], ring: null, cur: null,
-          cap: "<b>Before vs After unmixing:</b> raw 64-detector mixed spectrum resolved into clean per-marker intensities (R² = 0.9996)." },
-      ],
-    ],
-  });
-
-  // Slide 12 · change one decision, re-run only that module (zoomed in for clear reading from the back of the room)
-  const CHAIN = [925, 562, 1.48];
+  // Slide 10 · change one decision, re-run only that module (zoomed cleanly without clipping left edge)
+  const CHAIN = [925, 562, 1.34];
   FIGS["s-deps"] = tour({
     on: [-1, 0, 1, 2],
     chapters: [

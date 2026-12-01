@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261130-v3">
+<link rel="stylesheet" href="code/deck.css?v=20261130-v4">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -175,8 +175,8 @@
 </section>
 
 
-<section class="slide" id="s-workflow" data-time="55" data-title="One loaded workflow connects FCS, unmixing, batch and figures">
-  <h1>One loaded workflow connects <em>FCS, unmixing, batch and figures</em></h1>
+<section class="slide" id="s-workflow" data-time="55" data-title="One workflow connects FCS, unmixing, batch and figures">
+  <h1>One workflow connects <em>FCS, unmixing, batch and figures</em></h1>
   <div class="body" style="gap:40px;align-items:flex-start;margin-top:26px">
     <div class="tour">
       <div class="tour-screen"><span class="tag blue tour-badge">FlowCV · ccRCC cohort · real loaded workflow</span>
@@ -194,45 +194,77 @@
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
 
-<section class="slide" id="s-unmixing" data-time="75" data-title="Spectral Unmixing resolves overlapping signatures cleanly">
+<section class="slide" id="s-unmixing" data-time="80" data-title="Spectral Unmixing resolves overlapping signatures cleanly">
   <h1>Spectral Unmixing resolves <em>overlapping signatures cleanly</em></h1>
   <div class="body" style="gap:40px;align-items:flex-start;margin-top:26px">
     <div class="tour">
-      <div class="tour-screen"><span class="tag blue tour-badge">FlowCV · Spectral Unmixing Studio · real screens</span>
-        <div class="tour-world"><img class="tour-img on" data-img="unmix/unmix-controls.jpg" src="assets/app/unmix/unmix-controls.jpg" alt="Spectral Unmixing Studio with single-stain controls loaded"><img class="tour-img" alt=""><i class="tour-cur"></i></div>
-        <div class="unmix-ba" aria-label="Before and after spectral unmixing"><canvas width="2360" height="1476" style="width:1180px;height:738px"></canvas></div>
+      <div class="vid" data-video data-start="0" data-chapters="0,7.5;7.5,15.0;15.0,24.5">
+        <video src="assets/video/unmixing-ccrcc-en.mp4?v=20261130-v4" poster="assets/video/unmixing-ccrcc-poster.jpg?v=20261130-v4" muted playsinline preload="auto"></video>
+        <div class="play"></div>
+      </div>
+      <p class="tour-cap">Real FlowCV <b>Spectral Unmixing Studio</b> on the ccRCC panel (<b>18 outputs · 2 AF · 64 detectors</b>): methods &amp; controls → QC diagnostics → live Before / After NxN.</p>
+    </div>
+    <div class="col grow chaps tour-side">
+      <div class="chap"><b>1</b><div><h3>4 routes · 18 controls loaded</h3><p><b>FlowCV robust regression</b> (tested here), Honeychrome, reference windows, or SpectroFlo / <b>.wsp</b> import—all 18 single-stain + 2 AF controls ready.</p></div></div>
+      <div class="chap"><b>2</b><div><h3>Spectra &amp; similarity QC</h3><p><b>18 outputs</b> from <b>64 detectors</b>, normalized reference spectra overlay, cosine similarity matrix, and <b>0 very similar pairs</b>.</p></div></div>
+      <div class="chap"><b>3</b><div><h3>Before vs after NxN</h3><p>Raw 45° diagonal spillover snaps to crisp <b>90° orthogonal</b> populations upon unmixing—ready for scaling and batch correction.</p></div></div>
+      <i class="mk" data-step="1"></i><i class="mk" data-step="2"></i><i class="mk" data-step="3"></i>
+    </div>
+  </div>
+  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">FlowCV Spectral Unmixing Studio on the ccRCC panel · Hidalgo et al., <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
+</section>
+
+<section class="slide" id="s-batch" data-time="85" data-title="Batch correction aligns cohorts and preserves biology">
+  <h1>Batch correction aligns cohorts <em>and preserves biology</em></h1>
+  <div class="body" style="gap:40px;align-items:flex-start;margin-top:26px">
+    <div class="tour">
+      <div class="batch-stage">
+        <span class="tag blue tour-badge">FlowCV · parallel batch branches · real screen</span>
+        <img src="assets/app/chain/br-final.jpg" alt="FlowCV parallel batch-correction branches: MNN, CyCombine, Harmony">
+        <div class="batch-cv-wrap" aria-label="Batch correction result and OMIQ comparison"><canvas id="batch-cv" width="2320" height="1450" style="width:1160px;height:725px"></canvas></div>
+      </div>
+      <p class="tour-cap">One scaled input, three parallel branches tested: <b>MNN · CyCombine · Harmony</b>, each with its own UMAP and FlowSOM.</p>
+    </div>
+    <div class="col grow chaps tour-side br-side">
+      <div class="chap on"><b>1</b><div><h3>8 methods available · 3 tested</h3><p>Test alternatives in parallel branches without duplicating datasets.</p>
+        <div class="batch-pills"><span class="tested">MNN ✓</span><span class="tested">CyCombine ✓</span><span class="tested">Harmony ✓</span><span>MNN robust</span><span>fastMNN</span><span>CytoNorm</span><span>gaussNorm</span><span>fdaNorm</span></div>
+      </div></div>
+      <div class="chap" data-step="1"><b>2</b><div><h3>MNN aligns cohorts &amp; keeps biology</h3><p>Inter-patient technical drift is corrected while paired blood-vs-tumor shifts hold in <b>6 / 6 patients</b> (CD8 exh ↑, CD8 TEMRA ↓, Treg ↑).</p></div></div>
+      <div class="chap omiq-chap" data-step="2"><b>3</b><div><h3>Comparison vs Cata's OMIQ analysis</h3><p>Directional agreement in <b>6 / 6 patients</b>; cluster median marker-profile correlation <b>r = 0.91 (CD8)</b> and <b>r = 0.95 (CD4)</b> across 33 matched clusters.</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
+</section>
+
+<section class="slide" id="s-deps" data-time="70" data-title="Dependency tracking avoids stale outputs and redundant runs">
+  <h1>Dependency tracking avoids <em>stale outputs and redundant runs</em></h1>
+  <div class="body" style="gap:40px;align-items:flex-start;margin-top:26px">
+    <div class="tour">
+      <div class="tour-screen"><span class="tag blue tour-badge">FlowCV · real screens</span>
+        <div class="tour-world"><img class="tour-img on" data-img="dp3-0-canvas.jpg" src="assets/app/dp3-0-canvas.jpg" alt=""><img class="tour-img" alt=""><i class="tour-cur"></i></div>
+        <div class="run-stage" aria-hidden="true">
+          <video src="assets/video/deps-run-1p5x.mp4" poster="assets/video/deps-run-poster.jpg" muted playsinline preload="auto"></video>
+          <div class="run-watch">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="face"/><circle cx="50" cy="50" r="46" class="sweep" pathLength="100"/><g class="ticks"><line x1="50" y1="6" x2="50" y2="13" transform="rotate(0 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(12 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(24 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(36 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(48 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(60 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(72 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(84 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(96 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(108 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(120 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(132 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(144 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(156 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(168 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(180 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(192 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(204 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(216 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(228 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(240 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(252 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(264 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(276 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(288 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(300 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(312 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(324 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(336 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(348 50 50)"/></g><line x1="50" y1="50" x2="50" y2="12" class="hand"/><circle cx="50" cy="50" r="3.2" class="hub"/></svg>
+            <div class="run-read"><b class="run-time">0.0 s</b><span>real run time · shown at 1.5×</span>
+              <ol class="run-steps"><li data-t="0">Queued</li><li data-t="1.82">Starting the run</li><li data-t="14.41">FlowSOM running</li><li data-t="19.9">Done · 1/1 modules</li></ol></div>
+          </div>
+        </div>
       </div>
       <p class="tour-cap"></p>
     </div>
     <div class="col grow chaps tour-side">
-      <div class="chap"><b>1</b><div><h3>All controls loaded</h3><p>Single-stain + autofluorescence controls assigned, with <b>SpectroFlo</b> and <b>.wsp</b> matrix import.</p></div></div>
-      <div class="chap"><b>2</b><div><h3>Unmixing methods &amp; QC</h3><p><b>OLS / WLS</b> solvers + autofluorescence extraction, signature similarity matrix, and residual checks.</p></div></div>
-      <div class="chap"><b>3</b><div><h3>Before vs after unmixing</h3><p>64 overlapping raw detectors resolved into clean per-marker intensities (R² = 0.9996).</p></div></div>
+      <div class="chap"><b>1</b><div><h3>Change one parameter</h3><p>FlowSOM: 6 → 8 groups, in the module's own Studio.</p></div></div>
+      <div class="chap"><b>2</b><div><h3>Recompute the clustering</h3><p>A partial run. UMAP is kept as it was; Review, Figure and Export wait for the new result.</p></div></div>
+      <div class="chap"><b>3</b><div><h3>Preserve upstream results</h3><p>FlowSOM now has 8 groups, computed in 5 s. Nothing upstream was computed again.</p></div></div>
+      <div class="dep-proof" data-step="3"><span class="k">Checked with the engine · same 6,000 cells</span>
+        <ul><li>Scaling cofactor 150 → 5: old results are <b>refused</b> for reuse.</li>
+        <li>Recomputing only the dependent steps gives the <b>same labels and the same exported file</b> as recomputing everything.</li>
+        <li>The cofactor change moved <b>33%</b> of the cells to another group.</li></ul></div>
       <i class="mk" data-step="1"></i><i class="mk" data-step="2"></i>
     </div>
   </div>
-  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">FlowCV Spectral Unmixing Studio (real profile) + Hidalgo et al., <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
-</section>
-
-<section class="slide" id="s-batch" data-time="80" data-title="Batch correction aligns cohorts and preserves biology">
-  <h1>Batch correction aligns cohorts <em>and preserves biology</em></h1>
-  <div class="body" style="gap:40px;align-items:flex-start;margin-top:26px">
-    <div class="tour">
-      <div class="tour-screen br-still"><span class="tag blue tour-badge">FlowCV · parallel batch branches · real screen</span><img src="assets/app/chain/br-final-canvas.jpg" alt="FlowCV parallel batch-correction branches: MNN, CyCombine, Harmony"></div>
-      <p class="tour-cap">One scaled input, three parallel branches tested: <b>MNN · CyCombine · Harmony</b>, each with its own UMAP and FlowSOM.</p>
-    </div>
-    <div class="col grow chaps tour-side br-side">
-      <div class="chap on"><b>1</b><div><h3>8 methods available · 3 tested</h3><p>Compare methods in parallel without duplicating datasets.</p>
-        <div class="batch-pills"><span class="tested">MNN ✓</span><span class="tested">CyCombine ✓</span><span class="tested">Harmony ✓</span><span>MNN robust</span><span>fastMNN</span><span>CytoNorm</span><span>GaussNorm</span><span>fdaNorm</span></div>
-      </div></div>
-      <div class="chap" data-step="1"><b>2</b><div><h3>Preserves biological signal</h3><p>MNN aligned inter-patient shifts while preserving paired blood vs tumor T-cell enrichment across all 6 patients.</p></div></div>
-      <div class="batch-omiq" data-step="2">
-        <h3>Comparison vs original OMIQ analysis</h3>
-        <p>Directional blood–tumor concordance in <b>6 / 6 patients</b>; cluster median marker-profile correlation <b>r = 0.91 (CD8)</b> and <b>r = 0.96 (CD4)</b>.</p>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
+  <div class="foot"><span class="src">Public example panel: FlowSOM (Van Gassen et al., <em>Cytometry A</em> 2015; Couckuyt et al., <em>Bioinformatics</em> 2024).</span><span class="num"></span></div>
 </section>
 
 <section class="slide" id="s-rccsteps" data-time="95" data-title="High-dimensional clustering resolves blood–tumor T-cell shifts">
@@ -313,48 +345,6 @@
   </div>
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
-
-<section class="slide" id="s-deps" data-time="70" data-title="Dependency tracking avoids stale outputs and redundant runs">
-  <h1>Dependency tracking avoids <em>stale outputs and redundant runs</em></h1>
-  <div class="body" style="gap:40px;align-items:flex-start;margin-top:30px">
-    <div class="tour">
-      <div class="tour-screen"><span class="tag blue tour-badge">FlowCV · real screens</span>
-        <div class="tour-world"><img class="tour-img on" data-img="dp3-0-canvas.jpg" src="assets/app/dp3-0-canvas.jpg" alt=""><img class="tour-img" alt=""><i class="tour-cur"></i></div>
-        <div class="run-stage" aria-hidden="true">
-          <video src="assets/video/deps-run-1p5x.mp4" poster="assets/video/deps-run-poster.jpg" muted playsinline preload="auto"></video>
-          <div class="run-watch">
-            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="face"/><circle cx="50" cy="50" r="46" class="sweep" pathLength="100"/><g class="ticks"><line x1="50" y1="6" x2="50" y2="13" transform="rotate(0 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(12 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(24 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(36 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(48 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(60 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(72 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(84 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(96 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(108 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(120 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(132 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(144 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(156 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(168 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(180 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(192 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(204 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(216 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(228 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(240 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(252 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(264 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(276 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(288 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(300 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(312 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(324 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(336 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(348 50 50)"/></g><line x1="50" y1="50" x2="50" y2="12" class="hand"/><circle cx="50" cy="50" r="3.2" class="hub"/></svg>
-            <div class="run-read"><b class="run-time">0.0 s</b><span>real run time · shown at 1.5×</span>
-              <ol class="run-steps"><li data-t="0">Queued</li><li data-t="1.82">Starting the run</li><li data-t="14.41">FlowSOM running</li><li data-t="19.9">Done · 1/1 modules</li></ol></div>
-          </div>
-        </div>
-      </div>
-      <p class="tour-cap"></p>
-    </div>
-    <div class="col grow chaps tour-side">
-      <div class="chap"><b>1</b><div><h3>Change one parameter</h3><p>FlowSOM: 6 → 8 groups, in the module's own Studio.</p></div></div>
-      <div class="chap"><b>2</b><div><h3>Recompute the clustering</h3><p>A partial run. UMAP is kept as it was; Review, Figure and Export wait for the new result.</p></div></div>
-      <div class="chap"><b>3</b><div><h3>Preserve upstream results</h3><p>FlowSOM now has 8 groups, computed in 5 s. Nothing upstream was computed again.</p></div></div>
-      <div class="dep-proof" data-step="3"><span class="k">Checked with the engine · same 6,000 cells</span>
-        <ul><li>Scaling cofactor 150 → 5: old results are <b>refused</b> for reuse.</li>
-        <li>Recomputing only the dependent steps gives the <b>same labels and the same exported file</b> as recomputing everything.</li>
-        <li>The cofactor change moved <b>33%</b> of the cells to another group.</li></ul></div>
-      <i class="mk" data-step="1"></i><i class="mk" data-step="2"></i>
-    </div>
-  </div>
-  <div class="foot"><span class="src">Public example panel: FlowSOM (Van Gassen et al., <em>Cytometry A</em> 2015; Couckuyt et al., <em>Bioinformatics</em> 2024).</span><span class="num"></span></div>
-  
-</section>
-
-
-
-
-
-
-
-
-
-
 
 <section class="slide" id="s-rccres" data-time="90" data-title="Inferred CD8 exhaustion trajectory on a rotating 3D UMAP">
   <h1>Inferred CD8 exhaustion trajectory <em>on a rotating 3D UMAP</em></h1>
@@ -538,19 +528,20 @@ window.PRESENTER = {
 <script src="code/figure-assistant-demo.js?v=20261130-ai"></script>
 <script src="data/rcc-cd8-umap-detail.js"></script>
 <script src="code/point-cloud.js?v=20261120-allcells"></script>
-<script src="code/figs.js?v=20261130-v3"></script>
+<script src="code/figs.js?v=20261130-v4"></script>
+<script src="data/batch-omiq.js?v=20261130-v4"></script>
 <script src="data/rcc-patients.js"></script>
 <script src="data/rcc-cd8-umap.js"></script>
 <script src="data/rcc-cd8-umap-12k.js"></script>
 <script src="data/pseudotime-cd8.js"></script>
-<script src="code/rcc-slides.js?v=20261130-v3"></script>
+<script src="code/rcc-slides.js?v=20261130-v4"></script>
 <script src="data/rcc-steps.js?v=20261130-v3"></script>
 <script src="code/rcc-steps-fig.js?v=20261120-axis"></script>
 <script src="data/rcc-trajectories.js"></script>
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>
-<script src="code/apptour.js?v=20261130-v3"></script>
-<script src="data/presenter-notes.js?v=20261130-v3"></script>
+<script src="code/apptour.js?v=20261130-v4"></script>
+<script src="data/presenter-notes.js?v=20261130-v4"></script>
 <script src="code/deck.js?v=20261129-keymsg"></script>
 <script src="code/presenter-tools.js?v=20261129-final"></script>
 </body>
