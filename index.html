@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261201-v15">
+<link rel="stylesheet" href="code/deck.css?v=20261201-v16">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -230,12 +230,26 @@
             <div class="bo-card fc">
               <div class="bo-card-top"><b>FlowCV</b><span class="bo-pill fc">1 open workflow</span></div>
               <div class="bo-chain">Raw FCS → Unmixing → Comp → MNN → UMAP → FlowSOM</div>
-              <img src="assets/app/batch/cd8-umap-flowcv.png?v=20261201-v12" alt="FlowCV from-scratch CD8 tumor UMAP showing 12 curated populations">
+              <div class="bo-plot">
+                <img src="assets/app/batch/cd8-umap-flowcv.png?v=20261201-v12" alt="FlowCV from-scratch CD8 tumor UMAP showing 12 curated populations">
+                <svg class="bo-axes" viewBox="0 0 96 86" width="96" height="86" aria-hidden="true">
+                  <path d="M24 64 L24 14 M19.5 21 L24 13 L28.5 21 M24 64 L82 64 M75 59.5 L83 64 L75 68.5" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="53" y="80" text-anchor="middle">UMAP 1</text>
+                  <text x="12" y="39" text-anchor="middle" transform="rotate(-90 12 39)">UMAP 2</text>
+                </svg>
+              </div>
             </div>
             <div class="bo-card omiq">
               <div class="bo-card-top"><b>2025 pipeline (OMIQ)</b><span class="bo-pill omiq">3 paid tools</span></div>
               <div class="bo-chain">SpectroFlo → FlowJo → OMIQ</div>
-              <img src="assets/app/batch/cd8-umap-omiq.png?v=20261201-v12" alt="2025 OMIQ reference CD8 tumor UMAP showing the same 12 populations">
+              <div class="bo-plot">
+                <img src="assets/app/batch/cd8-umap-omiq.png?v=20261201-v12" alt="2025 OMIQ reference CD8 tumor UMAP showing the same 12 populations">
+                <svg class="bo-axes" viewBox="0 0 96 86" width="96" height="86" aria-hidden="true">
+                  <path d="M24 64 L24 14 M19.5 21 L24 13 L28.5 21 M24 64 L82 64 M75 59.5 L83 64 L75 68.5" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="53" y="80" text-anchor="middle">UMAP 1</text>
+                  <text x="12" y="39" text-anchor="middle" transform="rotate(-90 12 39)">UMAP 2</text>
+                </svg>
+              </div>
             </div>
           </div>
           <div class="bo-leg" aria-label="Shared 12-population CD8 legend">
@@ -675,7 +689,7 @@ window.PRESENTER = {
 <script src="data/rcc-cd8-umap.js"></script>
 <script src="data/rcc-cd8-umap-12k.js"></script>
 <script src="data/pseudotime-cd8.js"></script>
-<script src="code/rcc-slides.js?v=20261201-v14"></script>
+<script src="code/rcc-slides.js?v=20261201-v16"></script>
 <script src="data/rcc-steps.js?v=20261201-v7"></script>
 <script src="code/rcc-steps-fig.js?v=20261201-v13"></script>
 <script src="data/rcc-trajectories.js"></script>

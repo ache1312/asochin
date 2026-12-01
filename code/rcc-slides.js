@@ -300,7 +300,7 @@
         const caps = [
           "Real FlowCV <b>Spectral Unmixing Studio</b>: <b>2 focused methods</b> (FlowCV reference windows + Honeychrome) and <b>64 / 64 Cytek Aurora detectors</b> with AF extraction.",
           "<b>Result diagnostics:</b> normalized reference spectra across 64 detectors and cosine similarity matrix: <b>0 outputs to review · 0 very similar pairs</b>.",
-          "<b>Before vs after across 3 real ccRCC patients:</b> strong 45° diagonal spillover in raw detectors (V13-A vs V15-A) resolves into clean orthogonal <b>CD45RO vs CX3CR1</b> populations.",
+          "",
         ];
         this.cap.innerHTML = caps[k];
       }
