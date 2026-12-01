@@ -345,7 +345,7 @@
     x.fillStyle = INK; x.font = `700 15px ${FONT}`; x.fillText("Figure Studio · Plot Gallery", 92, 23);
 
     // Right status pill in studio header
-    const pillTxt = step === 1 ? "Compare Group active · 4 panels synced" : step === 2 ? "All parameters editable · Ready for AI Assistant" : "30 native plot types · 6 families";
+    const pillTxt = step === 1 ? "Compare Group active · 4 panels synced" : step === 2 ? "All parameters editable · Multi-format export" : "30 native plot types · 6 families";
     x.font = `700 13px ${FONT}`;
     const pw0 = x.measureText(pillTxt).width + 24;
     x.fillStyle = step === 1 ? "#eff6ff" : step === 2 ? "#f0fdf4" : "#f1f5f9";
