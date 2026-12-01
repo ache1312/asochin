@@ -153,8 +153,9 @@ def render(flowcv, output, assistant_data=None):
             ax.spines[edge].set_color("#8b9bac")
         ax.tick_params(axis="both", length=4, pad=4, labelsize=12)
 
-    for x1, y1, x2, y2 in [(635, 16, 635, 720), (20, 404, 1280, 404)]:
-        fig.add_artist(plt.Line2D([x1 / W, x2 / W], [1-y1/H, 1-y2/H],
+    # Dividers: top vertical split between A and B; horizontal split above unified full-width panel C.
+    for x1, y1, x2, y2 in [(635, 16, 635, 394), (20, 404, 1280, 404)]:
+        fig.add_artist(plt.Line2D([x1 / W, x2 / W], [1 - y1 / H, 1 - y2 / H],
                                   transform=fig.transFigure, color="#dbe4ed", lw=1.1))
     patients = sorted({p for p, _ in FILES.values()})
     patient_of = {f: p for f, (p, _) in FILES.items()}
@@ -193,35 +194,12 @@ def render(flowcv, output, assistant_data=None):
                 color=PATIENT_COLORS[i], transform=ax.transData, clip_on=False)
     polish(ax)
     ax.tick_params(axis="x", length=0, pad=3)
+    caption(24, 395, "500 CD8 cells per FCS shown in the UMAPs of A and C", 12, MUTED)
 
-    # B · the cell map, blood and tumor on the same UMAP coordinates.
-    heading(656, 31, "B", "CD8 cell map", "Same UMAP coordinates · phenotypes matched by marker profile")
-    umap_panels = []
-    for j, pick in enumerate(sample):
-        ax = axes(705+j*290, 81, 240, 240)
-        umap_panels.append(ax)
-        ax.scatter(*xy[pick].T, s=7.0, c=colors[pick], alpha=0.73, linewidths=0)
-        ax.set(xlim=(xy[shown, 0].min() - .5, xy[shown, 0].max() + .5),
-               ylim=(xy[shown, 1].min() - .5, xy[shown, 1].max() + .5),
-               xlabel="UMAP 1", ylabel="UMAP 2" if j == 0 else "")
-        ax.set_aspect("equal", adjustable="box")
-        ax.xaxis.set_major_locator(MaxNLocator(4, integer=True))
-        ax.yaxis.set_major_locator(MaxNLocator(4, integer=True))
-        polish(ax)
-        caption(825+j*290, 75, TISSUE[j], 16, TISSUE_COLORS[j], ha="center", weight="bold")
-
-    def legend(x0, y0, column):
-        for i, (name, _, color) in enumerate(POPS):
-            x, y = x0 + i % 3 * column, y0 + i // 3 * 16
-            caption(x, y, "●", 13, color)
-            caption(x + 15, y, name, 12, MUTED)
-
-    legend(675, 357, 200)
-    caption(24, 395, "500 CD8 cells per FCS shown in the UMAPs of A and B", 12, MUTED)
-
-    heading(24, 436, "C", "CD8 marker profiles", "Median signal by phenotype · all CD8 cells")
+    # B · CD8 marker profiles heatmap (median signal by phenotype across all CD8 cells).
+    heading(656, 31, "B", "CD8 marker profiles", "Median signal by phenotype · all CD8 cells")
     medians = np.stack([np.median(data[mask][:, measured], axis=0) for mask in groups])
-    ax = axes(160, 477, 402, 200)
+    ax = axes(804, 81, 412, 240)
     heat = ax.imshow(medians, cmap="viridis", aspect="auto", interpolation="nearest")
     heat_labels = []
     for i, row in enumerate(medians):
@@ -236,10 +214,27 @@ def render(flowcv, output, assistant_data=None):
     ax.tick_params(length=0, pad=7)
     for edge in ax.spines.values():
         edge.set_visible(False)
-    colorbar = fig.colorbar(heat, cax=axes(577, 477, 12, 200))
+    colorbar = fig.colorbar(heat, cax=axes(1232, 81, 14, 240))
 
-    heading(656, 436, "D", "CD8 composition by tissue", "Percentage of CD8 cells pooled within each tissue")
-    ax = axes(748, 472, 515, 169)
+    # C · unified bottom panel combining blood/tumor UMAPs and pooled tissue composition with one shared legend.
+    heading(24, 434, "C", "CD8 cell map and composition",
+            "Same UMAP coordinates and pooled tissue percentages · phenotypes matched by marker profile")
+    umap_panels = []
+    for j, pick in enumerate(sample):
+        ax = axes(74 + j * 248, 488, 196, 196)
+        umap_panels.append(ax)
+        ax.scatter(*xy[pick].T, s=6.5, c=colors[pick], alpha=0.73, linewidths=0)
+        ax.set(xlim=(xy[shown, 0].min() - .5, xy[shown, 0].max() + .5),
+               ylim=(xy[shown, 1].min() - .5, xy[shown, 1].max() + .5),
+               xlabel="UMAP 1", ylabel="UMAP 2" if j == 0 else "")
+        ax.set_aspect("equal", adjustable="box")
+        ax.xaxis.set_major_locator(MaxNLocator(4, integer=True))
+        ax.yaxis.set_major_locator(MaxNLocator(4, integer=True))
+        polish(ax)
+        caption(172 + j * 248, 481, TISSUE[j], 16, TISSUE_COLORS[j], ha="center", weight="bold")
+
+    caption(974, 481, "Pooled tissue composition (% of CD8 cells)", 14, MUTED, ha="center", weight="bold")
+    ax = axes(686, 496, 578, 152)
     left = np.zeros(2)
     y = [1, 0]
     for i, (_, _, color) in enumerate(POPS):
@@ -258,8 +253,14 @@ def render(flowcv, output, assistant_data=None):
     for label, color in zip(ax.get_yticklabels(), TISSUE_COLORS):
         label.set_color(color)
         label.set_fontweight("bold")
-    legend(675, 681, 200)
-    caption(24, 737, "ccRCC paired blood and tumor study · 68,936 CD8 T cells · saved FlowCV analysis", 13, MUTED)
+
+    legend_cols = (610, 744, 908, 1094)
+    for i, (name, _, color) in enumerate(POPS):
+        x = legend_cols[i % 4]
+        y_leg = 694 + (i // 4) * 20
+        caption(x, y_leg, "●", 13, color)
+        caption(x + 15, y_leg, name, 12.5, MUTED)
+    caption(24, 739, "ccRCC paired blood and tumor study · 68,936 CD8 T cells · saved FlowCV analysis", 13, MUTED)
 
     def write_figure(path):
         fig.savefig(path, format="svg", metadata={"Title": "CD8 T cells in paired blood and tumor",

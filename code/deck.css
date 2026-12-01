@@ -882,12 +882,9 @@ p .saved { margin: 0 8px 0 0; }
 #s-unmixing .unmix-side .batch-pills { gap: 8px; margin-top: 9px; }
 #s-unmixing .unmix-side .batch-pills span { padding: 4px 11px; font-size: 16px; }
 
-/* s-batch: 2-stage visual (animated linear + branching FlowCV DAG -> side-by-side FlowCV vs OMIQ CD8 UMAP) */
+/* s-batch: 2-stage visual (linear + branching FlowCV DAG -> side-by-side FlowCV vs OMIQ CD8 UMAP) */
 #s-batch .batch-stage { position: relative; width: 1160px; height: 725px; overflow: hidden; border-radius: 14px; border: 1px solid var(--line-2); background: #f8fafc; box-shadow: 0 14px 40px rgba(15,23,42,.12); }
 #s-batch #batch-dag-cv { display: block; width: 1160px; height: 725px; }
-#s-batch #batch-badge { top: 16px; left: 22px; bottom: auto; }
-#s-batch .batch-replay-btn { position: absolute; right: 18px; top: 16px; z-index: 5; font: 600 15px 'Source Sans 3', sans-serif; color: #1d4ed8; background: rgba(255,255,255,.94); border: 1px solid #bfdbfe; border-radius: 999px; padding: 6px 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(15,23,42,.08); transition: background .15s, transform .15s; }
-#s-batch .batch-replay-btn:hover { background: #eff6ff; transform: translateY(-1px); }
 #s-batch .batch-omiq-stage { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; transition: opacity .32s ease; padding: 18px 24px 14px; display: flex; flex-direction: column; gap: 11px; box-sizing: border-box; }
 #s-batch .batch-omiq-stage.on { opacity: 1; pointer-events: auto; }
 #s-batch .bo-head h3 { margin: 0; font-size: 24px; line-height: 1.15; color: var(--ink); font-weight: 700; }
@@ -908,25 +905,47 @@ p .saved { margin: 0 8px 0 0; }
 #s-batch .bo-leg i { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(15,23,42,.15); }
 #s-batch .bo-proof { display: flex; align-items: center; justify-content: space-around; gap: 16px; padding: 8px 16px; border-radius: 10px; background: #f0fdf4; border: 1px solid #86efac; font-size: 15.5px; color: #166534; }
 #s-batch .bo-proof b { font-size: 17px; font-weight: 800; margin-right: 4px; color: #15803d; }
-#s-batch .br-side { gap: 14px; }
-#s-batch .br-side .chap { padding: 15px 18px; gap: 13px; }
-#s-batch .br-side .chap h3 { font-size: 24px; margin: 0 0 4px; }
-#s-batch .br-side .chap p { font-size: 18.5px; line-height: 1.3; margin: 0; }
-#s-batch .batch-groups { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
-#s-batch .bg-row { display: flex; flex-direction: column; gap: 4px; }
-#s-batch .bg-row small { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+#s-batch .br-side { gap: 13px; }
+#s-batch .br-side .chap { padding: 14px 18px; gap: 12px; }
+#s-batch .br-side .chap h3 { font-size: 22px; margin: 0 0 3px; }
+#s-batch .br-side .chap p { font-size: 17px; line-height: 1.28; margin: 0; }
+/* FlowCV Modules panel style inside Slide 9 right sidebar */
+#s-batch .fc-mod-panel { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 15px; background: #ffffff; border: 1.5px solid var(--line-2); border-radius: 14px; }
+#s-batch .fc-mod-panel.on { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+#s-batch .fc-mod-head { display: flex; flex-direction: column; gap: 3px; }
+#s-batch .fc-mod-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1px; }
+#s-batch .fc-mod-eyebrow { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #2563eb; }
+#s-batch .fc-mod-total { font-size: 12px; font-weight: 700; color: #475569; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 2px 9px; }
+#s-batch .fc-mod-head h3 { font-size: 21px; line-height: 1.15; margin: 0; color: var(--ink); font-weight: 700; }
+#s-batch .fc-mod-head p { font-size: 15.5px; line-height: 1.28; margin: 2px 0 0; color: var(--muted); }
+#s-batch .fc-mod-cats { display: flex; flex-direction: column; gap: 8px; }
+#s-batch .fc-mod-cat { border-top: 1px solid rgba(148,163,184,.24); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+#s-batch .fc-mod-cat-bar { display: flex; align-items: center; gap: 9px; }
+#s-batch .fc-mod-ico { width: 28px; height: 28px; border-radius: 8px; background: rgba(255,241,242,.9); box-shadow: inset 0 0 0 1px rgba(244,63,94,.28); color: #e11d48; display: grid; place-items: center; flex: none; }
+#s-batch .fc-mod-ico.emb { background: rgba(236,253,245,.9); box-shadow: inset 0 0 0 1px rgba(16,185,129,.28); color: #059669; }
+#s-batch .fc-mod-ico.clu { background: rgba(255,251,235,.95); box-shadow: inset 0 0 0 1px rgba(245,158,11,.32); color: #d97706; }
+#s-batch .fc-mod-cat-name { flex: 1 1 auto; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #475569; }
+#s-batch .fc-mod-cat-cnt { min-width: 24px; border-radius: 999px; background: rgba(148,163,184,.16); color: #334155; font-size: 12.5px; font-weight: 800; padding: 3px 8px; text-align: center; font-variant-numeric: tabular-nums; }
+#s-batch .fc-mod-grid { display: grid; gap: 5px; }
+#s-batch .fc-mod-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#s-batch .fc-mod-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#s-batch .fc-mod-item { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 13.5px; font-weight: 600; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#s-batch .fc-mod-item i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+#s-batch .fc-mod-item b { margin-left: auto; font-size: 12.5px; font-weight: 800; color: #2563eb; }
+#s-batch .fc-mod-item.active { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
 .batch-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-#s-batch .batch-groups .batch-pills { margin-top: 0; gap: 5px; }
 .batch-pills span { padding: 4px 11px; border-radius: 999px; font-size: 16px; font-weight: 600; background: #f1f5f9; color: var(--ink-2); border: 1px solid var(--line-2); }
-#s-batch .batch-groups .batch-pills span { padding: 2.5px 9px; font-size: 14px; }
 .batch-pills span.tested { background: var(--blue-soft); color: var(--blue); border-color: #93c5fd; }
-#s-batch .chap.omiq-chap { background: #f0fdf4; border-color: #86efac; }
+#s-batch .fc-mod-eyebrow.val { color: #15803d; }
+#s-batch .fc-mod-total.val { color: #166534; background: #dcfce7; border-color: #86efac; }
+#s-batch .chap.omiq-chap { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 15px; background: #f0fdf4; border-color: #86efac; border-radius: 14px; }
 #s-batch .chap.omiq-chap.on { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.16); }
-#s-batch .chap.omiq-chap h3 { color: #166534; }
-#s-batch .omiq-kpis { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-#s-batch .omiq-kpis li { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.85); border: 1px solid #bbf7d0; }
-#s-batch .omiq-kpis b { font-size: 18px; font-weight: 800; color: #15803d; font-variant-numeric: tabular-nums; }
-#s-batch .omiq-kpis span { font-size: 16px; color: var(--ink-2); line-height: 1.25; }
+#s-batch .chap.omiq-chap h3 { font-size: 21px; line-height: 1.15; margin: 0; color: #166534; }
+#s-batch .chap.omiq-chap p { font-size: 15.5px; line-height: 1.28; margin: 2px 0 0; }
+#s-batch .omiq-kpis { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+#s-batch .omiq-kpis li { display: grid; grid-template-columns: 84px 1fr; align-items: baseline; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.88); border: 1px solid #bbf7d0; }
+#s-batch .omiq-kpis b { font-size: 17px; font-weight: 800; color: #15803d; font-variant-numeric: tabular-nums; }
+#s-batch .omiq-kpis span { font-size: 15.5px; color: var(--ink-2); line-height: 1.25; }
 
 /* s-rccres: rotating 3D UMAP centerpiece */
 .umap3d-hero { display: flex; gap: 36px; align-items: flex-start; margin-top: 18px; }

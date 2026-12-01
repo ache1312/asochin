@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261201-v13">
+<link rel="stylesheet" href="code/deck.css?v=20261201-v14">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -220,9 +220,7 @@
   <div class="body" style="gap:36px;align-items:flex-start;margin-top:26px">
     <div class="tour">
       <div class="batch-stage">
-        <span class="tag blue tour-badge" id="batch-badge">FlowCV · linear &amp; branching workflow · live animation</span>
-        <button type="button" class="batch-replay-btn" id="batch-replay" title="Replay workflow animation">↻ Replay</button>
-        <canvas id="batch-dag-cv" width="2320" height="1450" style="width:1160px;height:725px" aria-label="Animated FlowCV workflow branching across Batch Correction, Embedding, and Clustering"></canvas>
+        <canvas id="batch-dag-cv" width="2320" height="1450" style="width:1160px;height:725px" aria-label="FlowCV workflow branching across Batch Correction, Embedding, and Clustering"></canvas>
         <div class="batch-omiq-stage" aria-label="Side by side CD8 tumor UMAP comparison: FlowCV from scratch vs 2025 OMIQ pipeline">
           <div class="bo-head">
             <h3>CD8 tumor T cells from scratch: FlowCV vs 2025 fragmented pipeline</h3>
@@ -264,20 +262,78 @@
       <p class="tour-cap">One workflow grows linearly and branches in parallel: <b>6 Batch</b>, <b>8 Embedding</b>, and <b>4 Clustering</b> options with zero file duplication.</p>
     </div>
     <div class="col grow chaps tour-side br-side">
-      <div class="chap on"><b>1</b><div><h3>Grow linearly &amp; branch in parallel</h3><p>Compare real methods side by side in one workflow without duplicating FCS files.</p>
-        <div class="batch-groups">
-          <div class="bg-row"><small>Batch (6)</small><div class="batch-pills"><span class="tested">MNN ✓</span><span class="tested">CyCombine ✓</span><span class="tested">Harmony ✓</span><span>CytoNorm</span><span>gaussNorm</span><span>fdaNorm</span></div></div>
-          <div class="bg-row"><small>Embedding (8)</small><div class="batch-pills"><span class="tested">UMAP ✓</span><span>t-SNE</span><span>TriMap</span><span>EmbedSOM</span><span>Isomap</span><span>PaCMAP</span><span>PHATE</span><span>PCA</span></div></div>
-          <div class="bg-row"><small>Clustering (4)</small><div class="batch-pills"><span class="tested">FlowSOM ✓</span><span>SPADE</span><span>PhenoGraph</span><span>PARC</span></div></div>
+      <div class="chap fc-mod-panel on">
+        <div class="fc-mod-head">
+          <div class="fc-mod-title-row">
+            <span class="fc-mod-eyebrow">Modules</span>
+            <span class="fc-mod-total">18 real methods</span>
+          </div>
+          <h3>Grow linearly &amp; branch in parallel</h3>
+          <p>Compare real methods side by side in one workflow without duplicating FCS files.</p>
         </div>
-      </div></div>
-      <div class="chap omiq-chap" data-step="1"><b>2</b><div><h3>Replicates the 2025 fragmented pipeline</h3><p>One FlowCV workflow from raw FCS matches our 2025 SpectroFlo + FlowJo + OMIQ analysis:</p>
+        <div class="fc-mod-cats">
+          <div class="fc-mod-cat">
+            <div class="fc-mod-cat-bar">
+              <span class="fc-mod-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="24" r="10"/><circle cx="32" cy="24" r="10"/></svg></span>
+              <span class="fc-mod-cat-name">Batch Correction</span>
+              <span class="fc-mod-cat-cnt">6</span>
+            </div>
+            <div class="fc-mod-grid cols-3">
+              <span class="fc-mod-item active"><i style="background:#e11d48"></i>MNN<b>✓</b></span>
+              <span class="fc-mod-item active"><i style="background:#e11d48"></i>CyCombine<b>✓</b></span>
+              <span class="fc-mod-item active"><i style="background:#e11d48"></i>Harmony<b>✓</b></span>
+              <span class="fc-mod-item"><i style="background:#e11d48"></i>CytoNorm</span>
+              <span class="fc-mod-item"><i style="background:#e11d48"></i>gaussNorm</span>
+              <span class="fc-mod-item"><i style="background:#e11d48"></i>fdaNorm</span>
+            </div>
+          </div>
+          <div class="fc-mod-cat">
+            <div class="fc-mod-cat-bar">
+              <span class="fc-mod-ico emb" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><ellipse cx="16" cy="17" rx="9" ry="7" stroke-dasharray="3 3"/><ellipse cx="33" cy="20" rx="8" ry="6" stroke-dasharray="3 3"/><ellipse cx="21" cy="34" rx="8" ry="6" stroke-dasharray="3 3"/><circle cx="15" cy="16" r="2.2" fill="currentColor" stroke="none"/><circle cx="33" cy="19" r="2.2" fill="currentColor" stroke="none"/><circle cx="20" cy="34" r="2.2" fill="currentColor" stroke="none"/></svg></span>
+              <span class="fc-mod-cat-name">Embedding</span>
+              <span class="fc-mod-cat-cnt">8</span>
+            </div>
+            <div class="fc-mod-grid cols-4">
+              <span class="fc-mod-item active"><i style="background:#059669"></i>UMAP<b>✓</b></span>
+              <span class="fc-mod-item"><i style="background:#059669"></i>t-SNE</span>
+              <span class="fc-mod-item"><i style="background:#059669"></i>TriMap</span>
+              <span class="fc-mod-item"><i style="background:#059669"></i>EmbedSOM</span>
+              <span class="fc-mod-item"><i style="background:#059669"></i>Isomap</span>
+              <span class="fc-mod-item"><i style="background:#059669"></i>PaCMAP</span>
+              <span class="fc-mod-item"><i style="background:#059669"></i>PHATE</span>
+              <span class="fc-mod-item"><i style="background:#059669"></i>PCA</span>
+            </div>
+          </div>
+          <div class="fc-mod-cat">
+            <div class="fc-mod-cat-bar">
+              <span class="fc-mod-ico clu" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="16" cy="16" r="6"/><circle cx="33" cy="18" r="6"/><circle cx="24" cy="33" r="6"/><path d="M21 17h6M19 22l3 6M30 23l-3 5"/></svg></span>
+              <span class="fc-mod-cat-name">Clustering</span>
+              <span class="fc-mod-cat-cnt">4</span>
+            </div>
+            <div class="fc-mod-grid cols-4">
+              <span class="fc-mod-item active"><i style="background:#d97706"></i>FlowSOM<b>✓</b></span>
+              <span class="fc-mod-item"><i style="background:#d97706"></i>SPADE</span>
+              <span class="fc-mod-item"><i style="background:#d97706"></i>PhenoGraph</span>
+              <span class="fc-mod-item"><i style="background:#d97706"></i>PARC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chap omiq-chap" data-step="1">
+        <div class="fc-mod-head">
+          <div class="fc-mod-title-row">
+            <span class="fc-mod-eyebrow val">Validation</span>
+            <span class="fc-mod-total val">FlowCV vs OMIQ</span>
+          </div>
+          <h3>Replicates the 2025 fragmented pipeline</h3>
+          <p>One FlowCV workflow from raw FCS matches our 2025 SpectroFlo + FlowJo + OMIQ analysis:</p>
+        </div>
         <ul class="omiq-kpis">
           <li><b>12 / 12</b><span>CD8 tumor populations matched (36,894 cells)</span></li>
           <li><b>r = 0.999</b><span>marker profiles &amp; abundances (median Δ 0.4 pp)</span></li>
           <li><b>6 / 6</b><span>paired patients concordant (blood vs tumor)</span></li>
         </ul>
-      </div></div>
+      </div>
     </div>
   </div>
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Real human ccRCC tumor CD8⁺ T cells (6 tumors, 36,894 cells, 12 populations) · Hidalgo et al., <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
@@ -301,8 +357,8 @@
 <section class="slide guided-figure" id="s-figure" data-time="80" data-title="Linked CD8 panels remain traceable to analysis outputs" data-guided-figure data-assistant-demo>
   <h1>Linked CD8 panels remain <em>traceable to analysis outputs</em></h1>
   <div class="body linked-figure-body">
-    <div class="linked-figure-wrap" id="fig-map" data-panel-bounds="[[4,4,623,397],[643,4,653,397],[4,408,623,315],[643,408,653,315]]">
-      <img class="linked-figure-image" src="assets/img/cd8-linked-figure.svg?v=20261120-sourcesans" width="1300" height="748" alt="Four views of CD8 T cells from paired blood and tumor. A, UMAP by tissue. B, PD-1 by TIM-3 with a common arcsinh display with decade labels. C, phenotype medians. D, stacked bars comparing CD8 phenotypes in blood and tumor." draggable="false">
+    <div class="linked-figure-wrap" id="fig-map" data-panel-bounds="[[4,4,623,397],[643,4,653,397],[4,408,1292,336]]">
+      <img class="linked-figure-image" src="assets/img/cd8-linked-figure.svg?v=20261201-v14" width="1300" height="748" alt="Three linked views of CD8 T cells from paired blood and tumor. A, UMAP by patient and sample composition. B, median marker profiles heatmap by CD8 phenotype. C, shared blood and tumor CD8 cell map alongside pooled tissue composition." draggable="false">
       <canvas class="figure-page-final" width="3250" height="1870" role="img" aria-label="Figure Studio page with 21 scatterplots for the seven CD8 markers, after hiding plot titles and enlarging points and axis titles."></canvas>
       <div class="figure-focus" aria-hidden="true"></div>
     </div>
@@ -310,14 +366,13 @@
       <p class="figure-context">Combine saved results on one page for an article.</p>
       <ol class="figure-sources">
         <li><span>A</span><div><h3>CD8 cells by patient</h3><p>UMAP by patient and each sample's composition.</p></div></li>
-        <li><span>B</span><div><h3>CD8 cell map</h3><p>Shared UMAP coordinates and phenotype colors.</p></div></li>
-        <li><span>C</span><div><h3>Marker profiles</h3><p>Median marker intensity by CD8 phenotype.</p></div></li>
-        <li><span>D</span><div><h3>CD8 composition</h3><p>Stacked percentages for blood and tumor.</p></div></li>
+        <li><span>B</span><div><h3>CD8 marker profiles</h3><p>Median marker intensity by CD8 phenotype.</p></div></li>
+        <li><span>C</span><div><h3>CD8 cell map and composition</h3><p>Shared UMAP coordinates and blood vs tumor percentages.</p></div></li>
       </ol>
       <p class="figure-reading" id="fig-src" aria-live="polite"></p>
       <div class="figure-ai-result" data-step="2" tabindex="-1">
         <p class="figure-ai-result-title">Edited with the Figure assistant</p>
-        <ul><li><b>B</b><span>Axis values hidden</span></li><li><b>C</b><span>Magma colormap</span></li><li><b>C</b><span>Min / Max colorbar labels</span></li><li><b>21</b><span>Titles hidden, larger points and axis titles: one request</span></li></ul>
+        <ul><li><b>C</b><span>Axis values hidden</span></li><li><b>B</b><span>Magma colormap</span></li><li><b>B</b><span>Min / Max colorbar labels</span></li><li><b>21</b><span>Titles hidden, larger points and axis titles: one request</span></li></ul>
         <button class="figure-ai-replay" data-ai-replay type="button">Replay assistant demo <span aria-hidden="true">↻</span></button>
       </div>
       <div class="figure-export" data-step="2"><strong>Compose once, export the figure.</strong><p>PNG · SVG · PDF</p></div>
@@ -332,21 +387,21 @@
       </header>
       <div class="figure-ai-workspace">
         <div class="figure-ai-page">
-          <div class="figure-ai-toolbar"><span data-ai-field="pageTitle">Page 1 · CD8 publication figure</span><span class="figure-ai-selection"><span class="figure-ai-zoomlabel" data-ai-field="zoom">Zoom 100%</span>Selected: <strong data-ai-field="workspaceTarget">B · Cell map</strong></span></div>
-          <div class="figure-ai-canvas"><div class="figure-ai-zoom"><img class="figure-ai-preview" src="assets/img/cd8-linked-figure.svg?v=20261120-sourcesans" width="1300" height="748" alt="Figure preview, updated after each scripted assistant edit."><canvas class="figure-ai-page-before" width="3250" height="1870" aria-hidden="true"></canvas><canvas class="figure-ai-page-after" width="3250" height="1870" aria-hidden="true"></canvas></div></div>
+          <div class="figure-ai-toolbar"><span data-ai-field="pageTitle">Page 1 · CD8 publication figure</span><span class="figure-ai-selection"><span class="figure-ai-zoomlabel" data-ai-field="zoom">Zoom 100%</span>Selected: <strong data-ai-field="workspaceTarget">C · Cell map</strong></span></div>
+          <div class="figure-ai-canvas"><div class="figure-ai-zoom"><img class="figure-ai-preview" src="assets/img/cd8-linked-figure.svg?v=20261201-v14" width="1300" height="748" alt="Figure preview, updated after each scripted assistant edit."><canvas class="figure-ai-page-before" width="3250" height="1870" aria-hidden="true"></canvas><canvas class="figure-ai-page-after" width="3250" height="1870" aria-hidden="true"></canvas></div></div>
           <div class="figure-ai-page-status"><span data-ai-field="applied">0 of 4 changes applied</span><span data-ai-field="pageCount">6,000 plotted CD8 cells · 12 FCS files</span></div>
         </div>
         <aside class="figure-ai-assistant" aria-label="Scripted Figure assistant">
           <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v3M5.6 6.4 7.7 8.5M18.4 6.4 16.3 8.5"/><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M9 13h.01M15 13h.01M10 16h4"/></svg><div><strong>Figure assistant</strong><span>Describe the change you need</span></div></header>
           <div class="figure-ai-assistant-body">
-            <div class="figure-ai-target"><span>Target</span><strong><span data-ai-field="scope">Active plot</span> <span aria-hidden="true">⌄</span></strong><p data-ai-field="target">B · Cell map</p></div>
+            <div class="figure-ai-target"><span>Target</span><strong><span data-ai-field="scope">Active plot</span> <span aria-hidden="true">⌄</span></strong><p data-ai-field="target">C · Cell map</p></div>
             <p class="figure-ai-edit-heading" data-ai-field="heading">1 / 4 · Simplify the axes</p>
             <div class="figure-ai-composer"><span>What would you like to change?</span><div class="figure-ai-request" role="textbox" aria-label="Animated request" aria-readonly="true" data-ai-field="request"></div></div>
             <div class="figure-ai-feedback">
               <p class="figure-ai-instructions">Describe one appearance change, then review it before applying.</p>
               <p class="figure-ai-preparing" hidden>Preparing changes…</p>
               <div class="figure-ai-review" hidden><p data-ai-field="affected">1 affected plot</p><div class="figure-ai-review-table"><div><span>Change</span><span>Current</span><span>Proposed</span></div><div class="figure-ai-review-rows" data-ai-rows><div><strong>Axis values</strong><span>Visible</span><strong>Hidden</strong></div></div></div></div>
-              <div class="figure-ai-success" hidden><span aria-hidden="true">✓</span><strong>Changes applied</strong><p data-ai-field="result">Panel A updated.</p></div>
+              <div class="figure-ai-success" hidden><span aria-hidden="true">✓</span><strong>Changes applied</strong><p data-ai-field="result">Panel C updated.</p></div>
             </div>
             <div class="figure-ai-action"><span class="figure-ai-action-button" data-ai-review aria-hidden="true">Review changes <span>→</span></span><span class="figure-ai-action-button" data-ai-apply hidden aria-hidden="true">Apply changes</span></div>
           </div>
@@ -356,7 +411,7 @@
       <svg class="figure-ai-pointer" viewBox="0 0 28 34" width="28" height="34" aria-hidden="true"><path d="M3 2 L3 27 L10 21 L16 32 L21 29 L15 18 L24 17 Z" fill="#0f172a" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round"/></svg>
     </div>
     <p class="figure-ai-accessible-status" data-ai-field="status" aria-live="polite"></p>
-    <ol class="figure-ai-stages" aria-label="Demo edits: choose one to review it"><li><button type="button" data-ai-stage="0" title="Play edit 1 (← / → step between edits)">B · Hide axis values</button></li><li><button type="button" data-ai-stage="1" title="Play edit 2 (← / → step between edits)">C · Magma</button></li><li><button type="button" data-ai-stage="2" title="Play edit 3 (← / → step between edits)">C · Min / Max</button></li><li><button type="button" data-ai-stage="3" title="Play edit 4 (← / → step between edits)">All 21 plots · 3 changes</button></li></ol>
+    <ol class="figure-ai-stages" aria-label="Demo edits: choose one to review it"><li><button type="button" data-ai-stage="0" title="Play edit 1 (← / → step between edits)">C · Hide axis values</button></li><li><button type="button" data-ai-stage="1" title="Play edit 2 (← / → step between edits)">B · Magma</button></li><li><button type="button" data-ai-stage="2" title="Play edit 3 (← / → step between edits)">B · Min / Max</button></li><li><button type="button" data-ai-stage="3" title="Play edit 4 (← / → step between edits)">All 21 plots · 3 changes</button></li></ol>
   </div>
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
@@ -610,7 +665,7 @@ window.PRESENTER = {
 <script src="data/spectral-rcc.js?v=20261130-v2"></script>
 <script src="data/rcc-dims.js"></script>
 <script src="data/cd8-figure-markers.js?v=20261120-polish"></script>
-<script src="code/figure-assistant-demo.js?v=20261201-v7"></script>
+<script src="code/figure-assistant-demo.js?v=20261201-v14"></script>
 <script src="data/rcc-cd8-umap-detail.js"></script>
 <script src="code/point-cloud.js?v=20261120-allcells"></script>
 <script src="code/figs.js?v=20261201-v13"></script>
@@ -620,14 +675,14 @@ window.PRESENTER = {
 <script src="data/rcc-cd8-umap.js"></script>
 <script src="data/rcc-cd8-umap-12k.js"></script>
 <script src="data/pseudotime-cd8.js"></script>
-<script src="code/rcc-slides.js?v=20261201-v13"></script>
+<script src="code/rcc-slides.js?v=20261201-v14"></script>
 <script src="data/rcc-steps.js?v=20261201-v7"></script>
 <script src="code/rcc-steps-fig.js?v=20261201-v13"></script>
 <script src="data/rcc-trajectories.js"></script>
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>
 <script src="code/apptour.js?v=20261201-v11"></script>
-<script src="data/presenter-notes.js?v=20261201-v12"></script>
+<script src="data/presenter-notes.js?v=20261201-v14"></script>
 <script src="code/deck.js?v=20261129-keymsg"></script>
 <script src="code/presenter-tools.js?v=20261129-final"></script>
 </body>

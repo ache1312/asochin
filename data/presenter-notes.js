@@ -170,13 +170,13 @@ window.DECK_NOTES = {
       "es": "Las figuras multipanel de CD8 se arman directamente desde resultados guardados; el Figure assistant edita más de 21 gráficos a la vez sin alterar jamás los datos subyacentes."
     },
     "en": [
-      "Inside Figure Studio, we assemble all four linked CD8 panels on one publication page directly from saved FlowCV outputs (UMAP by patient and composition in A, the shared CD8 phenotypic map in B, median marker expression profiles in C, and blood versus tumor composition in D), without exporting tables to external plotting software.",
-      "Now watch the Figure assistant in action: users describe visual styling edits in natural language, such as hiding axis ticks, switching to Magma, relabeling colorbars, or formatting all twenty-one CD8 scatterplots in one request, inspecting every proposed change before applying it.",
+      "Inside Figure Studio, we assemble all three linked CD8 panels on one publication page directly from saved FlowCV outputs (UMAP by patient and per-sample composition in A, median marker profiles in B, and the shared blood and tumor cell map together with pooled tissue composition in C), without exporting tables to external plotting software.",
+      "Now watch the Figure assistant in action: users describe visual styling edits in natural language, such as hiding axis ticks in panel C, switching panel B to Magma, relabeling colorbars, or formatting all twenty-one CD8 scatterplots in one request, inspecting every proposed change before applying it.",
       "Crucially, styling never alters a single cell, median, or count: all twenty-one plots stay traceable to the saved analysis and export directly to PNG, SVG, or PDF.\n\nNow let's examine the CD8 differentiation trajectory in three dimensions."
     ],
     "es": [
-      "En Figure Studio armamos los cuatro paneles enlazados de CD8 directamente desde los resultados guardados (UMAP por paciente en A, mapa fenotípico compartido en B, perfiles de expresión en C y composición sangre versus tumor en D), sin exportar tablas a otro programa.",
-      "Veamos ahora el Figure assistant en acción: el usuario describe ajustes estéticos en lenguaje natural, como ocultar ejes, cambiar a Magma, rotular extremos o formatear veintiún gráficos en una sola orden, revisando cada cambio antes de aplicarlo.",
+      "En Figure Studio armamos los tres paneles enlazados de CD8 directamente desde los resultados guardados (UMAP y composición por paciente en A, perfiles de expresión por marcador en B, y el mapa celular compartido de sangre y tumor junto con la composición tisular en C), sin exportar tablas a otro programa.",
+      "Veamos ahora el Figure assistant en acción: el usuario describe ajustes estéticos en lenguaje natural, como ocultar valores de ejes en C, cambiar B a Magma, rotular extremos o formatear veintiún gráficos en una sola orden, revisando cada cambio antes de aplicarlo.",
       "Lo fundamental es que editar la apariencia nunca toca los datos subyacentes: los veintiún gráficos permanecen vinculados al análisis y se exportan directo en PNG, SVG o PDF.\n\nExploremos ahora la trayectoria de agotamiento CD8 en tres dimensiones."
     ]
   },

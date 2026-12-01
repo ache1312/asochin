@@ -327,12 +327,12 @@
 
     // Subtle column lane backgrounds showing linear progression (Shared -> Batch -> Embedding -> Clustering)
     const lanes = [
-      { x: 468, w: 214, title: "BATCH CORRECTION", count: "6 methods", col: "#e11d48", bg: "rgba(255,241,242,.55)", bd: "#fecdd3", t0: 950, opts: "MNN · CyCombine · Harmony · CytoNorm · gaussNorm · fdaNorm" },
-      { x: 704, w: 206, title: "EMBEDDING", count: "8 methods", col: "#059669", bg: "rgba(236,253,245,.55)", bd: "#a7f3d0", t0: 2150, opts: "UMAP · t-SNE · TriMap · EmbedSOM · Isomap · PaCMAP · PHATE · PCA" },
-      { x: 932, w: 204, title: "CLUSTERING", count: "4 methods", col: "#d97706", bg: "rgba(255,251,235,.55)", bd: "#fde68a", t0: 3300, opts: "FlowSOM · SPADE · PhenoGraph · PARC" },
+      { x: 468, w: 214, title: "BATCH CORRECTION", count: "6 methods", col: "#e11d48", bg: "rgba(255,241,242,.55)", bd: "#fecdd3", t0: 760, opts: "MNN · CyCombine · Harmony · CytoNorm · gaussNorm · fdaNorm" },
+      { x: 704, w: 206, title: "EMBEDDING", count: "8 methods", col: "#059669", bg: "rgba(236,253,245,.55)", bd: "#a7f3d0", t0: 1680, opts: "UMAP · t-SNE · TriMap · EmbedSOM · Isomap · PaCMAP · PHATE · PCA" },
+      { x: 932, w: 204, title: "CLUSTERING", count: "4 methods", col: "#d97706", bg: "rgba(255,251,235,.55)", bd: "#fde68a", t0: 2560, opts: "FlowSOM · SPADE · PhenoGraph · PARC" },
     ];
     lanes.forEach((ln) => {
-      const a = seg(ln.t0, 480);
+      const a = seg(ln.t0, 420);
       if (a <= 0) return;
       x.save();
       x.globalAlpha = a;
@@ -340,7 +340,7 @@
       x.strokeStyle = ln.bd;
       x.lineWidth = 1.2;
       x.beginPath();
-      x.roundRect(ln.x, 66, ln.w, 558, 14);
+      x.roundRect(ln.x, 38, ln.w, 648, 14);
       x.fill();
       x.stroke();
 
@@ -349,15 +349,15 @@
       x.font = `700 12.5px ${FONT}`;
       x.textAlign = "left";
       x.textBaseline = "alphabetic";
-      x.fillText(ln.title, ln.x + 12, 90);
+      x.fillText(ln.title, ln.x + 12, 66);
       x.fillStyle = "#475569";
       x.font = `700 12px ${FONT}`;
       x.textAlign = "right";
-      x.fillText(ln.count, ln.x + ln.w - 12, 90);
+      x.fillText(ln.count, ln.x + ln.w - 12, 66);
 
       // Subtle footer inside each lane listing available options (wrapped cleanly to 2 lines)
       x.textAlign = "left";
-      x.font = `600 11px ${FONT}`;
+      x.font = `600 11.5px ${FONT}`;
       x.fillStyle = "#64748b";
       const words = ln.opts.split(" · ");
       const lines = [];
@@ -373,7 +373,7 @@
       }
       if (cur) lines.push(cur);
       lines.slice(0, 2).forEach((line, li) => {
-        x.fillText(line, ln.x + 11, 594 + li * 15);
+        x.fillText(line, ln.x + 11, 650 + li * 16);
       });
       x.restore();
     });
@@ -476,10 +476,10 @@
       x.restore();
     };
 
-    const rowY = [132, 294, 456];
-    const NH = 100;
-    const ds = { x: 26, y: 294, w: 174, h: NH, dot: "#64748b", title: "Dataset input", sub: "6 ccRCC tumors", tag: "Raw FCS · 1×", done: true, active: true, inPort: false, outPort: true };
-    const sc = { x: 244, y: 294, w: 174, h: NH, dot: "#6366f1", title: "Scaling", sub: "arcsinh · shared", tag: "0 duplicates", done: true, active: true, inPort: true, outPort: true };
+    const rowY = [118, 312, 506];
+    const NH = 104;
+    const ds = { x: 26, y: 312, w: 174, h: NH, dot: "#64748b", title: "Dataset input", sub: "6 ccRCC tumors", tag: "Raw FCS · 1×", done: true, active: true, inPort: false, outPort: true };
+    const sc = { x: 244, y: 312, w: 174, h: NH, dot: "#6366f1", title: "Scaling", sub: "arcsinh · shared", tag: "0 duplicates", done: true, active: true, inPort: true, outPort: true };
 
     const batchNodes = [
       { x: 482, y: rowY[0], w: 186, h: NH, dot: "#e11d48", title: "Batch Correction", sub: "MNN", tag: "selected ✓", done: true, active: true, inPort: true, outPort: true },
@@ -498,72 +498,25 @@
     ];
 
     // Draw edges first (behind nodes)
-    drawEdge(ds.x + ds.w, ds.y + NH / 2, sc.x, sc.y + NH / 2, seg(320, 460), true);
+    drawEdge(ds.x + ds.w, ds.y + NH / 2, sc.x, sc.y + NH / 2, seg(260, 400), true);
     batchNodes.forEach((bn, i) => {
-      drawEdge(sc.x + sc.w, sc.y + NH / 2, bn.x, bn.y + NH / 2, seg(1020 + i * 160, 520), i === 0);
+      drawEdge(sc.x + sc.w, sc.y + NH / 2, bn.x, bn.y + NH / 2, seg(840 + i * 140, 440), i === 0);
     });
     embNodes.forEach((en, i) => {
       const bn = batchNodes[i];
-      drawEdge(bn.x + bn.w, bn.y + NH / 2, en.x, en.y + NH / 2, seg(2220 + i * 140, 480), i === 0);
+      drawEdge(bn.x + bn.w, bn.y + NH / 2, en.x, en.y + NH / 2, seg(1740 + i * 130, 420), i === 0);
     });
     cluNodes.forEach((cn, i) => {
       const en = embNodes[i];
-      drawEdge(en.x + en.w, en.y + NH / 2, cn.x, cn.y + NH / 2, seg(3360 + i * 140, 480), i === 0);
+      drawEdge(en.x + en.w, en.y + NH / 2, cn.x, cn.y + NH / 2, seg(2620 + i * 130, 420), i === 0);
     });
 
     // Draw nodes progressively
-    drawNode(ds, seg(0, 420));
-    drawNode(sc, seg(560, 420));
-    batchNodes.forEach((bn, i) => drawNode(bn, seg(1300 + i * 170, 440)));
-    embNodes.forEach((en, i) => drawNode(en, seg(2480 + i * 150, 440)));
-    cluNodes.forEach((cn, i) => drawNode(cn, seg(3620 + i * 150, 440)));
-
-    // Traveling blue pulse along the selected MNN branch once settled (> 4.3s)
-    if (elapsedMs > 4300) {
-      const cycle = ((elapsedMs - 4300) % 2800) / 2800;
-      const segments = [
-        [ds.x + ds.w, ds.y + NH / 2, sc.x, sc.y + NH / 2],
-        [sc.x + sc.w, sc.y + NH / 2, batchNodes[0].x, batchNodes[0].y + NH / 2],
-        [batchNodes[0].x + batchNodes[0].w, batchNodes[0].y + NH / 2, embNodes[0].x, embNodes[0].y + NH / 2],
-        [embNodes[0].x + embNodes[0].w, embNodes[0].y + NH / 2, cluNodes[0].x, cluNodes[0].y + NH / 2],
-      ];
-      const total = cycle * segments.length;
-      const si = Math.min(segments.length - 1, Math.floor(total));
-      const t = total - si;
-      const [x0, y0, x1, y1] = segments[si];
-      const dx = Math.max(40, (x1 - x0) * 0.52);
-      const cx1 = x0 + dx, cy1 = y0, cx2 = x1 - dx, cy2 = y1;
-      const mt = 1 - t;
-      const px = mt * mt * mt * x0 + 3 * mt * mt * t * cx1 + 3 * mt * t * t * cx2 + t * t * t * x1;
-      const py = mt * mt * mt * y0 + 3 * mt * mt * t * cy1 + 3 * mt * t * t * cy2 + t * t * t * y1;
-      x.save();
-      x.fillStyle = "rgba(37,99,235,0.22)";
-      x.beginPath(); x.arc(px, py, 9.5, 0, 2 * Math.PI); x.fill();
-      x.fillStyle = "#2563eb";
-      x.beginPath(); x.arc(px, py, 4.5, 0, 2 * Math.PI); x.fill();
-      x.restore();
-    }
-
-    // Bottom phase caption bar (clean FlowCV Swiss pill)
-    let statusTxt = "1. Single shared dataset enters the canvas (no file duplication)";
-    if (elapsedMs >= 3300) statusTxt = "4. Linear growth + parallel branches complete: compare Batch, Embedding, and Clustering in one workflow";
-    else if (elapsedMs >= 2150) statusTxt = "3. Each parallel branch grows linearly into Embedding (8 real methods available)";
-    else if (elapsedMs >= 950) statusTxt = "2. Branch in parallel across Batch Correction (6 real methods available)";
-
-    x.save();
-    x.fillStyle = "#ffffff";
-    x.strokeStyle = "#cbd5e1";
-    x.lineWidth = 1.2;
-    x.beginPath();
-    x.roundRect(26, H - 58, W - 52, 40, 10);
-    x.fill();
-    x.stroke();
-    x.fillStyle = "#1d4ed8";
-    x.font = `700 15px ${FONT}`;
-    x.textAlign = "center";
-    x.textBaseline = "middle";
-    x.fillText(statusTxt, W / 2, H - 38);
-    x.restore();
+    drawNode(ds, seg(0, 360));
+    drawNode(sc, seg(440, 360));
+    batchNodes.forEach((bn, i) => drawNode(bn, seg(1060 + i * 140, 380)));
+    embNodes.forEach((en, i) => drawNode(en, seg(1940 + i * 130, 380)));
+    cluNodes.forEach((cn, i) => drawNode(cn, seg(2820 + i * 130, 380)));
   }
 
   FIGS["s-batch"] = {
@@ -571,46 +524,38 @@
       this.el = el;
       this.dagCv = el.querySelector("#batch-dag-cv");
       this.omiqStage = el.querySelector(".batch-omiq-stage");
-      this.badge = el.querySelector("#batch-badge");
-      this.replayBtn = el.querySelector("#batch-replay");
       this.cap = el.querySelector(".tour-cap");
       this.items = [...el.querySelectorAll(".chap")];
       this.k = 0;
       this.raf = 0;
       this.t0 = 0;
-      if (this.replayBtn) {
-        this.replayBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          this.startDag(true);
-        });
-      }
     },
-    startDag(forceAnim) {
+    startDag() {
       this.stop();
-      const reduce = !forceAnim && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) {
-        drawBatchDag(this.dagCv, 4200);
+        drawBatchDag(this.dagCv, 4000);
         return;
       }
       this.t0 = performance.now();
       const tick = (now) => {
         if (this.k !== 0) { this.raf = 0; return; }
-        drawBatchDag(this.dagCv, now - this.t0);
-        this.raf = requestAnimationFrame(tick);
+        const elapsed = now - this.t0;
+        drawBatchDag(this.dagCv, elapsed);
+        if (elapsed < 3600) this.raf = requestAnimationFrame(tick);
+        else this.raf = 0;
       };
       this.raf = requestAnimationFrame(tick);
     },
     stop() { if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; },
-    enter() { if (this.k === 0) this.startDag(false); },
+    enter() { if (this.k === 0) this.startDag(); },
     leave() { this.stop(); },
     step(n) {
       const k = Math.max(0, Math.min(n, 1));
       this.k = k;
       this.items.forEach((e, i) => { e.classList.toggle("on", i === k); e.classList.toggle("done", i < k); });
       if (this.omiqStage) this.omiqStage.classList.toggle("on", k === 1);
-      if (this.badge) this.badge.style.display = k === 1 ? "none" : "";
-      if (this.replayBtn) this.replayBtn.style.display = k === 1 ? "none" : "";
-      if (k === 0) this.startDag(false); else this.stop();
+      if (k === 0) this.startDag(); else this.stop();
       if (this.cap) {
         const caps = [
           "One workflow grows linearly and branches in parallel: <b>6 Batch</b>, <b>8 Embedding</b>, and <b>4 Clustering</b> options with zero file duplication.",
