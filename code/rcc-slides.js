@@ -117,34 +117,244 @@
     },
   };
 
-  // ---------- slide 8: Spectral Unmixing (4 stages: Studio methods -> Spectra QC -> Real ccRCC Before/After -> FlowCV vs SpectroFlo) ----------
+  // ---------- slide 8: Spectral Unmixing (4 stages: 2-method Studio -> Spectra QC -> 3-patient FlowCV Before/After -> FlowCV vs SpectroFlo) ----------
+  const FC_RAINBOW = [
+    [0.00, [2, 12, 76]],
+    [0.20, [0, 54, 188]],
+    [0.40, [0, 210, 255]],
+    [0.58, [0, 196, 96]],
+    [0.76, [255, 225, 0]],
+    [0.90, [255, 128, 0]],
+    [1.00, [224, 0, 0]],
+  ];
+  const fcRainbow = (t) => {
+    t = Math.max(0, Math.min(1, t));
+    let i = 0;
+    while (i < FC_RAINBOW.length - 2 && t > FC_RAINBOW[i + 1][0]) i++;
+    const [s0, a] = FC_RAINBOW[i], [s1, b] = FC_RAINBOW[i + 1], f = (t - s0) / (s1 - s0);
+    return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",")})`;
+  };
+  const unmixPlotCache = new Map();
+  function decodeUnmixPoints(b64) {
+    const raw = atob(b64), N = raw.length >> 1, B = 56;
+    const h = new Float32Array(B * B), pts = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const a = raw.charCodeAt(2 * i) / 255, b = raw.charCodeAt(2 * i + 1) / 255;
+      pts[3 * i] = a; pts[3 * i + 1] = b;
+      h[Math.min(B - 1, Math.floor(b * B)) * B + Math.min(B - 1, Math.floor(a * B))]++;
+    }
+    const sm = new Float32Array(B * B); let mx = 0;
+    for (let y = 0; y < B; y++) for (let xx = 0; xx < B; xx++) {
+      let s = 0, w = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const yy = y + dy, xxx = xx + dx;
+        if (yy < 0 || xxx < 0 || yy >= B || xxx >= B) continue;
+        const k = dx || dy ? 1 : 2; s += k * h[yy * B + xxx]; w += k;
+      }
+      sm[y * B + xx] = s / w; if (sm[y * B + xx] > mx) mx = sm[y * B + xx];
+    }
+    const logMx = Math.log1p(mx) || 1;
+    for (let i = 0; i < N; i++) {
+      const c = sm[Math.min(B - 1, Math.floor(pts[3 * i + 1] * B)) * B + Math.min(B - 1, Math.floor(pts[3 * i] * B))];
+      pts[3 * i + 2] = Math.log1p(c) / logMx;
+    }
+    const order = Array.from({ length: N }, (_, i) => i).sort((a, b) => pts[3 * a + 2] - pts[3 * b + 2]);
+    return { pts, order };
+  }
+  function getUnmixSprite(key, b64, zero, pw, ph) {
+    const ck = `${key}:${pw}x${ph}`;
+    if (unmixPlotCache.has(ck)) return unmixPlotCache.get(ck);
+    const c = document.createElement("canvas");
+    c.width = pw * 2; c.height = ph * 2;
+    const x = c.getContext("2d"); x.scale(2, 2);
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, pw, ph);
+    // Hairline zero reference guides matching FlowCV FeatureDensityPlot
+    x.strokeStyle = "#e2e8f0"; x.lineWidth = 1;
+    const zx = 2 + zero[0] * (pw - 4), zy = ph - 2 - zero[1] * (ph - 4);
+    if (zx > 4 && zx < pw - 4) { x.beginPath(); x.moveTo(zx, 0); x.lineTo(zx, ph); x.stroke(); }
+    if (zy > 4 && zy < ph - 4) { x.beginPath(); x.moveTo(0, zy); x.lineTo(pw, zy); x.stroke(); }
+    const { pts, order } = decodeUnmixPoints(b64);
+    const r = 1.25;
+    for (const i of order) {
+      x.fillStyle = fcRainbow(pts[3 * i + 2]);
+      x.beginPath();
+      x.arc(2 + pts[3 * i] * (pw - 4), ph - 2 - pts[3 * i + 1] * (ph - 4), r, 0, 2 * Math.PI);
+      x.fill();
+    }
+    unmixPlotCache.set(ck, c);
+    return c;
+  }
+  function drawFlowcvAxesPlot(x, ox, oy, pw, ph, sprite, ticksX, ticksY, lblX, lblY, frameCol) {
+    x.drawImage(sprite, ox, oy, pw, ph);
+    x.strokeStyle = frameCol || "#94a3b8"; x.lineWidth = 1.15;
+    x.strokeRect(ox + 0.5, oy + 0.5, pw - 1, ph - 1);
+    // FlowCV decade ticks outside frame
+    x.strokeStyle = "#64748b"; x.fillStyle = "#475569"; x.lineWidth = 1;
+    x.font = `500 11.5px ${FONT}`;
+    x.textAlign = "center"; x.textBaseline = "alphabetic";
+    let lastR = -1e9;
+    for (const [u, t] of ticksX) {
+      const tx = ox + 2 + u * (pw - 4), hw = x.measureText(t).width / 2;
+      x.beginPath(); x.moveTo(tx, oy + ph); x.lineTo(tx, oy + ph + 4); x.stroke();
+      if (tx - hw > lastR + 4) { x.fillText(t, tx, oy + ph + 15); lastR = tx + hw; }
+    }
+    x.textAlign = "right"; x.textBaseline = "middle";
+    for (const [u, t] of ticksY) {
+      const ty = oy + ph - 2 - u * (ph - 4);
+      x.beginPath(); x.moveTo(ox, ty); x.lineTo(ox - 4, ty); x.stroke();
+      x.fillText(t, ox - 6, ty);
+    }
+    // Axis titles cleanly outside ticks
+    x.fillStyle = "#0f172a"; x.font = `600 13.5px ${FONT}`;
+    x.textAlign = "center"; x.textBaseline = "alphabetic";
+    x.fillText(lblX, ox + pw / 2, oy + ph + 33);
+    x.save(); x.translate(ox - 36, oy + ph / 2); x.rotate(-Math.PI / 2);
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText(lblY, 0, 0);
+    x.restore();
+  }
+  function drawUnmixStage(cv, mode) {
+    const D = window.DECK_UNMIX_CCRCC; if (!D || !cv) return;
+    const [x, W, H] = ctx(cv);
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+    const isBA = mode === "ba";
+
+    // Restrained Swiss editorial header matching Slide 9 (s-batch) & Slide 11 (s-figure)
+    x.textAlign = "left"; x.textBaseline = "alphabetic";
+    x.font = `700 23.5px ${FONT}`; x.fillStyle = INK;
+    x.fillText(
+      isBA
+        ? "Before vs After spectral unmixing: CD45RO vs CX3CR1 across 3 ccRCC patients"
+        : "FlowCV vs Cytek SpectroFlo reference on the exact same 3 patients",
+      28, 36
+    );
+    x.font = `16px ${FONT}`; x.fillStyle = MUTED;
+    x.fillText(
+      isBA
+        ? "64-detector Cytek Aurora PBMC · FlowCV reference windows (median) + autofluorescence extraction · 5,500 live singlets / patient"
+        : "Independent FlowCV matrix reproduces Cytek SpectroFlo pixel-for-pixel across CD45RO (BV711) and CX3CR1 (BV785)",
+      28, 60
+    );
+
+    const PW = 266, PH = 198;
+    const xs = [164, 502, 840];
+    const yTop = 104, yBot = 408;
+
+    // Subtle left row-label strips (clean 1px hairline border, refined typography)
+    const drawRowTag = (y, title, sub, bg, bd, fg) => {
+      x.fillStyle = bg; x.strokeStyle = bd; x.lineWidth = 1.2;
+      x.beginPath(); x.roundRect(22, y, 76, PH, 10); x.fill(); x.stroke();
+      x.save(); x.translate(60, y + PH / 2); x.rotate(-Math.PI / 2);
+      x.textAlign = "center"; x.textBaseline = "middle";
+      x.font = `700 13.5px ${FONT}`; x.fillStyle = fg; x.fillText(title, 0, -9);
+      x.font = `500 12px ${FONT}`; x.fillStyle = MUTED; x.fillText(sub, 0, 9);
+      x.restore();
+    };
+    if (isBA) {
+      drawRowTag(yTop, "BEFORE", "Raw detectors", "#fef2f2", "#fecaca", "#b91c1c");
+      drawRowTag(yBot, "AFTER", "FlowCV unmixed", "#eff6ff", "#bfdbfe", "#1d4ed8");
+    } else {
+      drawRowTag(yTop, "FLOWCV", "Open unmixing", "#eff6ff", "#bfdbfe", "#1d4ed8");
+      drawRowTag(yBot, "SPECTROFLO", "Cytek reference", "#f8fafc", "#cbd5e1", "#334155");
+    }
+
+    D.patients.forEach((pt, idx) => {
+      const ox = xs[idx];
+      // Patient column heading
+      x.textAlign = "center"; x.textBaseline = "alphabetic";
+      x.font = `700 16.5px ${FONT}`; x.fillStyle = INK;
+      x.fillText(pt.label, ox + PW / 2, yTop - 12);
+
+      // Top row plot
+      const topSpr = isBA
+        ? getUnmixSprite(`raw:${pt.id}`, pt.rawPts, pt.rawZero, PW, PH)
+        : getUnmixSprite(`fc:${pt.id}`, pt.fcPts, pt.unmZero, PW, PH);
+      drawFlowcvAxesPlot(
+        x, ox, yTop, PW, PH, topSpr,
+        isBA ? pt.rawTicksX : pt.unmTicksX,
+        isBA ? pt.rawTicksY : pt.unmTicksY,
+        isBA ? `${pt.rawX} (raw)` : D.markerX,
+        isBA ? `${pt.rawY} (raw)` : D.markerY,
+        isBA ? "#94a3b8" : "#60a5fa"
+      );
+
+      // Clean middle connector band between rows
+      const cx = ox + PW / 2, my = yTop + PH + 56;
+      if (isBA) {
+        const pill = `↓  FlowCV unmixing  ·  spillover r = ${pt.rRaw.toFixed(2)} → orthogonal`;
+        x.font = `600 12.5px ${FONT}`;
+        const tw = x.measureText(pill).width;
+        x.fillStyle = "#eff6ff"; x.strokeStyle = "#bfdbfe"; x.lineWidth = 1.2;
+        x.beginPath(); x.roundRect(cx - tw / 2 - 12, my - 14, tw + 24, 27, 999); x.fill(); x.stroke();
+        x.fillStyle = "#1d4ed8"; x.textAlign = "center"; x.textBaseline = "middle";
+        x.fillText(pill, cx, my - 0.5);
+      } else {
+        const pill = `≡  Pearson r = ${pt.rSf.toFixed(5)}  (same events)`;
+        x.font = `700 13px ${FONT}`;
+        const tw = x.measureText(pill).width;
+        x.fillStyle = "#f0fdf4"; x.strokeStyle = "#86efac"; x.lineWidth = 1.2;
+        x.beginPath(); x.roundRect(cx - tw / 2 - 14, my - 14, tw + 28, 27, 999); x.fill(); x.stroke();
+        x.fillStyle = "#15803d"; x.textAlign = "center"; x.textBaseline = "middle";
+        x.fillText(pill, cx, my - 0.5);
+      }
+
+      // Bottom row plot
+      const botSpr = isBA
+        ? getUnmixSprite(`fc:${pt.id}`, pt.fcPts, pt.unmZero, PW, PH)
+        : getUnmixSprite(`sf:${pt.id}`, pt.sfPts, pt.unmZero, PW, PH);
+      drawFlowcvAxesPlot(
+        x, ox, yBot, PW, PH, botSpr,
+        pt.unmTicksX, pt.unmTicksY,
+        D.markerX, D.markerY,
+        isBA ? "#60a5fa" : "#94a3b8"
+      );
+    });
+
+    // Restrained footer summary band
+    x.fillStyle = isBA ? "#f8fafc" : "#f0fdf4";
+    x.strokeStyle = isBA ? "#e2e8f0" : "#bbf7d0";
+    x.lineWidth = 1.2;
+    x.beginPath(); x.roundRect(22, H - 48, W - 44, 34, 8); x.fill(); x.stroke();
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = `600 14px ${FONT}`; x.fillStyle = isBA ? "#1e3a8a" : "#166534";
+    x.fillText(
+      isBA
+        ? "Reproducible across patients: strong 45° raw spillover (V13-A vs V15-A) resolves cleanly into orthogonal CD45RO⁺ / CX3CR1⁺ populations."
+        : "✓ Verified across 12 / 12 paired ccRCC blood & tumor samples: median r = 1.000 (all 20 outputs incl. AF) · 99.9% gate concordance · CD8 Jaccard ≥ 0.998",
+      W / 2, H - 31
+    );
+  }
+
   FIGS["s-unmixing"] = {
     init(el) {
       this.layers = [...el.querySelectorAll(".unmix-layer")];
+      this.cvWrap = el.querySelector(".unmix-cv-wrap");
+      this.cv = el.querySelector("#unmix-cv");
       this.items = [...el.querySelectorAll(".chap")];
       this.cap = el.querySelector(".tour-cap");
       this.badge = el.querySelector("#unmix-badge");
     },
     step(n) {
-      const k = Math.max(0, Math.min(n, this.layers.length - 1));
+      const k = Math.max(0, Math.min(n, 3));
       this.layers.forEach((img, i) => img.classList.toggle("on", i === k));
+      if (this.cvWrap) this.cvWrap.classList.toggle("on", k >= 2);
+      if (k === 2) drawUnmixStage(this.cv, "ba");
+      if (k === 3) drawUnmixStage(this.cv, "sf");
       this.items.forEach((e, i) => { e.classList.toggle("on", i === k); e.classList.toggle("done", i < k); });
       if (this.badge) {
         const badges = [
           "FlowCV · Spectral Unmixing Studio · real screen",
           "FlowCV · Spectra & Similarity QC · real screen",
-          "Real human ccRCC samples · RCC73 PBMC & Tumor",
-          "Validation vs Cytek SpectroFlo · exact same events",
         ];
-        this.badge.textContent = badges[k];
         this.badge.style.display = k >= 2 ? "none" : "";
+        if (k < 2) this.badge.textContent = badges[k];
       }
       if (this.cap) {
         const caps = [
-          "Real FlowCV <b>Spectral Unmixing Studio</b>: <b>4 unmixing methods</b> available and <b>64 / 64 Cytek Aurora detectors</b> loaded with autofluorescence extraction.",
+          "Real FlowCV <b>Spectral Unmixing Studio</b>: <b>2 focused methods</b> (FlowCV reference windows + Honeychrome) and <b>64 / 64 Cytek Aurora detectors</b> with AF extraction.",
           "<b>Result diagnostics:</b> normalized reference spectra across 64 detectors and cosine similarity matrix—<b>0 outputs to review · 0 very similar pairs</b>.",
-          "<b>Real stained human ccRCC cells:</b> 45° spillover—and even <b>Viability vs CD69 sharing peak detector R7-A</b>—separate cleanly into orthogonal populations.",
-          "<b>FlowCV vs Cytek SpectroFlo:</b> pixel-for-pixel equivalence (<b>median r = 1.000</b> across all 20 channels incl. AF) and <b>99.9% gate concordance</b> across 12 / 12 samples.",
+          "<b>Before vs after across 3 real ccRCC patients:</b> strong 45° diagonal spillover in raw detectors (V13-A vs V15-A) resolves into clean orthogonal <b>CD45RO vs CX3CR1</b> populations.",
+          "<b>FlowCV vs Cytek SpectroFlo:</b> pixel-for-pixel equivalence across all 3 patients (<b>r = 0.99999–1.00000</b>) and <b>99.9% gate concordance</b> across 12 / 12 samples.",
         ];
         this.cap.innerHTML = caps[k];
       }

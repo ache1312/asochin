@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261201-v7">
+<link rel="stylesheet" href="code/deck.css?v=20261201-v8">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -198,23 +198,22 @@
     <div class="tour">
       <div class="unmix-stage">
         <span class="tag blue tour-badge" id="unmix-badge">FlowCV · Spectral Unmixing Studio · real screen</span>
-        <img class="unmix-layer on" src="assets/app/unmix/unmix-studio-method.jpg?v=20261201-v5" alt="FlowCV Spectral Unmixing Studio showing 4 unmixing methods and 64 Cytek Aurora detectors">
-        <img class="unmix-layer" src="assets/app/unmix/unmix-studio-result.jpg?v=20261201-v5" alt="FlowCV Spectral Unmixing Result diagnostics: Reference Spectra Overlay and Signature Similarity Matrix">
-        <img class="unmix-layer" src="assets/app/unmix/unmix-before-after-ccrcc.jpg?v=20261201-v5" alt="Before vs After Spectral Unmixing on real human ccRCC PBMC and Tumor samples">
-        <img class="unmix-layer" src="assets/app/unmix/unmix-vs-spectroflo-ccrcc.jpg?v=20261201-v5" alt="FlowCV Spectral Unmixing compared pixel-for-pixel against Cytek SpectroFlo reference on exact same events">
+        <img class="unmix-layer on" src="assets/app/unmix/unmix-studio-method.jpg?v=20261201-v8" alt="FlowCV Spectral Unmixing Studio showing 2 focused methods: FlowCV reference windows and Honeychrome">
+        <img class="unmix-layer" src="assets/app/unmix/unmix-studio-result.jpg?v=20261201-v8" alt="FlowCV Spectral Unmixing Result diagnostics: Reference Spectra Overlay and Signature Similarity Matrix">
+        <div class="unmix-cv-wrap" aria-label="FlowCV Before vs After spectral unmixing across 3 ccRCC patients and SpectroFlo validation"><canvas id="unmix-cv" width="2320" height="1450" style="width:1160px;height:725px"></canvas></div>
       </div>
-      <p class="tour-cap">Real FlowCV <b>Spectral Unmixing Studio</b>: <b>4 unmixing methods</b> available and <b>64 / 64 Cytek Aurora detectors</b> loaded with autofluorescence extraction.</p>
+      <p class="tour-cap">Real FlowCV <b>Spectral Unmixing Studio</b>: <b>2 focused methods</b> (FlowCV reference windows + Honeychrome) and <b>64 / 64 Cytek Aurora detectors</b> with AF extraction.</p>
     </div>
     <div class="col grow chaps tour-side unmix-side">
-      <div class="chap on"><b>1</b><div><h3>4 methods available · 64 detectors</h3><p>All single-stain + AF controls loaded; here we evaluated <b>reference windows + AF</b> across all 12 ccRCC samples.</p>
-        <div class="batch-pills"><span class="tested">Ref. windows + AF ✓</span><span>Robust regression</span><span>Honeychrome</span><span>SpectroFlo / .wsp</span></div>
+      <div class="chap on"><b>1</b><div><h3>2 focused methods · 64 detectors</h3><p>All single-stain + AF controls loaded; here we evaluated <b>FlowCV reference windows + AF</b> across all 12 ccRCC samples.</p>
+        <div class="batch-pills"><span class="tested">FlowCV · ref. windows ✓</span><span>Honeychrome (reference)</span></div>
       </div></div>
       <div class="chap" data-step="1"><b>2</b><div><h3>Reference spectra &amp; similarity QC</h3><p>Normalized emission signatures and cosine similarity checked before unmixing—<b>0 outputs to review · 0 very similar pairs</b>.</p></div></div>
-      <div class="chap" data-step="2"><b>3</b><div><h3>Before vs after on real ccRCC cells</h3><p>45° spillover—and even <b>same-peak dyes (R7-A: Viability vs CD69)</b>—resolve cleanly into orthogonal live/memory populations.</p></div></div>
-      <div class="chap sf-chap" data-step="3"><b>4</b><div><h3>Matches Cytek SpectroFlo (12 / 12)</h3><p><b>Median r = 1.000</b> across all 20 outputs (incl. AF), <b>99.9% gate concordance</b>, and CD8 Jaccard <b>≥ 0.998</b>.</p></div></div>
+      <div class="chap" data-step="2"><b>3</b><div><h3>Before vs after · 3 ccRCC patients</h3><p>Strong 45° spillover in raw detectors (V13-A vs V15-A) resolves into crisp orthogonal <b>CD45RO vs CX3CR1</b> populations across P1, P2, and P3.</p></div></div>
+      <div class="chap sf-chap" data-step="3"><b>4</b><div><h3>Matches Cytek SpectroFlo (12 / 12)</h3><p><b>r = 0.99999–1.00000</b> on the exact same events (median r = 1.000 incl. AF) and <b>99.9% gate concordance</b>.</p></div></div>
     </div>
   </div>
-  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">FlowCV Spectral Unmixing Studio &amp; real human ccRCC samples (RCC73 PBMC &amp; Tumor, 64-detector Cytek Aurora) · Hidalgo et al., <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
+  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">FlowCV Spectral Unmixing Studio &amp; real human ccRCC PBMC samples (P1–P3, 64-detector Cytek Aurora) · Hidalgo et al., <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
 
 <section class="slide" id="s-batch" data-time="85" data-title="Batch correction aligns cohorts and preserves biology">
@@ -576,19 +575,20 @@ window.PRESENTER = {
 <script src="data/rcc-cd8-umap-detail.js"></script>
 <script src="code/point-cloud.js?v=20261120-allcells"></script>
 <script src="code/figs.js?v=20261201-v7"></script>
+<script src="data/unmix-ccrcc.js?v=20261201-v8"></script>
 <script src="data/batch-omiq.js?v=20261201-v7"></script>
 <script src="data/rcc-patients.js"></script>
 <script src="data/rcc-cd8-umap.js"></script>
 <script src="data/rcc-cd8-umap-12k.js"></script>
 <script src="data/pseudotime-cd8.js"></script>
-<script src="code/rcc-slides.js?v=20261201-v7"></script>
+<script src="code/rcc-slides.js?v=20261201-v8"></script>
 <script src="data/rcc-steps.js?v=20261201-v7"></script>
 <script src="code/rcc-steps-fig.js?v=20261120-axis"></script>
 <script src="data/rcc-trajectories.js"></script>
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>
 <script src="code/apptour.js?v=20261130-v4"></script>
-<script src="data/presenter-notes.js?v=20261201-v7"></script>
+<script src="data/presenter-notes.js?v=20261201-v8"></script>
 <script src="code/deck.js?v=20261129-keymsg"></script>
 <script src="code/presenter-tools.js?v=20261129-final"></script>
 </body>
