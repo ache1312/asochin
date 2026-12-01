@@ -607,7 +607,6 @@
       const PX = 104, PY = 250, grp = (c) => c.replace(/\d+$/, ""), GN = { UV: "UV", V: "violet", B: "blue", YG: "yellow-green", R: "red" };
       x.clearRect(0, 0, W, H);
       // stream, laser and the cell
-      x.font = "600 18px 'Source Sans 3'"; x.fillStyle = "#64748b"; x.textAlign = "center"; x.fillText("one cell at a time", PX, 24);
       x.fillStyle = "#e0f2fe"; x.strokeStyle = "#7dd3fc"; x.lineWidth = 1.5;
       x.beginPath(); x.moveTo(PX - 56, 36); x.lineTo(PX + 56, 36); x.lineTo(PX + 10, 84); x.lineTo(PX - 10, 84); x.closePath(); x.fill(); x.stroke(); x.fillRect(PX - 10, 84, 20, H - 84);
       x.strokeStyle = "#0284c7"; x.lineWidth = 7; x.lineCap = "round"; x.beginPath(); x.moveTo(14, PY); x.lineTo(PX, PY); x.stroke();
@@ -627,9 +626,13 @@
       x.fillStyle = "#fae8ff"; x.strokeStyle = "#86198f"; x.lineWidth = 3.5; x.beginPath(); x.arc(PX, this.y, 16, 0, 7); x.fill(); x.stroke();
       if (this.y >= PY) { x.fillStyle = "rgba(14,165,233,.22)"; x.beginPath(); x.arc(PX, PY, 30, 0, 7); x.fill(); }
       x.fillStyle = "#86198f"; x.font = "700 17px 'Source Sans 3'"; x.textAlign = "center"; x.fillText("tumor T cell", PX, PY + 52); x.textAlign = "left";
-      // title of the panel
-      x.fillStyle = "#334155"; x.font = "700 21px 'Source Sans 3'";
-      x.fillText(d > 0.5 ? "The same light, split into its colors" : "The light of this cell, read by 64 detectors", X0, 34);
+      // title of the panel (shown only before unmixing; fades out cleanly at step 2)
+      if (d < 0.99) {
+        x.globalAlpha = 1 - d;
+        x.fillStyle = "#334155"; x.font = "700 21px 'Source Sans 3'";
+        x.fillText("The light of this cell, read by 64 detectors", X0, 34);
+        x.globalAlpha = 1;
+      }
       // bars: grey while measured; stacked by marker function after unmixing
       for (let k = 0; k < nC; k++) {
         const show = clamp01(sw * nC * 1.15 - k * 0.9); if (show <= 0) continue;
@@ -644,8 +647,6 @@
       if (d > 0) {
         x.globalAlpha = d; x.strokeStyle = "#0f172a"; x.lineWidth = 2; x.beginPath();
         for (let k = 0; k < nC; k++) { const yy = base - hY(y[k]); x.moveTo(xs[k] - 0.5, yy); x.lineTo(xs[k] + bw + 0.5, yy); } x.stroke();
-        const t = `measured · the mix explains ${(ex.r2 * 100).toFixed(2)}%`; x.font = "600 15px 'Source Sans 3'"; x.textAlign = "right"; x.fillStyle = "#0f172a"; x.fillText(t, X1, 34);
-        x.fillRect(X1 - x.measureText(t).width - 26, 28, 18, 2.5); x.textAlign = "left";
       }
       x.globalAlpha = 1; x.fillStyle = "#cbd5e1"; x.fillRect(X0, base, X1 - X0, 1.5);
       x.font = "600 15px 'Source Sans 3'"; x.textAlign = "center"; x.fillStyle = "#94a3b8";

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261201-v12">
+<link rel="stylesheet" href="code/deck.css?v=20261201-v13">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -67,12 +67,12 @@
   <h1>Dozens of markers <em>overflow manual 2D inspection</em></h1>
   <div class="body" style="gap:44px;align-items:flex-start;margin-top:24px">
     <div class="dims-stage">
-      <img class="dims-layer on" src="assets/img/pairwise-17-overflow.jpg?v=20261201-v11" alt="Real 17-marker ccRCC tumor pairwise matrix after unmixing and compensation showing 136 2D scatterplots overflowing the screen">
-      <img class="dims-layer" src="assets/img/pairwise-50-scale.jpg?v=20261201-v11" alt="50-marker pairwise matrix showing 1,225 tiny unreadable 2D scatterplots with the 17-marker panel as only 11 percent">
+      <img class="dims-layer on" src="assets/img/pairwise-17-overflow.jpg?v=20261201-v13" alt="Real 17-marker ccRCC tumor pairwise matrix after unmixing and compensation showing 136 2D scatterplots overflowing the screen">
+      <img class="dims-layer" src="assets/img/pairwise-50-scale.jpg?v=20261201-v13" alt="50-marker pairwise matrix showing 1,225 tiny unreadable 2D scatterplots with the 17-marker panel as only 11 percent">
     </div>
     <div class="col grow facts dims-facts">
       <div class="fact" style="border-color:#1d4ed8"><b>One 17-marker sample already creates 136 2D plots</b><span>Even on a modest spectral panel, plotting every pair overflows the screen. Manual gating can only look at a handful of pairs.</span></div>
-      <div class="fact" data-step="1"><b>With 50 markers: 1,225 2D views</b><div class="pbars" id="dims-bars"></div><span style="margin-top:2px">possible two-axis plots: n·(n−1)/2</span></div>
+      <div class="fact" data-step="1"><b>With 50 markers: 1,225 2D views</b><div class="pbars" id="dims-bars"></div></div>
       <div class="fact" data-step="2" style="border-color:var(--blue)"><b>High information, low visibility beyond our starting question</b><span>Sequential 2D inspection only tests the few combinations we already expect, missing biology across the rest of the panel.</span></div>
     </div>
   </div>
@@ -409,7 +409,7 @@
 
 <section class="slide" id="s-unique" data-time="115" data-title="Capabilities not found in any other cytometry software">
   <h1>Capabilities <em>not found in any other</em> cytometry software</h1>
-  <p class="uq-sub">Six production features unique to FlowCV, absent from commercial suites (FlowJo, OMIQ, Cytobank, FCS Express, SpectroFlo) and free tools alike.</p>
+  <p class="uq-sub">Six live production capabilities not available together in any other commercial or free tool.</p>
   <div class="body uq-wrap">
     <div class="uq-grid">
       <article class="uq-card">
@@ -418,8 +418,7 @@
           <span class="uq-tag ai">AI · MCP Protocol</span>
         </div>
         <h3>Native MCP Server for AI Agents</h3>
-        <p>Connect <b>ChatGPT, Claude, or lab agents</b> via OAuth2 (<b>16 live tools</b>) to inspect datasets, QC reports, and workflow drafts.</p>
-        <div class="uq-foot">First cytometry platform with native MCP · human review enforced</div>
+        <p>Connect <b>ChatGPT, Claude, or lab agents</b> via OAuth2 (<b>16 tools</b>) with mandatory human review.</p>
       </article>
 
       <article class="uq-card">
@@ -428,8 +427,7 @@
           <span class="uq-tag ai">AI · Voice &amp; Diff</span>
         </div>
         <h3>Natural Language &amp; Voice Figure Assistant</h3>
-        <p>Type or <b>dictate</b> styling edits across <b>20+ linked panels at once</b>, and inspect a <b>Current → Proposed</b> diff table before applying.</p>
-        <div class="uq-foot">Zero mutation of underlying cells, gates, or statistics</div>
+        <p>Type or <b>dictate</b> batch edits across <b>20+ linked panels</b> with a diff table before applying.</p>
       </article>
 
       <article class="uq-card">
@@ -438,8 +436,7 @@
           <span class="uq-tag ux">Dual-Screen Web</span>
         </div>
         <h3>Live Synced Dual-Screen Studios</h3>
-        <p>Auto-detects external monitors (<b>2nd Screen</b>): keep the DAG on Screen 1 while gating, unmixing, or inspecting SOM trees live on Screen 2.</p>
-        <div class="uq-foot">Browser-native multi-monitor sync · zero desktop install</div>
+        <p>Keep the workflow on <b>Screen 1</b> while gating, unmixing, or reviewing SOM trees on <b>Screen 2</b>.</p>
       </article>
 
       <article class="uq-card" data-step="1">
@@ -448,8 +445,7 @@
           <span class="uq-tag exp">3D &amp; Publication Export</span>
         </div>
         <h3>Interactive 3D HTML, MP4 &amp; Prism <code>.pzfx</code></h3>
-        <p>Export <b>standalone interactive 3D HTML</b> for reviewers (no install), <b>3D orbit MP4</b> videos, editable <b>.pptx</b>, and native <b>GraphPad .pzfx</b>.</p>
-        <div class="uq-foot">All four formats directly from one linked Figure Studio</div>
+        <p>Export <b>interactive 3D HTML</b> for reviewers, <b>orbit MP4</b> videos, editable <b>.pptx</b>, and <b>Prism .pzfx</b>.</p>
       </article>
 
       <article class="uq-card" data-step="1">
@@ -458,8 +454,7 @@
           <span class="uq-tag rep">Cryptographic Lineage</span>
         </div>
         <h3>Stale-Output Guard &amp; Portable <code>.fcv</code></h3>
-        <p>Hash-verified DAG lineage <b>refuses outdated results</b>, runs surgical partial updates, and packs data + workflow + results into one <b>.fcv</b> bundle.</p>
-        <div class="uq-foot">Bit-identical partial runs · self-contained offline reproducibility</div>
+        <p>Hash-verified lineage <b>blocks stale results</b> and packs data, workflow, and outputs into one <b>.fcv</b> file.</p>
       </article>
 
       <article class="uq-card" data-step="1">
@@ -467,9 +462,8 @@
           <span class="uq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 11 15.5 6M8.5 12h7M8.5 13l7 5"/></svg></span>
           <span class="uq-tag open">Parallel Open Engine</span>
         </div>
-        <h3>Parallel Multi-Method Engine &amp; FlowJo <code>.wsp</code></h3>
-        <p>Benchmark <b>2 unmixing</b>, <b>6 batch</b>, <b>8 embedding</b>, <b>4 clustering</b>, and <b>6 3D trajectory</b> methods in parallel without duplicating FCS files, plus native <b>.wsp</b> &amp; <b>Gating-by-Example</b>.</p>
-        <div class="uq-foot">Slingshot · PAGA · VIA · CytoTree · Wishbone · Wanderlust</div>
+        <h3>Parallel Engine &amp; FlowJo <code>.wsp</code></h3>
+        <p>Compare <b>2 unmixing</b>, <b>6 batch</b>, <b>8 embedding</b>, <b>4 clustering</b> &amp; <b>6 trajectories</b> without duplicating FCS.</p>
       </article>
     </div>
 
@@ -619,16 +613,16 @@ window.PRESENTER = {
 <script src="code/figure-assistant-demo.js?v=20261201-v7"></script>
 <script src="data/rcc-cd8-umap-detail.js"></script>
 <script src="code/point-cloud.js?v=20261120-allcells"></script>
-<script src="code/figs.js?v=20261201-v7"></script>
+<script src="code/figs.js?v=20261201-v13"></script>
 <script src="data/unmix-ccrcc.js?v=20261201-v8"></script>
 <script src="data/batch-omiq.js?v=20261201-v7"></script>
 <script src="data/rcc-patients.js"></script>
 <script src="data/rcc-cd8-umap.js"></script>
 <script src="data/rcc-cd8-umap-12k.js"></script>
 <script src="data/pseudotime-cd8.js"></script>
-<script src="code/rcc-slides.js?v=20261201-v12"></script>
+<script src="code/rcc-slides.js?v=20261201-v13"></script>
 <script src="data/rcc-steps.js?v=20261201-v7"></script>
-<script src="code/rcc-steps-fig.js?v=20261120-axis"></script>
+<script src="code/rcc-steps-fig.js?v=20261201-v13"></script>
 <script src="data/rcc-trajectories.js"></script>
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>

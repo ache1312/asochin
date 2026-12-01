@@ -59,18 +59,18 @@
       const U = window.DECK_RCC_UMAP; if (!U || !this.umap) return;
       const [x, W, H] = ctx(this.umap);
       x.font = `600 24px ${FONT}`; x.fillStyle = INK; x.textAlign = "left"; x.textBaseline = "alphabetic";
-      x.fillText("CD8 T cells colored by inferred pseudotime (drag to rotate)", 14, 30);
+      x.fillText("CD8 T cells colored by inferred pseudotime", 14, 30);
       x.font = `19px ${FONT}`; x.fillStyle = MUTED; x.fillText("early (naive)", 14, 58);
       const gx = 14 + x.measureText("early (naive)").width + 10, gw = 160;
       for (let i = 0; i < gw; i++) { x.fillStyle = rdylbu(i / (gw - 1)); x.fillRect(gx + i, 44, 1.3, 15); }
       x.fillStyle = MUTED; x.fillText("late (resident exhausted)", gx + gw + 10, 58);
 
-      const box = { x: 20, y: 76, w: W - 40, h: H - 94 };
+      const box = { x: 20, y: 102, w: W - 40, h: H - 116 };
       const N = U.x.length, PX = new Float32Array(N), PY = new Float32Array(N), D = new Float32Array(N);
       let proj;
       if (this.mode === "3d") {
         const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
-        const s = Math.min(box.w, box.h) / 1.75, cx0 = box.x + box.w / 2, cy0 = box.y + box.h * 0.54;
+        const s = Math.min(box.w, box.h) / 1.75, cx0 = box.x + box.w / 2, cy0 = box.y + box.h * 0.61;
         proj = (a, b, c) => { const xr = a * cy + c * sy, zr = -a * sy + c * cy; return [cx0 + xr * s, cy0 - (b * cp - zr * sp) * s, b * sp + zr * cp]; };
         for (let i = 0; i < N; i++) { const q = proj(U.p3[3 * i], U.p3[3 * i + 1], U.p3[3 * i + 2]); PX[i] = q[0]; PY[i] = q[1]; D[i] = q[2]; }
       } else {
@@ -218,18 +218,16 @@
     const [x, W, H] = ctx(cv);
     x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
 
-    // Restrained Swiss editorial header matching Slide 9 (s-batch) & Slide 11 (s-figure)
+    // Clean, minimal header
     x.textAlign = "left"; x.textBaseline = "alphabetic";
-    x.font = `700 23.5px ${FONT}`; x.fillStyle = INK;
-    x.fillText("Before vs After spectral unmixing: CD45RO vs CX3CR1 across 3 ccRCC patients", 28, 36);
-    x.font = `16px ${FONT}`; x.fillStyle = MUTED;
-    x.fillText("64-detector Cytek Aurora PBMC · FlowCV reference windows (median) + autofluorescence extraction · 5,500 live singlets / patient", 28, 60);
+    x.font = `700 24px ${FONT}`; x.fillStyle = INK;
+    x.fillText("Before vs After spectral unmixing", 28, 38);
 
-    const PW = 266, PH = 198;
-    const xs = [164, 502, 840];
-    const yTop = 104, yBot = 408;
+    const PW = 280, PH = 236;
+    const xs = [154, 496, 838];
+    const yTop = 86, yBot = 420;
 
-    // Subtle left row-label strips (clean 1px hairline border, refined typography)
+    // Subtle left row-label strips
     const drawRowTag = (y, title, sub, bg, bd, fg) => {
       x.fillStyle = bg; x.strokeStyle = bd; x.lineWidth = 1.2;
       x.beginPath(); x.roundRect(22, y, 76, PH, 10); x.fill(); x.stroke();
@@ -246,8 +244,8 @@
       const ox = xs[idx];
       // Patient column heading
       x.textAlign = "center"; x.textBaseline = "alphabetic";
-      x.font = `700 16.5px ${FONT}`; x.fillStyle = INK;
-      x.fillText(pt.label, ox + PW / 2, yTop - 12);
+      x.font = `700 17px ${FONT}`; x.fillStyle = INK;
+      x.fillText(pt.label, ox + PW / 2, yTop - 13);
 
       // Top row plot (raw detectors before unmixing)
       const topSpr = getUnmixSprite(`raw:${pt.id}`, pt.rawPts, pt.rawZero, PW, PH);
@@ -258,15 +256,11 @@
         "#94a3b8"
       );
 
-      // Clean middle connector band between rows
-      const cx = ox + PW / 2, my = yTop + PH + 56;
-      const pill = `↓  FlowCV unmixing  ·  spillover r = ${pt.rRaw.toFixed(2)} → orthogonal`;
-      x.font = `600 12.5px ${FONT}`;
-      const tw = x.measureText(pill).width;
-      x.fillStyle = "#eff6ff"; x.strokeStyle = "#bfdbfe"; x.lineWidth = 1.2;
-      x.beginPath(); x.roundRect(cx - tw / 2 - 12, my - 14, tw + 24, 27, 999); x.fill(); x.stroke();
-      x.fillStyle = "#1d4ed8"; x.textAlign = "center"; x.textBaseline = "middle";
-      x.fillText(pill, cx, my - 0.5);
+      // Subtle clean downward arrow between BEFORE and AFTER (no text clutter)
+      const cx = ox + PW / 2, ay0 = yTop + PH + 48, ay1 = yBot - 14;
+      x.strokeStyle = "#93c5fd"; x.fillStyle = "#2563eb"; x.lineWidth = 2.2; x.lineCap = "round";
+      x.beginPath(); x.moveTo(cx, ay0); x.lineTo(cx, ay1 - 4); x.stroke();
+      x.beginPath(); x.moveTo(cx - 5.5, ay1 - 10); x.lineTo(cx, ay1 - 2); x.lineTo(cx + 5.5, ay1 - 10); x.stroke();
 
       // Bottom row plot (FlowCV unmixed)
       const botSpr = getUnmixSprite(`fc:${pt.id}`, pt.fcPts, pt.unmZero, PW, PH);
@@ -277,15 +271,6 @@
         "#60a5fa"
       );
     });
-
-    // Restrained footer summary band
-    x.fillStyle = "#f8fafc";
-    x.strokeStyle = "#e2e8f0";
-    x.lineWidth = 1.2;
-    x.beginPath(); x.roundRect(22, H - 48, W - 44, 34, 8); x.fill(); x.stroke();
-    x.textAlign = "center"; x.textBaseline = "middle";
-    x.font = `600 14px ${FONT}`; x.fillStyle = "#1e3a8a";
-    x.fillText("Reproducible across patients: strong 45° raw spillover (V13-A vs V15-A) resolves cleanly into orthogonal CD45RO⁺ / CX3CR1⁺ populations.", W / 2, H - 31);
   }
 
   FIGS["s-unmixing"] = {

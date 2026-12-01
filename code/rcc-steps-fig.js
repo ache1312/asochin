@@ -76,7 +76,7 @@
         const ox = P[1] + (pw - s * sx0) / 2, oy = by + 24 + (mh - 24 - s * sy0) / 2;
         x.font = `600 18px ${FONT}`; x.textAlign = "left"; x.fillStyle = row ? INK : MUTED;
         if (row) { x.fillStyle = BLOOD; x.fillText("● blood", P[1], by + 16); x.fillStyle = TUMOR; x.fillText("● tumor", P[1] + 86, by + 16); }
-        else x.fillText("FlowSOM groups (legend below)", P[1], by + 16);
+        else x.fillText("FlowSOM groups", P[1], by + 16);
         if (this.n < 1) { x.strokeStyle = GRID; x.strokeRect(P[1], by + 24, pw, mh - 24); return; }
         const idx = Array.from({ length: m.x.length }, (_, i) => i);
         for (const i of idx) {
