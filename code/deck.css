@@ -632,32 +632,17 @@ p .saved { margin: 0 8px 0 0; }
 .pb .pt i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 4px; transition: width 1s ease .2s; }
 .fact.shown .pb .pt i { width: var(--w); }
 .pb b { font-size: 21px !important; text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
-/* slide 4: editorial FCS Reproducibility Iceberg + 3 bold KPI cards (full height) */
-#s-gold .ice-body { gap: 32px; align-items: stretch; margin-top: 22px; }
-#s-gold .ice-stage { width: 1140px; flex: 0 0 1140px; height: 745px; border-radius: 16px; overflow: hidden; border: 1.5px solid #bfdbfe; box-shadow: 0 16px 44px rgba(15,23,42,.13); background: #0b132b; }
-#s-gold .ice-svg { display: block; width: 1140px; height: 745px; font-family: "Source Sans 3", system-ui, sans-serif; }
-#s-gold .ice-side { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; height: 745px; }
-#s-gold .ice-kpi { flex: 1 1 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 20px 24px; border-radius: 16px; background: #fff; border: 1.5px solid var(--line-2); border-left-width: 6px; box-shadow: 0 8px 24px rgba(15,23,42,.05); }
-#s-gold .ice-kpi.gold { border-left-color: #d97706; }
-#s-gold .ice-kpi.warn { border-left-color: #dc2626; background: #fffafa; border-color: #fecaca; border-left-color: #dc2626; }
-#s-gold .ice-kpi.blue { border-left-color: #2563eb; background: #f5f9ff; border-color: #bfdbfe; border-left-color: #2563eb; }
-#s-gold .ice-k-eye { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-#s-gold .ice-kpi.gold .ice-k-eye { color: #b45309; }
-#s-gold .ice-kpi.warn .ice-k-eye { color: #b91c1c; }
-#s-gold .ice-kpi.blue .ice-k-eye { color: #1d4ed8; }
-#s-gold .ice-k-big { font-size: 36px; font-weight: 800; line-height: 1.05; color: #b45309; font-variant-numeric: tabular-nums; }
-#s-gold .ice-k-big span { font-size: 24px; font-weight: 700; color: var(--ink); }
-#s-gold .ice-bars { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
-#s-gold .ice-bars > div { display: grid; grid-template-columns: 108px 1fr 56px; align-items: center; gap: 10px; }
-#s-gold .ice-bars small { font-size: 14.5px; font-weight: 600; color: var(--muted); }
-#s-gold .ice-bars i { display: block; height: 11px; border-radius: 999px; background: #cbd5e1; }
-#s-gold .ice-bars > div.hi i { background: linear-gradient(90deg, #f59e0b, #d97706); }
-#s-gold .ice-bars b { font-size: 16px; font-weight: 800; text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-#s-gold .ice-bars > div.hi b { color: #b45309; }
-#s-gold .ice-kpi h3 { margin: 0; font-size: 26px; line-height: 1.15; color: var(--ink); font-weight: 800; }
-#s-gold .ice-kpi p { margin: 0; font-size: 18.5px; line-height: 1.35; color: var(--ink-2); }
-#s-gold .ice-kpi p b { color: var(--ink); }
-.gold-facts { gap: 18px; }
+/* slide 4: sober Nature/Economist editorial iceberg + Slide 3-style open-canvas .facts column */
+#s-gold .ice-body { gap: 44px; align-items: flex-start; margin-top: 24px; }
+#s-gold .ice-stage { width: 1100px; flex: 0 0 1100px; height: 740px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: #fff; box-shadow: 0 10px 30px rgba(15,23,42,.06); }
+#s-gold .ice-svg { display: block; width: 1100px; height: 740px; font-family: "Source Sans 3", system-ui, sans-serif; }
+#s-gold .gold-facts { gap: 44px; padding-top: 20px; }
+#s-gold .gold-facts .fact b { font-size: 26px; line-height: 1.22; }
+#s-gold .gold-facts .fact span { font-size: 20px; line-height: 1.4; }
+#s-gold .ice-pbars { margin-top: 14px; gap: 8px; }
+#s-gold .ice-pbars .pb { grid-template-columns: 76px 56px 1fr 106px; }
+#s-gold .ice-pbars .pb .pt i { width: var(--w); }
+#s-gold .ice-pbars .pb b { font-size: 19px !important; white-space: nowrap; }
 .est-row.sm { grid-template-columns: 206px 1fr 78px; gap: 12px; margin: 6px 0; font-size: 19px; }
 .est-row.sm output { font-size: 22px; }
 @media print { .pb .pt i { width: var(--w) !important; transition: none; } }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261201-v19">
+<link rel="stylesheet" href="code/deck.css?v=20261201-v20">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -85,176 +85,99 @@
   <h1>Raw FCS files alone cannot <em>reproduce or reuse a study</em></h1>
   <div class="body ice-body">
     <div class="ice-stage">
-      <svg class="ice-svg" viewBox="0 0 1140 745" width="1140" height="745" role="img" aria-label="Iceberg diagram showing raw FCS files as only the small 15 percent tip above water while 85 percent of the analysis context lies submerged across 5 hidden layers">
-        <defs>
-          <linearGradient id="ice-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f0f7ff"/>
-            <stop offset="100%" stop-color="#dbeafe"/>
-          </linearGradient>
-          <linearGradient id="ice-sea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0369a1"/>
-            <stop offset="32%" stop-color="#1e40af"/>
-            <stop offset="72%" stop-color="#172554"/>
-            <stop offset="100%" stop-color="#0b132b"/>
-          </linearGradient>
-          <linearGradient id="ice-sub-mid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.95"/>
-            <stop offset="42%" stop-color="#38bdf8" stop-opacity="0.82"/>
-            <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.72"/>
-          </linearGradient>
-          <linearGradient id="ice-sub-left" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.9"/>
-            <stop offset="55%" stop-color="#2563eb" stop-opacity="0.78"/>
-            <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.75"/>
-          </linearGradient>
-          <linearGradient id="ice-sub-right" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.86"/>
-            <stop offset="60%" stop-color="#1d4ed8" stop-opacity="0.72"/>
-            <stop offset="100%" stop-color="#172554" stop-opacity="0.82"/>
-          </linearGradient>
-          <linearGradient id="ice-ray" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
+      <svg class="ice-svg" viewBox="0 0 1100 740" width="1100" height="740" role="img" aria-label="Editorial iceberg diagram showing raw FCS detector intensities as only the visible tip above the waterline while five analytical context layers sit submerged below">
+        <!-- Clean white paper above waterline, restrained pale ice tint below -->
+        <rect x="0" y="0" width="1100" height="196" fill="#ffffff"/>
+        <rect x="0" y="196" width="1100" height="544" fill="#f2f7fc"/>
 
-        <!-- Sky & deep ocean backdrop -->
-        <rect x="0" y="0" width="1140" height="206" fill="url(#ice-sky)"/>
-        <rect x="0" y="206" width="1140" height="539" fill="url(#ice-sea)"/>
+        <!-- Minimalist waterline -->
+        <line x1="0" y1="196" x2="1100" y2="196" stroke="#93c5fd" stroke-width="1.6"/>
+        <text x="28" y="182" fill="#64748b" font-size="13.5" font-weight="600" letter-spacing="0.04em">ARCHIVED ON DISK</text>
+        <text x="28" y="217" fill="#1d4ed8" font-size="13.5" font-weight="700" letter-spacing="0.04em">OMITTED FROM .FCS</text>
 
-        <!-- Subtle underwater light shafts -->
-        <polygon points="160,206 270,206 185,745 45,745" fill="url(#ice-ray)"/>
-        <polygon points="390,206 510,206 620,745 430,745" fill="url(#ice-ray)"/>
-
-        <!-- Left proportion gauge: ~15% above / ~85% below -->
-        <g stroke-linecap="round">
-          <path d="M58,52 H46 V196 H58" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
-          <text x="68" y="118" fill="#1e3a8a" font-size="30" font-weight="800">15%</text>
-          <text x="68" y="142" fill="#475569" font-size="14.5" font-weight="700">ON DISK</text>
-
-          <path d="M58,224 H46 V706 H58" fill="none" stroke="#7dd3fc" stroke-width="2.2"/>
-          <text x="68" y="458" fill="#ffffff" font-size="32" font-weight="800">85%</text>
-          <text x="68" y="483" fill="#bae6fd" font-size="14.5" font-weight="700">HIDDEN</text>
-          <text x="68" y="501" fill="#bae6fd" font-size="14.5" font-weight="700">CONTEXT</text>
-        </g>
-
-        <!-- ABOVE-WATER ICEBERG TIP -->
+        <!-- Minimalist editorial iceberg silhouette (flat architectural facets, thin slate ink) -->
+        <!-- Above-water tip -->
         <g>
-          <polygon points="338,44 228,206 322,206" fill="#ffffff"/>
-          <polygon points="282,126 228,206 286,206" fill="#e0f2fe"/>
-          <polygon points="338,44 322,206 402,206 374,112" fill="#e0f2fe"/>
-          <polygon points="374,112 402,206 460,206 418,128" fill="#bae6fd"/>
-          <polyline points="228,206 338,44 374,112 418,128 460,206" fill="none" stroke="#93c5fd" stroke-width="1.6"/>
+          <polygon points="264,52 178,196 254,196" fill="#ffffff"/>
+          <polygon points="264,52 254,196 318,196 294,114" fill="#f1f5f9"/>
+          <polygon points="294,114 318,196 364,196 330,130" fill="#e2e8f0"/>
+          <polyline points="178,196 264,52 294,114 330,130 364,196" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M264,52 L254,196 M294,114 L318,196" fill="none" stroke="#94a3b8" stroke-width="1"/>
         </g>
 
-        <!-- SUBMERGED MASSIVE ICEBERG -->
+        <!-- Submerged mass -->
         <g>
-          <!-- Left facet -->
-          <polygon points="228,206 146,326 172,516 266,686 336,712 296,466 290,206" fill="url(#ice-sub-left)"/>
-          <!-- Center luminous facet -->
-          <polygon points="290,206 296,466 336,712 428,654 446,422 402,206" fill="url(#ice-sub-mid)"/>
-          <!-- Right shadow facet -->
-          <polygon points="402,206 446,422 428,654 522,504 536,318 460,206" fill="url(#ice-sub-right)"/>
-          <!-- Sculptural inner crystalline ridge lines -->
-          <path d="M290,206 L296,466 L336,712 M402,206 L446,422 L428,654 M146,326 L296,466 L446,422 L536,318 M172,516 L336,712 M296,466 L428,654" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.4"/>
-          <polygon points="228,206 146,326 172,516 266,686 336,712 428,654 522,504 536,318 460,206" fill="none" stroke="rgba(186,230,253,0.42)" stroke-width="1.6"/>
+          <polygon points="178,196 96,318 124,504 206,670 268,696 238,458 232,196" fill="#e4effb"/>
+          <polygon points="232,196 238,458 268,696 350,642 368,412 318,196" fill="#d8e9fa"/>
+          <polygon points="318,196 368,412 350,642 434,492 446,310 364,196" fill="#c7dff7"/>
+          <!-- Delicate structural facets -->
+          <path d="M232,196 L238,458 L268,696 M318,196 L368,412 L350,642 M96,318 L238,458 L368,412 L446,310 M124,504 L268,696 M238,458 L350,642" fill="none" stroke="#93b4d8" stroke-width="1"/>
+          <polygon points="178,196 96,318 124,504 206,670 268,696 350,642 434,492 446,310 364,196" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
         </g>
 
-        <!-- Crisp ocean waterline wave -->
-        <path d="M0,206 Q95,199 190,206 T380,206 T570,206 T760,206 T950,206 T1140,206" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="3"/>
-        <path d="M210,213 Q344,207 478,213" fill="none" stroke="rgba(224,242,254,0.7)" stroke-width="2.2" stroke-linecap="round"/>
-        <text x="1114" y="196" text-anchor="end" fill="#1d4ed8" font-size="12.5" font-weight="800" letter-spacing="0.08em">WATERLINE · WHAT GETS ARCHIVED ON DISK</text>
+        <!-- Crisp waterline intersection accent across iceberg -->
+        <line x1="168" y1="196" x2="374" y2="196" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
 
-        <!-- Leader line + floating white card for Tip (Raw .fcs) -->
-        <line x1="428" y1="126" x2="574" y2="126" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 4"/>
-        <circle cx="428" cy="126" r="4.5" fill="#2563eb"/>
-        <g transform="translate(574, 58)">
-          <rect x="0" y="0" width="540" height="116" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.6"/>
-          <rect x="18" y="16" width="166" height="24" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
-          <text x="101" y="32" text-anchor="middle" fill="#1d4ed8" font-size="12.5" font-weight="800" letter-spacing="0.05em">RAW .FCS FILE ONLY</text>
-          <text x="18" y="68" fill="#0f172a" font-size="22" font-weight="700">Fluorescence numbers per cell</text>
-          <text x="18" y="95" fill="#475569" font-size="15.5" font-weight="600">Example: 12 ccRCC files · 64 raw detectors · 138,024 cells</text>
-        </g>
+        <!-- Above-water editorial annotation (pure typography, no box) -->
+        <line x1="327" y1="126" x2="496" y2="126" stroke="#64748b" stroke-width="1.2"/>
+        <circle cx="327" cy="126" r="3.5" fill="#475569"/>
+        <text x="510" y="119" fill="#0f172a" font-size="23" font-weight="700">Raw .fcs files</text>
+        <text x="510" y="146" fill="#475569" font-size="16.5">Detector intensities per cell · e.g., 12 ccRCC files, 64 detectors</text>
 
-        <!-- 5 Submerged Hidden Context Strata (right side, connected to iceberg) -->
+        <!-- 5 submerged analytical layers (clean hairline leader lines, direct editorial typography, zero boxes) -->
         <!-- Layer 1 -->
-        <line x1="494" y1="278" x2="574" y2="278" stroke="#7dd3fc" stroke-width="1.6" stroke-dasharray="4 4"/>
-        <circle cx="494" cy="278" r="4.5" fill="#7dd3fc"/>
-        <g transform="translate(574, 240)">
-          <rect x="0" y="0" width="540" height="76" rx="12" fill="rgba(15,23,42,0.52)" stroke="rgba(125,211,252,0.34)" stroke-width="1.3"/>
-          <circle cx="28" cy="38" r="14" fill="#0284c7"/>
-          <text x="28" y="43" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">1</text>
-          <text x="54" y="33" fill="#ffffff" font-size="19.5" font-weight="700">Spectral unmixing &amp; autofluorescence</text>
-          <text x="54" y="56" fill="#bae6fd" font-size="15" font-weight="500">Single-stain reference controls, spillover matrix, AF extraction</text>
-        </g>
+        <line x1="406" y1="262" x2="496" y2="262" stroke="#64748b" stroke-width="1.2"/>
+        <circle cx="406" cy="262" r="3.5" fill="#2563eb"/>
+        <text x="510" y="258" fill="#0f172a" font-size="20.5" font-weight="700">Spectral unmixing &amp; autofluorescence</text>
+        <text x="510" y="282" fill="#475569" font-size="16">Single-stain controls, spillover matrix, and AF extraction</text>
+        <line x1="510" y1="306" x2="1064" y2="306" stroke="#dbe6f3" stroke-width="1"/>
 
-        <!-- Layer 2 (Empirical 33% Cofactor Proof!) -->
-        <line x1="530" y1="370" x2="574" y2="370" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 4"/>
-        <circle cx="530" cy="370" r="5" fill="#fbbf24"/>
-        <g transform="translate(574, 330)">
-          <rect x="0" y="0" width="540" height="82" rx="12" fill="rgba(120,53,15,0.42)" stroke="#fbbf24" stroke-width="1.8"/>
-          <circle cx="28" cy="41" r="14" fill="#f59e0b"/>
-          <text x="28" y="46" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">2</text>
-          <text x="54" y="33" fill="#ffffff" font-size="19.5" font-weight="700">Scaling &amp; arcsinh cofactors</text>
-          <text x="54" y="58" fill="#fde68a" font-size="15.5" font-weight="700">Real test: 1 missing cofactor (150 → 5) flips 33% of clusters</text>
-        </g>
+        <!-- Layer 2 (with real empirical 33% sensitivity note) -->
+        <line x1="444" y1="358" x2="496" y2="358" stroke="#b45309" stroke-width="1.5"/>
+        <circle cx="444" cy="358" r="4" fill="#b45309"/>
+        <text x="510" y="348" fill="#0f172a" font-size="20.5" font-weight="700">Scaling &amp; arcsinh cofactors</text>
+        <text x="510" y="372" fill="#475569" font-size="16">Channel transformations and display bounds</text>
+        <text x="510" y="396" fill="#b45309" font-size="16" font-weight="700">Real test: changing cofactor 150 → 5 reassigns 33% of FlowSOM clusters</text>
+        <line x1="510" y1="418" x2="1064" y2="418" stroke="#dbe6f3" stroke-width="1"/>
 
         <!-- Layer 3 -->
-        <line x1="522" y1="464" x2="574" y2="464" stroke="#7dd3fc" stroke-width="1.6" stroke-dasharray="4 4"/>
-        <circle cx="522" cy="464" r="4.5" fill="#7dd3fc"/>
-        <g transform="translate(574, 426)">
-          <rect x="0" y="0" width="540" height="76" rx="12" fill="rgba(15,23,42,0.52)" stroke="rgba(125,211,252,0.34)" stroke-width="1.3"/>
-          <circle cx="28" cy="38" r="14" fill="#0284c7"/>
-          <text x="28" y="43" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">3</text>
-          <text x="54" y="33" fill="#ffffff" font-size="19.5" font-weight="700">Gating hierarchy (.wsp)</text>
-          <text x="54" y="56" fill="#bae6fd" font-size="15" font-weight="500">Clean-up gates, live singlets, and parent T-cell lineage</text>
-        </g>
+        <line x1="436" y1="468" x2="496" y2="468" stroke="#64748b" stroke-width="1.2"/>
+        <circle cx="436" cy="468" r="3.5" fill="#2563eb"/>
+        <text x="510" y="464" fill="#0f172a" font-size="20.5" font-weight="700">Gating hierarchy (.wsp)</text>
+        <text x="510" y="488" fill="#475569" font-size="16">Clean-up gates, live singlets, and parent T-cell populations</text>
+        <line x1="510" y1="512" x2="1064" y2="512" stroke="#dbe6f3" stroke-width="1"/>
 
         <!-- Layer 4 -->
-        <line x1="482" y1="556" x2="574" y2="556" stroke="#7dd3fc" stroke-width="1.6" stroke-dasharray="4 4"/>
-        <circle cx="482" cy="556" r="4.5" fill="#7dd3fc"/>
-        <g transform="translate(574, 518)">
-          <rect x="0" y="0" width="540" height="76" rx="12" fill="rgba(15,23,42,0.52)" stroke="rgba(125,211,252,0.34)" stroke-width="1.3"/>
-          <circle cx="28" cy="38" r="14" fill="#0284c7"/>
-          <text x="28" y="43" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">4</text>
-          <text x="54" y="33" fill="#ffffff" font-size="19.5" font-weight="700">High-D parameters &amp; seeds</text>
-          <text x="54" y="56" fill="#bae6fd" font-size="15" font-weight="500">Batch correction method, UMAP coordinates, FlowSOM grid</text>
-        </g>
+        <line x1="398" y1="562" x2="496" y2="562" stroke="#64748b" stroke-width="1.2"/>
+        <circle cx="398" cy="562" r="3.5" fill="#2563eb"/>
+        <text x="510" y="558" fill="#0f172a" font-size="20.5" font-weight="700">High-dimensional parameters</text>
+        <text x="510" y="582" fill="#475569" font-size="16">Batch correction method, UMAP embedding, and clustering settings</text>
+        <line x1="510" y1="606" x2="1064" y2="606" stroke="#dbe6f3" stroke-width="1"/>
 
         <!-- Layer 5 -->
-        <line x1="428" y1="648" x2="574" y2="648" stroke="#7dd3fc" stroke-width="1.6" stroke-dasharray="4 4"/>
-        <circle cx="428" cy="648" r="4.5" fill="#7dd3fc"/>
-        <g transform="translate(574, 610)">
-          <rect x="0" y="0" width="540" height="76" rx="12" fill="rgba(15,23,42,0.52)" stroke="rgba(125,211,252,0.34)" stroke-width="1.3"/>
-          <circle cx="28" cy="38" r="14" fill="#0284c7"/>
-          <text x="28" y="43" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">5</text>
-          <text x="54" y="33" fill="#ffffff" font-size="19.5" font-weight="700">Biological labels &amp; study pairing</text>
-          <text x="54" y="56" fill="#bae6fd" font-size="15" font-weight="500">Curated population names, blood/tumor pairs, clinical metadata</text>
-        </g>
+        <line x1="332" y1="654" x2="496" y2="654" stroke="#64748b" stroke-width="1.2"/>
+        <circle cx="332" cy="654" r="3.5" fill="#2563eb"/>
+        <text x="510" y="650" fill="#0f172a" font-size="20.5" font-weight="700">Biological labels &amp; study pairing</text>
+        <text x="510" y="674" fill="#475569" font-size="16">Curated population names, paired tissues, and clinical metadata</text>
       </svg>
     </div>
 
-    <div class="col grow ice-side">
-      <div class="ice-kpi gold">
-        <span class="ice-k-eye">Lab volume · 10 years</span>
-        <div class="ice-k-big">~14,000 FCS <span>· 4B cells</span></div>
-        <div class="ice-bars" aria-hidden="true">
-          <div><small>1 study</small><i style="width:12%"></i><b>12</b></div>
-          <div><small>1 thesis</small><i style="width:36%"></i><b>~300</b></div>
-          <div class="hi"><small>1 lab · 10 yrs</small><i style="width:100%"></i><b>~14k</b></div>
+    <div class="col grow facts gold-facts">
+      <div class="fact" style="border-color:var(--gold)">
+        <b>One active lab accumulates ~14,000 FCS files</b>
+        <div class="pbars ice-pbars">
+          <div class="pb"><span>1 study</span><span>12</span><div class="pt"><i style="--w:6%"></i></div><b>~140k cells</b></div>
+          <div class="pb"><span>1 thesis</span><span>~300</span><div class="pt"><i style="--w:26%"></i></div><b>~90M cells</b></div>
+          <div class="pb"><span>10 yrs</span><span>~14k</span><div class="pt"><i style="--w:100%"></i></div><b>~4B cells</b></div>
         </div>
       </div>
-
-      <div class="ice-kpi warn" data-step="1">
-        <span class="ice-k-eye">Storage limit · Oct 2026</span>
-        <h3>FlowRepository paused new uploads</h3>
-        <p>Public storage limits hit, worsened when labs duplicate raw .fcs files across separate programs.</p>
+      <div class="fact" data-step="1">
+        <b>Data volume already strains public storage</b>
+        <span>FlowRepository temporarily paused new uploads due to storage limits (26 Oct 2026). Duplicating raw .fcs files across separate programs multiplies that footprint.</span>
       </div>
-
-      <div class="ice-kpi blue" data-step="2">
-        <span class="ice-k-eye">Reuse at scale · Cell Rep 2018</span>
-        <h3>10,000 Immunomes</h3>
-        <p>Millions of published cells reanalyzed with zero new experiments. <b>Only possible when the whole iceberg travels together.</b></p>
+      <div class="fact" data-step="2" style="border-color:var(--blue)">
+        <b>Reanalysis at scale: 10,000 Immunomes</b>
+        <span>Published ImmPort studies were pooled across millions of cells with no new experiments. <b class="in" style="color:var(--ink)">Reuse works only when .fcs files and analytical context stay linked.</b></span>
       </div>
     </div>
   </div>
@@ -883,7 +806,7 @@ window.PRESENTER = {
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>
 <script src="code/apptour.js?v=20261201-v11"></script>
-<script src="data/presenter-notes.js?v=20261201-v19"></script>
+<script src="data/presenter-notes.js?v=20261201-v20"></script>
 <script src="code/deck.js?v=20261201-v15"></script>
 <script src="code/presenter-tools.js?v=20261129-final"></script>
 </body>
