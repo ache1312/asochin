@@ -1,265 +1,769 @@
-// Generated for 17-slide ASOCHIN 2026 deck (4-act unbroken narrative + exact EN/ES click parity)
+// Generated for 17-slide ASOCHIN 2026 deck (Option A: sober scientific script + Option C: quick scannable cues, EN & ES)
 window.DECK_NOTES = {
   "s-title": {
     "summary": {
-      "en": "FlowCV runs multiparameter flow cytometry analysis end to end and keeps data, decisions, and figures linked in one open platform.",
-      "es": "FlowCV integra el análisis de citometría multiparamétrica de principio a fin, conectando datos, decisiones y figuras en una sola plataforma abierta."
+      "en": "FlowCV integrates high-dimensional flow cytometry from raw spectral files to linked figures in one open academic platform.",
+      "es": "FlowCV integra la citometría de alta dimensión desde archivos espectrales crudos hasta figuras vinculadas en una plataforma académica abierta."
     },
     "en": [
-      "Good afternoon, everyone.\n\nToday, I would like to introduce FlowCV, an open, free-for-academia software platform we are developing to integrate the analysis of high-dimensional flow cytometry data, from raw spectral files all the way to traceable biological figures."
+      "Good afternoon, everyone. I am Sergio Hernández from the Immunoncology Laboratory at Fundación Ciencia & Vida and Universidad San Sebastián.\n\nToday I will present FlowCV, an open platform we developed to run high-dimensional flow cytometry analysis end to end, keeping raw data, analytical decisions, and publication figures connected."
     ],
     "es": [
-      "Buenas tardes a todos. Soy Sergio Hernández.\n\nHoy les presento FlowCV, una plataforma abierta y gratuita para la academia que integra el análisis de citometría de flujo de alta dimensión, conectando datos, decisiones analíticas y figuras biológicas en un solo flujo."
-    ]
+      "Buenas tardes a todos. Soy Sergio Hernández, del Laboratorio de Inmunooncología de Fundación Ciencia & Vida y la Universidad San Sebastián.\n\nHoy presentaré FlowCV, una plataforma abierta que desarrollamos para analizar citometría de flujo de alta dimensión de principio a fin, manteniendo conectados los datos crudos, las decisiones analíticas y las figuras."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Title slide · Immunoncology Lab (FCV / USS)",
+          "point": "Introduce FlowCV: open end-to-end platform linking raw spectral data, decisions, and figures.",
+          "bridge": "To explain why we built it, let's start with what spectral cytometry actually measures."
+        }
+      ],
+      "es": [
+        {
+          "show": "Portada · Lab Inmunooncología (FCV / USS)",
+          "point": "Presentar FlowCV: plataforma abierta que conecta datos espectrales, decisiones y figuras.",
+          "bridge": "To explain why we built it, let's start with what spectral cytometry actually measures."
+        }
+      ]
+    }
   },
   "s-spec": {
     "summary": {
-      "en": "Spectral unmixing decomposes a 64-detector mixed signal into one clean intensity per marker; FlowCV supports conventional panels too, here we focus on spectral.",
-      "es": "El unmixing espectral descompone la señal mezclada de 64 detectores en una intensidad limpia por marcador; FlowCV también soporta convencional, pero hoy nos enfocamos en espectral."
+      "en": "Spectral unmixing decomposes a 64-detector mixed signal into one intensity per marker; expanding panels shifts the bottleneck to analysis.",
+      "es": "El unmixing espectral descompone la señal mezclada de 64 detectores en una intensidad por marcador; ampliar paneles traslada el cuello de botella al análisis."
     },
     "en": [
-      "Spectral flow cytometry expands how many markers we can measure per cell by capturing each cell's full emission spectrum.\n\nHere is one real T cell from a clear cell renal cell carcinoma tumor measured across sixty-four detectors: what the cytometer records is a single mixed fluorescence curve.",
-      "Using single-stain controls, we obtain the pure reference signature of every fluorophore in the panel: here, eighteen reference signatures plus autofluorescence.",
-      "Spectral unmixing mathematically decomposes that mixed curve into one clean intensity per fluorophore, colored here by each dye's real emission spectrum.",
-      "This allows far more markers in a single tube while modeling autofluorescence explicitly.\n\nFlowCV handles conventional flow cytometry panels too, but today we focus on spectral cytometry.",
-      "Expanding what we measure shifts the bottleneck from acquisition to analysis, creating three concrete challenges: phenotypic complexity, high-volume data and reuse, and method integration. Let's examine the first challenge."
+      "Spectral flow cytometry increases the number of markers measured per cell by recording the complete emission spectrum.\n\nHere we show one real T cell from a human renal tumor measured across sixty-four detectors. The instrument records a single combined fluorescence curve.",
+      "Using single-stain controls, we obtain the pure reference spectrum of each fluorophore in the panel. In this study we have eighteen reference signatures plus cellular autofluorescence.",
+      "Spectral unmixing resolves that combined spectrum mathematically into one intensity value per fluorophore. On the right, this cell resolves as a CD8, CD69, PD-1, TIM-3, and CD39 positive tumor-resident exhausted T cell.",
+      "This allows larger panels in a single tube while modeling autofluorescence directly. FlowCV supports conventional flow cytometry as well, though today we focus on spectral data.",
+      "Measuring more parameters per cell shifts the bottleneck from acquisition to data analysis, creating three main challenges: phenotypic complexity, high-volume data reuse, and method integration."
     ],
     "es": [
-      "La citometría espectral amplía cuántos marcadores podemos medir por célula al capturar el espectro completo de emisión.\n\nAquí vemos una célula T real de un tumor renal medida en sesenta y cuatro detectores: lo que registra el equipo es una sola curva mezclada.",
-      "Con los controles de tinción individual obtenemos la firma de referencia pura de cada fluoróforo del panel: aquí, dieciocho firmas de referencia más autofluorescencia.",
-      "El unmixing espectral descompone matemáticamente esa señal mezclada en una intensidad limpia por fluoróforo, coloreada aquí según el espectro real de emisión de cada colorante.",
-      "Así medimos muchos más marcadores en un solo tubo e incorporamos la autofluorescencia como señal propia.\n\nFlowCV también soporta citometría convencional, pero hoy nos enfocamos en espectral.",
-      "Medir más parámetros traslada el cuello de botella desde la adquisición hacia el análisis, generando tres desafíos: complejidad fenotípica, grandes volúmenes y reutilización de datos, e integración de métodos. Veamos el primero."
-    ]
+      "La citometría espectral amplía el número de marcadores medidos por célula al registrar el espectro completo de emisión.\n\nAquí mostramos una célula T real de un tumor renal humano medida en sesenta y cuatro detectores. El equipo registra una sola curva combinada de fluorescencia.",
+      "Mediante controles de tinción individual obtenemos la firma espectral pura de cada fluoróforo del panel. En este estudio tenemos dieciocho firmas de referencia más la autofluorescencia celular.",
+      "El unmixing espectral resuelve matemáticamente esa curva en un valor de intensidad por fluoróforo. A la derecha, esta célula se identifica como una CD8 residente agotada positiva para CD69, PD-1, TIM-3 y CD39.",
+      "Esto permite paneles más amplios en un solo tubo y modelar la autofluorescencia directamente. FlowCV también soporta citometría convencional, aunque hoy nos enfocaremos en espectral.",
+      "Medir más parámetros por célula traslada el cuello de botella desde la adquisición hacia el análisis, generando tres desafíos principales: complejidad fenotípica, volumen y reutilización de datos, e integración de métodos."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "1 real ccRCC tumor T cell across 64 detectors",
+          "point": "The cytometer records one mixed fluorescence curve, not isolated marker channels."
+        },
+        {
+          "show": "Single-stain reference fingerprints below",
+          "point": "18 pure dye signatures + cellular autofluorescence."
+        },
+        {
+          "show": "Decomposed spectrum + marker bar chart on right",
+          "point": "Unmixing assigns one value per marker: CD8+ CD69+ PD-1+ TIM-3+ CD39+ resident exhausted T cell."
+        },
+        {
+          "show": "Spectral summary card",
+          "point": "More markers per tube + explicit autofluorescence. FlowCV also supports conventional panels."
+        },
+        {
+          "show": "Three analytical challenges box",
+          "point": "Bottleneck shifts to analysis: 1) complexity, 2) data volume & reuse, 3) method integration.",
+          "bridge": "Let's examine the first challenge: phenotypic complexity."
+        }
+      ],
+      "es": [
+        {
+          "show": "1 célula T real de tumor renal en 64 detectores",
+          "point": "El equipo registra una curva mezclada, no señales separadas por anticuerpo."
+        },
+        {
+          "show": "Huellas espectrales single-stain abajo",
+          "point": "18 firmas puras de fluoróforos + autofluorescencia celular."
+        },
+        {
+          "show": "Espectro descompuesto + barras a la derecha",
+          "point": "Un valor por marcador: célula CD8+ CD69+ PD-1+ TIM-3+ CD39+ residente agotada."
+        },
+        {
+          "show": "Resumen de citometría espectral",
+          "point": "Más marcadores por tubo + autofluorescencia explícita. FlowCV también soporta convencional."
+        },
+        {
+          "show": "Caja de tres desafíos analíticos",
+          "point": "Cuello de botella pasa al análisis: 1) complejidad, 2) volumen y reúso, 3) integración.",
+          "bridge": "Let's examine the first challenge: phenotypic complexity."
+        }
+      ]
+    }
   },
   "s-dims": {
     "summary": {
-      "en": "Even 17 markers generate 136 pairwise 2D plots (overflowing a screen), and 50 markers jump to 1,225, making manual 2D inspection blind to anything outside our starting hypothesis.",
-      "es": "Solo 17 marcadores ya generan 136 gráficos 2D (que desbordan la pantalla) y 50 marcadores escalan a 1.225: mucha información, pero muy poca capacidad de ver más allá de nuestra pregunta biológica inicial."
+      "en": "17 markers already create 136 2D plots and 50 markers create 1,225, making manual 2D inspection blind to most of the panel.",
+      "es": "17 marcadores ya generan 136 gráficos 2D y 50 marcadores generan 1.225, dejando casi todo el panel fuera de la inspección manual 2D."
     },
     "en": [
-      "First: phenotypic complexity.\n\nHere are all seventeen markers from just one unmixed and compensated renal tumor sample plotted pairwise: one hundred thirty-six 2D plots that literally overflow the screen. Even on a modest spectral panel, inspecting every pair by eye is already impossible, so manual gating typically inspects only three to six pairs.",
-      "And as panels have grown from one or two markers in the 1970s, to seventeen markers and one hundred thirty-six plots, all the way to fifty markers today, the number of possible 2D plots jumps quadratically (n times n minus one over two) to one thousand two hundred twenty-five views per sample. Our entire seventeen-marker panel is only eleven percent of that wall.",
-      "The consequence is clear: we collect massive single-cell information, yet sequential 2D plots leave us with very little capacity to see beyond our initial biological question. To explore the full panel objectively, we need multidimensional analysis. Now let's look at the second challenge: scale and data reuse."
+      "The first challenge is phenotypic complexity.\n\nHere we plot all seventeen markers from one unmixed and compensated renal tumor sample in pairwise 2D views. That already generates one hundred thirty-six plots, which cannot be inspected manually. In practice, manual gating covers only three to six marker pairs, leaving over ninety-five percent of combinations unexamined.",
+      "As cytometry panels expanded from one or two markers in the nineteen seventies to fifty markers in recent spectral panels such as OMIP-102, the number of pairwise 2D plots grows quadratically to one thousand two hundred twenty-five views per sample. Our entire seventeen-marker panel represents only eleven percent of that matrix.",
+      "Consequently, we collect rich single-cell data, but sequential 2D plots only test the few marker combinations we already expect. Exploring the full panel objectively requires multidimensional methods."
     ],
     "es": [
-      "Primero: la complejidad fenotípica.\n\nAquí graficamos de a pares los diecisiete marcadores de una sola muestra de tumor renal ya compensada: son ciento treinta y seis gráficos 2D que literalmente desbordan la pantalla. Incluso en un panel moderado ya es imposible revisar cada combinación a ojo, y el gating manual suele mirar apenas tres a seis pares.",
-      "Y a medida que los paneles pasaron de uno o dos marcadores en los años setenta, a diecisiete marcadores con ciento treinta y seis gráficos, hasta cincuenta marcadores hoy, las combinaciones 2D explotan cuadráticamente (n por n menos uno dividido en dos), llegando a mil doscientos veinticinco gráficos por muestra. Todo nuestro panel de diecisiete marcadores representa apenas el once por ciento de esa matriz.",
-      "El mensaje es directo: generamos muchísima información, pero con gráficos 2D secuenciales tenemos muy poca capacidad de ver más allá de nuestra pregunta biológica inicial. Necesitamos análisis multidimensional. Pasemos ahora al segundo desafío: volumen de datos y reutilización."
-    ]
+      "El primer desafío es la complejidad fenotípica.\n\nAquí graficamos de a pares los diecisiete marcadores de una sola muestra de tumor renal ya compensada. Esto genera ciento treinta y seis gráficos 2D que no pueden revisarse manualmente. En la práctica, el gating manual revisa solo entre tres y seis pares, dejando más del noventa y cinco por ciento de las combinaciones sin explorar.",
+      "A medida que los paneles pasaron de uno o dos marcadores en los años setenta a cincuenta marcadores en paneles espectrales recientes como OMIP-102, los gráficos 2D crecen cuadráticamente hasta mil doscientos veinticinco vistas por muestra. Todo nuestro panel de diecisiete marcadores equivale apenas al once por ciento de esa matriz.",
+      "En consecuencia, generamos datos muy ricos, pero los gráficos 2D secuenciales solo prueban las pocas combinaciones que ya anticipábamos. Explorar el panel completo de forma objetiva requiere análisis multidimensional."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "17-marker pairwise matrix (1 real ccRCC tumor)",
+          "point": "17 markers = 136 2D plots; manual gating checks only 3 to 6 pairs (>95% unseen)."
+        },
+        {
+          "show": "50-marker matrix (OMIP-102)",
+          "point": "Scales quadratically to 1,225 plots per sample; our 17-marker panel is only 11% of this grid."
+        },
+        {
+          "show": "Takeaway card",
+          "point": "2D sequential gating only confirms expected hypotheses; we need multidimensional analysis.",
+          "bridge": "The second challenge is data volume and long-term reuse."
+        }
+      ],
+      "es": [
+        {
+          "show": "Matriz 17 marcadores (1 tumor ccRCC real)",
+          "point": "17 marcadores = 136 gráficos 2D; gating manual mira ~3 a 6 pares (>95% sin ver)."
+        },
+        {
+          "show": "Matriz 50 marcadores (OMIP-102)",
+          "point": "Escala cuadráticamente a 1.225 gráficos; nuestro panel de 17 es solo el 11%."
+        },
+        {
+          "show": "Tarjeta conclusión",
+          "point": "Gating 2D solo prueba la hipótesis inicial; se requiere análisis multidimensional.",
+          "bridge": "The second challenge is data volume and long-term reuse."
+        }
+      ]
+    }
   },
   "s-gold": {
     "summary": {
-      "en": "Cytometry labs accumulate thousands of files and millions of cells; scaling to big cohorts and reusing studies requires keeping .fcs, .wsp, and analytical context linked.",
-      "es": "Los laboratorios acumulan miles de archivos y millones de células; escalar a grandes cohortes y reutilizar estudios exige conservar .fcs, .wsp y el contexto analítico conectados."
+      "en": "Labs accumulate thousands of FCS files and millions of cells; scaling and reusing cohorts requires keeping .fcs, .wsp, and analytical context linked.",
+      "es": "Los laboratorios acumulan miles de FCS y millones de células; escalar y reutilizar cohortes exige conservar juntos .fcs, .wsp y el contexto analítico."
     },
     "en": [
-      "The second analytical challenge is data volume and reuse.\n\nEven a single active immunology lab accumulates thousands of FCS files and hundreds of millions of cells over a few years: big cytometry data that is hard to process consistently across cohorts.",
-      "Raw FCS files preserve the fluorescence measurements, but analyzing large volumes, or revisiting them years later, requires keeping the scaling, gating workspaces such as .wsp files, and population annotations linked to the data.",
-      "This rapid accumulation also creates real infrastructure pressure: FlowRepository recently had to temporarily suspend new uploads due to storage limits.",
-      "Large meta-analyses like the 10,000 Immunomes project show what becomes possible when published cohorts can be analyzed together at scale, provided we preserve the .fcs files, .wsp workspaces, and full analytical context. That brings us to the third challenge."
+      "The second challenge is data volume and reuse.\n\nEven a single active immunology laboratory accumulates thousands of FCS files and hundreds of millions of cells over several years. On the left is what is stored on disk: raw fluorescence measurements per cell.",
+      "Interpreting those numbers, or revisiting a cohort years later, depends on analytical context that is not stored in the FCS file itself: the transformation scale, the gating hierarchy, and the population annotations.",
+      "Data accumulation also creates infrastructure constraints. FlowRepository recently suspended new experiment uploads temporarily due to storage limits.",
+      "At the same time, initiatives like the 10,000 Immunomes project demonstrate the value of reanalyzing published cohorts together across millions of cells, provided that the FCS files, workspace files, and analytical context remain connected."
     ],
     "es": [
-      "El segundo desafío es el gran volumen de datos y su reutilización.\n\nIncluso un solo laboratorio activo acumula fácilmente miles de archivos FCS y cientos de millones de células en pocos años: grandes volúmenes difíciles de analizar y comparar de forma consistente.",
-      "Los archivos FCS guardan las mediciones crudas, pero escalar el análisis o reutilizar cohortes exige conservar juntos la transformación, los archivos .wsp de gates y las anotaciones.",
-      "Esta acumulación también tensiona la infraestructura pública: recientemente FlowRepository debió suspender temporalmente la carga de nuevos experimentos por límites de almacenamiento.",
-      "Proyectos como 10,000 Immunomes demuestran el potencial de analizar grandes volúmenes y reutilizar cohortes publicadas, siempre que conservemos los .fcs, .wsp y todo el contexto analítico. Esto nos lleva al tercer desafío."
-    ]
+      "El segundo desafío es el volumen de datos y su reutilización.\n\nUn solo laboratorio activo de inmunología acumula miles de archivos FCS y cientos de millones de células en pocos años. A la izquierda vemos lo que queda en disco: mediciones crudas de fluorescencia por célula.",
+      "Interpretar esos números, o volver a analizar una cohorte años después, depende de contexto analítico que el archivo FCS no guarda por sí solo: la escala de transformación, la jerarquía de gates y las anotaciones de poblaciones.",
+      "Esta acumulación también genera límites de infraestructura. Recientemente FlowRepository suspendió temporalmente la carga de nuevos experimentos por restricciones de almacenamiento.",
+      "Al mismo tiempo, iniciativas como 10,000 Immunomes muestran el potencial de reanalizar cohortes publicadas en conjunto a través de millones de células, siempre que los archivos FCS, los workspaces y el contexto analítico permanezcan vinculados."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Raw FCS plot (left) + lab estimator (right)",
+          "point": "One lab accumulates thousands of FCS files and hundreds of millions of cells; FCS only stores raw numbers."
+        },
+        {
+          "show": "Center context pills -> annotated CD4/CD8 plot",
+          "point": "Interpretation and reuse require scale, gates (.wsp), and population names linked to the files."
+        },
+        {
+          "show": "FlowRepository storage card",
+          "point": "Volume already strains repositories (FlowRepository temporary upload suspension)."
+        },
+        {
+          "show": "10,000 Immunomes card",
+          "point": "Cross-study reanalysis works when .fcs, .wsp, and analytical context stay together.",
+          "bridge": "Keeping that context connected is difficult with fragmented tools, which is our third challenge."
+        }
+      ],
+      "es": [
+        {
+          "show": "Gráfico FCS crudo (izq) + estimador (der)",
+          "point": "Un lab acumula miles de FCS y cientos de millones de células; el FCS solo guarda números crudos."
+        },
+        {
+          "show": "Contexto central -> CD4/CD8 anotado",
+          "point": "Reutilizar exige conservar escala, gates (.wsp) y nombres de poblaciones junto al archivo."
+        },
+        {
+          "show": "Tarjeta FlowRepository",
+          "point": "El volumen ya tensiona repositorios (suspensión temporal de subidas por almacenamiento)."
+        },
+        {
+          "show": "Tarjeta 10,000 Immunomes",
+          "point": "Reanalizar cohortes juntas requiere mantener .fcs, .wsp y contexto conectados.",
+          "bridge": "Keeping that context connected is difficult with fragmented tools, which is our third challenge."
+        }
+      ]
+    }
   },
   "s-gap": {
     "summary": {
-      "en": "Splitting analysis across paid licenses (SpectroFlo, FlowJo, OMIQ, GraphPad Prism) or disconnected scripts breaks traceability; FlowCV unifies everything free for academia.",
-      "es": "Dividir el análisis entre varias licencias pagas (SpectroFlo, FlowJo, OMIQ, GraphPad Prism) o scripts separados rompe la trazabilidad; FlowCV unifica todo gratis para la academia."
+      "en": "Splitting analysis across paid licenses or disconnected scripts breaks traceability; FlowCV unifies the workflow free for academia.",
+      "es": "Dividir el análisis entre licencias pagas o scripts desconectados rompe la trazabilidad; FlowCV unifica el flujo gratis para la academia."
     },
     "en": [
-      "Keeping analytical context connected is difficult when one experiment hops across multiple commercial programs.\n\nIn our original study, we used SpectroFlo for unmixing, FlowJo for gating, and OMIQ for UMAP and FlowSOM, meaning a lab pays for two or three separate commercial licenses every year.",
-      "Open-source alternatives exist for every individual stage, such as Honeychrome, flowCore, CATALYST, and FlowSOM, but combining them requires programming skills and ongoing pipeline maintenance.",
-      "And in both routes, statistics and publication figures usually move into yet another tool like GraphPad Prism (another paid license), Excel, matplotlib, or ggplot2, breaking the direct link between the figure and the decisions behind it.",
-      "This is why we built FlowCV: one open graphical workflow, free for academia, connecting .fcs and .wsp import, spectral unmixing, gating, batch correction, clustering, statistics, and linked publication figures.\n\nLet's test this end to end on a real cancer immunology study."
+      "The third challenge is method integration.\n\nIn our original study, spectral unmixing was performed in SpectroFlo, gating in FlowJo, and UMAP and FlowSOM in OMIQ. This requires transferring files between programs and maintaining two or three annual commercial licenses.",
+      "Open-source tools cover each individual step, such as Honeychrome or AutoSpectral for unmixing, flowCore or FlowKit for gating, and CATALYST or FlowSOM for clustering. However, connecting them requires programming expertise and ongoing script maintenance.",
+      "In both routes, statistics and publication figures usually move to an additional tool such as GraphPad Prism, Excel, ggplot2, or matplotlib. Exporting summary tables separates the final figure from the cells and analytical decisions behind it.",
+      "FlowCV was designed to close this gap: one open graphical workflow, free for academia, connecting FCS and FlowJo workspace import, spectral unmixing, gating, clustering, statistics, and linked figures."
     ],
     "es": [
-      "Mantener conectado el contexto analítico es muy difícil cuando un experimento salta entre programas comerciales.\n\nEn nuestro estudio original usamos SpectroFlo para unmixing, FlowJo para gating y OMIQ para UMAP y FlowSOM, lo que obliga a pagar dos o tres licencias comerciales cada año.",
-      "Existen excelentes herramientas abiertas para cada etapa, como Honeychrome, flowCore, CATALYST y FlowSOM, pero combinarlas requiere programar y mantener scripts separados.",
-      "Además, en ambas rutas, la estadística y las figuras suelen pasar a otro software pago como GraphPad Prism, o a Excel, ggplot2 o matplotlib, rompiendo el vínculo directo entre la figura final y las decisiones previas.",
-      "Esa es la motivación de FlowCV: un solo flujo gráfico abierto y gratuito para la academia que conecta .fcs y .wsp, unmixing espectral, gating, corrección de batch, clustering, estadística y figuras enlazadas.\n\nPongámoslo a prueba en un estudio real de inmunooncología."
-    ]
+      "El tercer desafío es la integración de métodos.\n\nEn nuestro estudio original, el unmixing espectral se hizo en SpectroFlo, el gating en FlowJo, y UMAP con FlowSOM en OMIQ. Esto implica mover archivos entre programas y sostener dos o tres licencias comerciales anuales.",
+      "Existen herramientas abiertas para cada etapa, como Honeychrome o AutoSpectral para unmixing, flowCore o FlowKit para gating, y CATALYST o FlowSOM para clustering. Sin embargo, conectarlas exige programar y mantener scripts.",
+      "En ambas rutas, la estadística y las figuras suelen pasar a otro software como GraphPad Prism, Excel, ggplot2 o matplotlib. Exportar tablas de conteo separa la figura final de las células y decisiones previas.",
+      "FlowCV fue diseñado para cerrar esa brecha: un flujo gráfico abierto y gratuito para la academia que conecta importación de FCS y workspaces de FlowJo, unmixing, gating, clustering, estadística y figuras vinculadas."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Top row: original commercial route",
+          "point": "SpectroFlo -> FlowJo -> OMIQ: file handoffs and 2 to 3 paid licenses per lab."
+        },
+        {
+          "show": "Middle row: open-source route",
+          "point": "Honeychrome -> flowCore/FlowKit -> CATALYST/FlowSOM: free, but requires coding and maintenance."
+        },
+        {
+          "show": "Exit box: GraphPad Prism / Excel / scripts",
+          "point": "Exporting count tables for stats and figures breaks the direct link back to cells."
+        },
+        {
+          "show": "Bottom row: FlowCV ($0 for academia)",
+          "point": "One open graphical workflow from .fcs and .wsp through unmixing, clustering, stats, and linked figures.",
+          "bridge": "Let's evaluate this workflow on a real cancer immunology cohort from our laboratory."
+        }
+      ],
+      "es": [
+        {
+          "show": "Fila superior: ruta comercial original",
+          "point": "SpectroFlo -> FlowJo -> OMIQ: traspaso de archivos y 2 a 3 licencias pagas por laboratorio."
+        },
+        {
+          "show": "Fila media: ruta open-source",
+          "point": "Honeychrome -> flowCore/FlowKit -> CATALYST/FlowSOM: gratis, pero requiere programar y mantener scripts."
+        },
+        {
+          "show": "Caja de salida: Prism / Excel / scripts",
+          "point": "Exportar tablas para estadística y figuras rompe el vínculo directo con las células."
+        },
+        {
+          "show": "Fila inferior: FlowCV ($0 academia)",
+          "point": "Un solo flujo gráfico abierto desde .fcs y .wsp hasta unmixing, clustering, estadística y figuras.",
+          "bridge": "Let's evaluate this workflow on a real cancer immunology cohort from our laboratory."
+        }
+      ]
+    }
   },
   "s-rcc": {
     "summary": {
-      "en": "Our test case is 6 ccRCC patients with paired blood and tumor (12 samples, 138k T cells, 17 markers), originally analyzed with SpectroFlo, FlowJo, and OMIQ.",
-      "es": "Nuestro caso de prueba son 6 pacientes con ccRCC con sangre y tumor pareados (12 muestras, 138 mil células T, 17 marcadores), analizados originalmente en SpectroFlo, FlowJo y OMIQ."
+      "en": "Test cohort: 6 ccRCC patients with paired blood and tumor (12 samples, ~138,000 T cells, 17 markers), originally analyzed across SpectroFlo, FlowJo, and OMIQ.",
+      "es": "Cohorte de prueba: 6 pacientes ccRCC con sangre y tumor pareados (12 muestras, ~138 mil células T, 17 marcadores), analizados originalmente en SpectroFlo, FlowJo y OMIQ."
     },
     "en": [
-      "We revisited a spectral cytometry cohort from our laboratory studying T-cell heterogeneity in clear cell renal cell carcinoma.\n\nSix patients each contributed paired peripheral blood and tumor samples at surgery: twelve samples and 138,024 T cells in total, keeping each patient as the biological unit.",
-      "Our seventeen-marker panel covers T-cell lineage, memory, tissue residence, exhaustion, regulation, cytotoxicity, and proliferation across T-cell subsets.",
-      "In the original 2025 analysis led by Catalina Bustamante, fresh surgical samples from Hospital Barros Luco Trudeau were processed, acquired on a Cytek Aurora, and analyzed across SpectroFlo, FlowJo, and OMIQ.\n\nNow let's open this cohort inside FlowCV."
+      "We tested FlowCV on a human clear cell renal cell carcinoma cohort from our laboratory.\n\nSix patients contributed paired peripheral blood and tumor samples at surgery, yielding twelve samples and nearly one hundred forty thousand T cells while preserving each patient as the paired biological unit.",
+      "Our seventeen-marker spectral panel characterizes T-cell lineage, memory, tissue residence, exhaustion, regulation, cytotoxicity, and proliferation across T-cell subsets.",
+      "The experimental work and original 2025 analysis were led by Catalina Bustamante using surgical samples from Hospital Barros Luco Trudeau, acquired on a Cytek Aurora and analyzed across SpectroFlo, FlowJo, and OMIQ."
     ],
     "es": [
-      "Reanalizamos una cohorte de citometría espectral de nuestro laboratorio sobre heterogeneidad de células T en carcinoma renal de células claras.\n\nSeis pacientes aportaron sangre periférica y tumor pareados en cirugía: doce muestras y 138.024 células T, manteniendo al paciente como unidad biológica.",
-      "El panel de diecisiete marcadores cubre linaje, memoria, residencia tisular, agotamiento, regulación, citotoxicidad y proliferación en distintos subtipos T.",
-      "En el análisis original de 2025 liderado por Catalina Bustamante, las muestras del Hospital Barros Luco Trudeau fueron procesadas, medidas en un Cytek Aurora y analizadas en SpectroFlo, FlowJo y OMIQ.\n\nAbramos ahora esta cohorte directamente en FlowCV."
-    ]
+      "Evaluamos FlowCV en una cohorte humana de carcinoma renal de células claras de nuestro laboratorio.\n\nSeis pacientes aportaron sangre periférica y tumor pareados en cirugía, dando doce muestras y casi ciento cuarenta mil células T, manteniendo a cada paciente como unidad biológica pareada.",
+      "Nuestro panel espectral de diecisiete marcadores caracteriza linaje, memoria, residencia tisular, agotamiento, regulación, citotoxicidad y proliferación en distintos subtipos de células T.",
+      "El trabajo experimental y el análisis original de 2025 fueron liderados por Catalina Bustamante con muestras quirúrgicas del Hospital Barros Luco Trudeau, adquiridas en un Cytek Aurora y analizadas en SpectroFlo, FlowJo y OMIQ."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Paired study schematic (left)",
+          "point": "6 ccRCC patients, paired blood + tumor = 12 samples, ~138,000 T cells."
+        },
+        {
+          "show": "17-marker panel schematic (center)",
+          "point": "Lineage, memory, tissue residence, exhaustion, regulation, cytotoxicity, proliferation."
+        },
+        {
+          "show": "2025 analysis track (right) + Hospital Barros Luco",
+          "point": "Experimental work & 2025 analysis by Catalina Bustamante: Cytek Aurora -> SpectroFlo -> FlowJo -> OMIQ.",
+          "bridge": "Let's open this cohort inside FlowCV."
+        }
+      ],
+      "es": [
+        {
+          "show": "Esquema pareado (izq)",
+          "point": "6 pacientes ccRCC, sangre + tumor pareados = 12 muestras, ~138 mil células T."
+        },
+        {
+          "show": "Esquema panel 17 marcadores (centro)",
+          "point": "Linaje, memoria, residencia, agotamiento, regulación, citotoxicidad y proliferación."
+        },
+        {
+          "show": "Flujo 2025 (der) + Hospital Barros Luco",
+          "point": "Trabajo experimental y análisis 2025 por Catalina Bustamante: Aurora -> SpectroFlo -> FlowJo -> OMIQ.",
+          "bridge": "Let's open this cohort inside FlowCV."
+        }
+      ]
+    }
   },
   "s-workflow": {
     "summary": {
-      "en": "FlowCV loads raw .fcs or FlowJo .wsp files into one complete connected graph, from Spectral Unmixing and Batch Correction all the way to linked figures.",
-      "es": "FlowCV carga archivos .fcs crudos o .wsp de FlowJo en un flujo completo conectado, desde Spectral Unmixing y Batch Correction hasta las figuras enlazadas."
+      "en": "FlowCV connects raw .fcs or FlowJo .wsp files, unmixing, scaling, batch correction, clustering, and figures in one graph.",
+      "es": "FlowCV conecta archivos .fcs o .wsp de FlowJo, unmixing, escalado, corrección de batch, clustering y figuras en un solo grafo."
     },
     "en": [
-      "Here is the complete ccRCC workflow already loaded in FlowCV, starting directly from raw .fcs files or FlowJo .wsp workspaces, with all eight analytical stages connected in one canvas.",
-      "Upstream, Spectral Unmixing, arcsinh scaling, and Batch Correction are explicit modules that record every chosen method and parameter.",
-      "Downstream, UMAP embedding, FlowSOM clustering, population review, and Figure Studio stay directly linked to those upstream decisions.\n\nLet's open the two critical preprocessing modules in detail: first Spectral Unmixing, then Batch Correction."
+      "Here is the complete renal cancer workflow loaded inside FlowCV.\n\nUsers can import raw FCS files directly or load existing FlowJo workspaces. All eight analytical modules live on one connected canvas without manual file exports between steps.",
+      "Upstream, spectral unmixing, arcsinh scaling, and batch correction are explicit modules that record every chosen method and parameter on the graph.",
+      "Downstream, UMAP embedding, FlowSOM clustering, population review, and Figure Studio remain linked directly to those upstream decisions."
     ],
     "es": [
-      "Aquí vemos el flujo completo del estudio renal ya cargado en FlowCV, partiendo desde archivos .fcs crudos o workspaces .wsp de FlowJo, con los ocho módulos conectados en un solo lienzo.",
-      "Aguas arriba, Spectral Unmixing, escalado arcsinh y Batch Correction operan como módulos explícitos que guardan cada método y parámetro.",
-      "Aguas abajo, UMAP, FlowSOM, revisión de poblaciones y Figure Studio permanecen enlazados al mismo origen.\n\nEntremos ahora a los dos módulos clave de preprocesamiento: primero Spectral Unmixing y luego Batch Correction."
-    ]
+      "Aquí vemos el workflow completo del estudio renal cargado en FlowCV.\n\nSe pueden importar archivos FCS crudos directamente o cargar workspaces existentes de FlowJo. Los ocho módulos analíticos viven en un solo lienzo conectado sin exportar archivos entre pasos.",
+      "Aguas arriba, el unmixing espectral, el escalado arcsinh y la corrección de batch operan como módulos explícitos que registran cada método y parámetro en el grafo.",
+      "Aguas abajo, UMAP, FlowSOM, la revisión de poblaciones y Figure Studio permanecen vinculados directamente a esas decisiones previas."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Full 8-module workflow canvas",
+          "point": "Starts from raw .fcs or FlowJo .wsp; all stages linked with no manual re-exporting."
+        },
+        {
+          "show": "Upstream zoom: Unmixing, Scaling, Batch",
+          "point": "Every method and parameter is recorded explicitly on the graph."
+        },
+        {
+          "show": "Downstream zoom: UMAP, FlowSOM, Review, Figures",
+          "point": "Outputs stay traceable to upstream inputs.",
+          "bridge": "Let's inspect the two preprocessing modules in detail: first spectral unmixing, then batch correction."
+        }
+      ],
+      "es": [
+        {
+          "show": "Canvas con los 8 módulos conectados",
+          "point": "Parte desde .fcs crudos o .wsp de FlowJo; sin re-exportar entre etapas."
+        },
+        {
+          "show": "Zoom aguas arriba: Unmixing, Scaling, Batch",
+          "point": "Cada método y parámetro queda registrado explícitamente en el grafo."
+        },
+        {
+          "show": "Zoom aguas abajo: UMAP, FlowSOM, Review, Figures",
+          "point": "Las salidas permanecen enlazadas a las decisiones previas.",
+          "bridge": "Let's inspect the two preprocessing modules in detail: first spectral unmixing, then batch correction."
+        }
+      ]
+    }
   },
   "s-unmixing": {
     "summary": {
-      "en": "FlowCV's Spectral Unmixing Studio streamlines setup to 2 focused methods (FlowCV reference windows + AF, tested here, and Honeychrome), validates reference spectra QC, and resolves CD45RO vs CX3CR1 cleanly across 3 real ccRCC patients.",
-      "es": "Spectral Unmixing Studio enfoca la interfaz en 2 métodos (FlowCV ventanas de referencia + AF, evaluado aquí, y Honeychrome), valida firmas espectrales y resuelve limpiamente CD45RO vs CX3CR1 en 3 pacientes reales de ccRCC."
+      "en": "Spectral Unmixing Studio offers 2 validated methods, full 64-detector signature QC, and clean CD45RO vs CX3CR1 separation across 3 ccRCC patients.",
+      "es": "Spectral Unmixing Studio ofrece 2 métodos validados, control de firmas en 64 detectores y separación limpia de CD45RO vs CX3CR1 en 3 pacientes reales."
     },
     "en": [
-      "Inside FlowCV's streamlined Spectral Unmixing Studio, users choose between two focused, validated methods: FlowCV reference windows with median estimation (the method we evaluated across all twelve ccRCC samples) and Honeychrome reference.\n\nAll sixty-four Cytek Aurora detectors, single-stain controls, and autofluorescence extraction stay configured inside one reproducible module.",
-      "Before applying the matrix, the Result diagnostics panel validates all reference signatures across the sixty-four detectors, showing the normalized Reference Spectra Overlay alongside the Signature Similarity Matrix, with zero outputs flagged for review and zero very similar pairs.",
-      "Now look at the real biological Before-and-After for CD45RO versus CX3CR1 across three independent ccRCC patients from our cohort, rendered directly in FlowCV's density plot style.\n\nAcross Patient 1, Patient 2, and Patient 3, the raw peak detectors V13-A and V15-A show strong forty-five-degree diagonal spillover with correlations between zero point seven four and zero point eight three. Applying FlowCV's spectral unmixing consistently collapses that spillover into clean ninety-degree orthogonal CD45RO and CX3CR1 populations in every patient.\n\nWith clean unmixed channels ready, let's examine Batch Correction."
+      "Inside the Spectral Unmixing Studio, the interface is focused on two validated methods: FlowCV reference windows with median estimation, which we evaluated on all twelve ccRCC samples, and Honeychrome reference. All sixty-four Cytek Aurora detectors, single-stain controls, and autofluorescence extraction are configured in one reproducible module.",
+      "Before applying the unmixing matrix, the diagnostics panel validates the reference signatures across all sixty-four detectors, displaying the normalized reference spectra alongside the cosine similarity matrix. In this panel, zero channels require review and zero dye pairs are critically similar.",
+      "Here we show the before-and-after result for CD45RO versus CX3CR1 across three independent ccRCC patients. In the raw detectors V13-A and V15-A, all three patients show strong forty-five-degree spillover. After FlowCV unmixing, both markers resolve into clean orthogonal populations in every patient."
     ],
     "es": [
-      "Dentro del Spectral Unmixing Studio renovado de FlowCV, enfocamos la interfaz en dos métodos validados: FlowCV ventanas de referencia por mediana (el que evaluamos en las doce muestras reales de ccRCC) y Honeychrome de referencia.\n\nLos sesenta y cuatro detectores del Cytek Aurora, los controles single-stain y la extracción de autofluorescencia quedan guardados dentro de un solo módulo reproducible.",
-      "Antes de aplicar la matriz, el panel de diagnósticos Result valida las firmas de referencia en los sesenta y cuatro detectores, mostrando en paralelo el overlay de firmas normalizadas y la matriz de similitud coseno, sin canales por revisar ni pares críticamente similares.",
-      "Ahora veamos el antes y después real de CD45RO versus CX3CR1 en tres pacientes independientes de nuestra cohorte renal, con el estilo de gráficos de densidad de FlowCV.\n\nEn el Paciente 1, Paciente 2 y Paciente 3, los detectores crudos V13-A y V15-A presentan un fuerte spillover diagonal a cuarenta y cinco grados con correlaciones entre cero coma setenta y cuatro y cero coma ochenta y tres. Al aplicar el unmixing espectral de FlowCV, en los tres pacientes las poblaciones CD45RO y CX3CR1 se resuelven limpiamente en ejes ortogonales a noventa grados.\n\nCon las señales ya resueltas limpiamente, pasemos a la corrección de efecto batch."
-    ]
+      "En el Spectral Unmixing Studio enfocamos la interfaz en dos métodos validados: ventanas de referencia por mediana de FlowCV, evaluado en las doce muestras de ccRCC, y Honeychrome de referencia. Los sesenta y cuatro detectores del Cytek Aurora, los controles single-stain y la extracción de autofluorescencia se configuran en un solo módulo reproducible.",
+      "Antes de aplicar la matriz, el panel de diagnóstico valida las firmas de referencia en los sesenta y cuatro detectores, mostrando el overlay de espectros normalizados junto con la matriz de similitud coseno. En este panel hay cero canales por revisar y cero pares críticamente similares.",
+      "Aquí mostramos el antes y después de CD45RO frente a CX3CR1 en tres pacientes independientes de la cohorte renal. En los detectores crudos V13-A y V15-A, los tres pacientes muestran un fuerte spillover a cuarenta y cinco grados. Tras el unmixing de FlowCV, ambos marcadores se resuelven en poblaciones ortogonales limpias en todos los pacientes."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Spectral Unmixing Studio screen (Method)",
+          "point": "2 focused methods: FlowCV reference windows (median, evaluated here) + Honeychrome; 64 Aurora detectors + AF."
+        },
+        {
+          "show": "Result diagnostics: spectra overlay + similarity matrix",
+          "point": "Pre-unmixing QC across all 64 detectors: 0 outputs to review, 0 very similar pairs."
+        },
+        {
+          "show": "Before vs After (P1, P2, P3)",
+          "point": "45-degree raw spillover (V13-A vs V15-A) resolves into crisp orthogonal CD45RO vs CX3CR1 in all 3 patients.",
+          "bridge": "With clean unmixed channels ready, let's look at batch correction and parallel workflow branching."
+        }
+      ],
+      "es": [
+        {
+          "show": "Pantalla Spectral Unmixing Studio (Method)",
+          "point": "2 métodos enfocados: FlowCV reference windows (mediana, evaluado aquí) + Honeychrome; 64 detectores + AF."
+        },
+        {
+          "show": "Diagnósticos Result: overlay + matriz similitud",
+          "point": "QC en los 64 detectores antes de aplicar: 0 canales por revisar, 0 pares muy similares."
+        },
+        {
+          "show": "Antes vs Después (P1, P2, P3)",
+          "point": "Spillover crudo a 45° (V13-A vs V15-A) pasa a CD45RO vs CX3CR1 ortogonales en los 3 pacientes.",
+          "bridge": "With clean unmixed channels ready, let's look at batch correction and parallel workflow branching."
+        }
+      ]
+    }
   },
   "s-batch": {
     "summary": {
-      "en": "One FlowCV workflow grows linearly and branches across 6 batch, 8 embedding, and 4 clustering methods without duplicating files, replicating our 2025 fragmented SpectroFlo + FlowJo + OMIQ CD8 tumor analysis (12/12 populations, r = 0.999).",
-      "es": "Un solo workflow de FlowCV crece linealmente y se ramifica en 6 métodos de batch, 8 de embedding y 4 de clustering sin duplicar archivos, replicando nuestro pipeline fragmentado de 2025 en SpectroFlo + FlowJo + OMIQ (12/12 poblaciones CD8, r = 0,999)."
+      "en": "One workflow grows linearly and branches across 6 batch, 8 embedding, and 4 clustering methods without duplicating files, replicating our 2025 OMIQ CD8 analysis (12/12 populations, r = 0.999).",
+      "es": "Un solo workflow crece linealmente y se ramifica en 6 batch, 8 embedding y 4 clustering sin duplicar archivos, replicando nuestro análisis OMIQ 2025 (12/12 poblaciones CD8, r = 0,999)."
     },
     "en": [
-      "Next is Batch Correction and parallel workflow branching. Notice how FlowCV grows linearly from left to right while opening parallel branches inside one workflow, without ever duplicating your FCS files.\n\nFrom one shared scaled input, you can compare six real batch correction methods (MNN, CyCombine, Harmony, CytoNorm, gaussNorm, and fdaNorm), eight embedding algorithms (UMAP, t-SNE, TriMap, EmbedSOM, Isomap, PaCMAP, PHATE, and PCA), and four clustering methods (FlowSOM, SPADE, PhenoGraph, and PARC). Here we branched MNN, CyCombine, and Harmony side by side, each growing cleanly into UMAP and FlowSOM.",
-      "Now look directly at what happens when we run this entire CD8 tumor pipeline from raw FCS files from scratch inside FlowCV on the left, versus our original 2025 fragmented pipeline across SpectroFlo, FlowJo, and OMIQ on the right, using the exact same shared twelve-population legend.\n\nVisually and quantitatively, they are practically identical: FlowCV recovers all twelve out of twelve high-resolution tumor CD8 populations across all 36,894 cells and six tumors, with median marker-profile correlation r equals zero point nine nine nine, population abundance correlation r equals zero point nine nine nine (median difference of only zero point four percentage points), and six out of six patients agreeing in blood versus tumor direction.\n\nWith our pipeline replicated end to end, let's explore the full ccRCC T-cell biology."
+      "Next is batch correction and parallel method comparison. In FlowCV, a workflow grows linearly from left to right and branches in parallel from one shared scaled input, without duplicating FCS files.\n\nFrom the modules panel on the right, users can combine six batch correction methods, eight embedding algorithms, and four clustering methods. Here we branched MNN, CyCombine, and Harmony side by side, each continuing into UMAP and FlowSOM.",
+      "Here we compare both approaches directly on the tumor CD8 T cells. On the left, we started from raw FCS files and ran the complete pipeline inside FlowCV. On the right is our 2025 analysis using SpectroFlo, FlowJo, and OMIQ, plotted with the same twelve-population legend.\n\nBoth workflows recover all twelve populations across nearly thirty-seven thousand cells, with a correlation of zero point nine nine nine for both fourteen-marker profiles and population frequencies, a median difference of zero point four percentage points, and concordance in all six patients."
     ],
     "es": [
-      "El siguiente paso muestra cómo FlowCV crece linealmente de izquierda a derecha mientras abre ramas paralelas en el mismo workflow, sin duplicar jamás tus archivos FCS.\n\nDesde una sola entrada escalada puedes comparar seis métodos reales de corrección de batch (MNN, CyCombine, Harmony, CytoNorm, gaussNorm y fdaNorm), ocho métodos de embedding (UMAP, t-SNE, TriMap, EmbedSOM, Isomap, PaCMAP, PHATE y PCA) y cuatro métodos de clustering (FlowSOM, SPADE, PhenoGraph y PARC). Aquí probamos MNN, CyCombine y Harmony en paralelo, avanzando cada rama a UMAP y FlowSOM.",
-      "Y miremos el resultado directo: a la izquierda, las células CD8 tumorales hechas desde cero en un solo workflow de FlowCV partiendo de archivos FCS crudos; a la derecha, el mismo análisis hecho en 2025 de forma fragmentada en SpectroFlo, FlowJo y OMIQ, con exactamente la misma leyenda compartida de doce poblaciones.\n\nVisual y cuantitativamente es prácticamente lo mismo: recuperamos las doce de doce poblaciones CD8 tumorales en las 36.894 células y seis tumores, con correlación r igual cero coma nueve nueve nueve en perfiles de catorce marcadores y en abundancias (diferencia mediana de apenas cero coma cuatro puntos porcentuales), y seis de seis pacientes concordantes entre sangre y tumor.\n\nCon el pipeline replicado de principio a fin, exploremos ahora toda la biología T del estudio renal."
-    ]
+      "A continuación vemos corrección de batch y comparación paralela de métodos. En FlowCV, el workflow crece linealmente de izquierda a derecha y abre ramas paralelas desde una sola entrada escalada, sin duplicar archivos FCS.\n\nDesde el panel de módulos a la derecha se pueden combinar seis métodos de corrección de batch, ocho algoritmos de embedding y cuatro métodos de clustering. Aquí ramificamos MNN, CyCombine y Harmony en paralelo, avanzando cada uno hacia UMAP y FlowSOM.",
+      "Aquí comparamos ambos enfoques directamente sobre las células T CD8 tumorales. A la izquierda, partimos desde archivos FCS crudos y ejecutamos todo el pipeline en FlowCV. A la derecha está nuestro análisis de 2025 en SpectroFlo, FlowJo y OMIQ, con la misma leyenda de doce poblaciones.\n\nAmbos flujos recuperan las doce poblaciones en casi treinta y siete mil células, con correlación cero coma nueve nueve nueve tanto en perfiles de catorce marcadores como en frecuencias, diferencia mediana de cero coma cuatro puntos porcentuales y concordancia en los seis pacientes."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Linear + branching workflow canvas + Modules panel (right)",
+          "point": "1 shared scaled input (0 duplicates) -> 6 Batch, 8 Embedding, 4 Clustering options; MNN, CyCombine, Harmony branched into UMAP + FlowSOM."
+        },
+        {
+          "show": "Side-by-side UMAPs: FlowCV from scratch vs 2025 OMIQ",
+          "point": "Same 12-population legend (~37k CD8 cells): 12/12 populations, r = 0.999 (markers & frequencies), median diff 0.4 pp, 6/6 patients.",
+          "bridge": "Now that we know one workflow reproduces the full pipeline, let's examine the T-cell biology across the cohort."
+        }
+      ],
+      "es": [
+        {
+          "show": "Grafo lineal + ramas (izq) + panel Modules (der)",
+          "point": "1 entrada escalada (0 duplicados) -> 6 Batch, 8 Embedding, 4 Clustering; MNN, CyCombine y Harmony hacia UMAP + FlowSOM."
+        },
+        {
+          "show": "UMAPs lado a lado: FlowCV desde cero vs OMIQ 2025",
+          "point": "Misma leyenda de 12 poblaciones (~37k células): 12/12 recuperadas, r = 0.999 en marcadores y abundancias, Δ mediana 0.4 pp, 6/6 pacientes.",
+          "bridge": "Now that we know one workflow reproduces the full pipeline, let's examine the T-cell biology across the cohort."
+        }
+      ]
+    }
   },
   "s-rccsteps": {
     "summary": {
-      "en": "Jointly clustering all 138,000 ccRCC T cells across 17 markers resolves the main blood and tumor shift: expansion of resident exhausted CD8 T cells and drop in circulating CD8 effector cells.",
-      "es": "Al agrupar juntas las 138 mil células T renales con los 17 marcadores, el mayor cambio de sangre a tumor es la expansión de CD8 residentes agotadas y la caída de CD8 efectoras circulantes."
+      "en": "Jointly clustering all ~138,000 ccRCC T cells across 17 markers resolves the main blood-to-tumor shift: expansion of resident exhausted CD8 T cells and drop in circulating CD8 effector cells.",
+      "es": "Agrupar juntas las ~138 mil células T renales con 17 marcadores muestra el gran cambio sangre-tumor: expansión de CD8 residentes agotadas y caída de CD8 efectoras circulantes."
     },
     "en": [
-      "Turning to our full ccRCC cohort of 138,024 T cells across all seventeen markers, FlowCV links four complementary analytical views.\n\nFirst, we inspect the transformed marker distributions and positivity thresholds across blood and tumor: for example, CD69 rises sharply from five percent in blood to sixty-two percent in tumor.",
-      "Next, UMAP summarizes the global phenotypic structure while FlowSOM clusters cells jointly across all seventeen markers.",
-      "Biological annotation is grounded directly in the median marker expression heatmap.\n\nWithin CD8 T cells, we resolve naive and central-memory cells, CD8 effector, effector-memory, tissue-resident, and resident exhausted populations; within CD4 T cells, we resolve naive, cytotoxic, memory, resident, and regulatory T cells.",
-      "Placing paired blood and tumor medians beside each cluster makes the compartment shift unmistakable: resident exhausted CD8 T cells expand from under one percent in blood to nearly a third of tumor T cells, while circulating CD8 effector cells drop from thirty-two to five percent.\n\nNext, let's focus on the CD8 compartment and build a linked publication figure directly from these saved results."
+      "Moving to the full cohort of one hundred thirty-eight thousand T cells across all seventeen markers, FlowCV links four analytical views.\n\nFirst, we inspect transformed marker distributions and positivity thresholds across blood and tumor. For example, CD69 rises from five percent in blood to sixty-two percent in tumor.",
+      "Second, UMAP summarizes the global phenotypic structure while FlowSOM clusters cells jointly using all seventeen markers.",
+      "Third, biological annotation is derived directly from the median marker expression heatmap. Within CD8 T cells we identify naive and central-memory, CD8 effector, effector-memory, resident, and resident exhausted subsets; within CD4 T cells we resolve naive, cytotoxic, memory, resident, and regulatory T cells.",
+      "Finally, comparing paired blood and tumor medians beside each cluster quantifies the compartment shift: resident exhausted CD8 T cells expand from less than one percent in blood to nearly one third of tumor T cells, whereas circulating CD8 effector cells decrease from thirty-two to five percent."
     ],
     "es": [
-      "Volviendo a nuestra cohorte renal completa de 138.024 células T y diecisiete marcadores, FlowCV conecta cuatro vistas complementarias.\n\nPrimero inspeccionamos las distribuciones transformadas y umbrales por tejido: CD69 sube de cinco por ciento en sangre a sesenta y dos por ciento en tumor.",
-      "Segundo, UMAP resume la estructura fenotípica global mientras FlowSOM agrupa las células usando los diecisiete marcadores simultáneamente.",
-      "La anotación biológica se sustenta directamente en este heatmap de expresión mediana por marcador.\n\nEn CD8 distinguimos vírgenes y memoria central, CD8 efectoras, memoria efectora, residentes y residentes agotadas; en CD4 distinguimos vírgenes, citotóxicas, memoria, residentes y Treg.",
-      "Al mostrar las medianas pareadas de sangre y tumor junto a cada clúster, el cambio es evidente: las CD8 residentes agotadas pasan de menos de uno por ciento en sangre a casi un tercio de las T tumorales, mientras las CD8 efectoras circulantes bajan de treinta y dos a cinco por ciento.\n\nAhora enfoquémonos en CD8 para armar una figura multipanel directamente desde estos resultados."
-    ]
+      "Pasando a la cohorte completa de ciento treinta y ocho mil células T y diecisiete marcadores, FlowCV conecta cuatro vistas analíticas.\n\nPrimero inspeccionamos las distribuciones transformadas y umbrales entre sangre y tumor. Por ejemplo, CD69 aumenta de cinco por ciento en sangre a sesenta y dos por ciento en tumor.",
+      "Segundo, UMAP resume la estructura fenotípica global mientras FlowSOM agrupa las células en conjunto usando los diecisiete marcadores.",
+      "Tercero, la anotación biológica se define directamente desde el heatmap de expresión mediana. En CD8 identificamos vírgenes y memoria central, CD8 efectoras, memoria efectora, residentes y residentes agotadas; en CD4 distinguimos vírgenes, citotóxicas, memoria, residentes y células Treg.",
+      "Finalmente, comparar las medianas pareadas de sangre y tumor junto a cada clúster cuantifica el cambio: las CD8 residentes agotadas pasan de menos del uno por ciento en sangre a casi un tercio de las células T tumorales, mientras las CD8 efectoras circulantes bajan de treinta y dos a cinco por ciento."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Panel 1: Marker distributions (blood vs tumor)",
+          "point": "Full cohort (~138k T cells, 17 markers); e.g. CD69 shifts from 5% in blood to 62% in tumor."
+        },
+        {
+          "show": "Panel 2: Joint UMAP + FlowSOM clusters",
+          "point": "Global phenotypic map clustered jointly across all 17 markers."
+        },
+        {
+          "show": "Panel 3: Median expression heatmap",
+          "point": "Direct biological annotation of CD8 (including CD8 effector & resident exhausted) and CD4 (including Treg) subsets."
+        },
+        {
+          "show": "Panel 4: Paired blood vs tumor medians",
+          "point": "Resident exhausted CD8: <1% -> ~33% in tumor; circulating CD8 effector: 32% -> 5%.",
+          "bridge": "Next, let's focus on the CD8 compartment and build a linked publication figure directly from these outputs."
+        }
+      ],
+      "es": [
+        {
+          "show": "Panel 1: Distribuciones de marcadores",
+          "point": "Cohorte completa (~138k células T, 17 marcadores); ej. CD69 sube de 5% en sangre a 62% en tumor."
+        },
+        {
+          "show": "Panel 2: UMAP + FlowSOM conjunto",
+          "point": "Estructura global agrupada simultáneamente con los 17 marcadores."
+        },
+        {
+          "show": "Panel 3: Heatmap de medianas",
+          "point": "Anotación directa de subtipos CD8 (efectoras, residentes agotadas) y CD4 (Treg)."
+        },
+        {
+          "show": "Panel 4: Medianas pareadas sangre vs tumor",
+          "point": "CD8 residentes agotadas: <1% -> ~33% en tumor; CD8 efectoras circulantes: 32% -> 5%.",
+          "bridge": "Next, let's focus on the CD8 compartment and build a linked publication figure directly from these outputs."
+        }
+      ]
+    }
   },
   "s-figure": {
     "summary": {
-      "en": "Multi-panel CD8 figures are composed directly from saved FlowCV outputs; visual edits via the Figure assistant format 21+ plots at once without ever altering underlying data.",
-      "es": "Las figuras multipanel de CD8 se arman directamente desde resultados guardados; el Figure assistant edita más de 21 gráficos a la vez sin alterar jamás los datos subyacentes."
+      "en": "Three linked CD8 panels (A, B, C) are assembled directly from saved FlowCV outputs; the Figure assistant styles 21+ plots with diff review without modifying underlying data.",
+      "es": "Tres paneles enlazados de CD8 (A, B, C) se arman desde resultados guardados; el Figure assistant formatea 21+ gráficos con revisión previa sin tocar los datos."
     },
     "en": [
-      "Inside Figure Studio, we assemble all three linked CD8 panels on one publication page directly from saved FlowCV outputs (UMAP by patient and per-sample composition in A, median marker profiles in B, and the shared blood and tumor cell map together with pooled tissue composition in C), without exporting tables to external plotting software.",
-      "Now watch the Figure assistant in action: users describe visual styling edits in natural language, such as hiding axis ticks in panel C, switching panel B to Magma, relabeling colorbars, or formatting all twenty-one CD8 scatterplots in one request, inspecting every proposed change before applying it.",
-      "Crucially, styling never alters a single cell, median, or count: all twenty-one plots stay traceable to the saved analysis and export directly to PNG, SVG, or PDF.\n\nNow let's examine the CD8 differentiation trajectory in three dimensions."
+      "In Figure Studio, we assemble all three linked CD8 panels on one page directly from saved FlowCV outputs, without exporting tables to external software. Panel A shows the UMAP and sample composition by patient, Panel B shows median marker profiles across phenotypes, and Panel C combines the shared blood and tumor cell map with pooled tissue composition under one legend.",
+      "Here we demonstrate the Figure assistant. Users describe visual edits in plain language, such as hiding axis values in Panel C, switching Panel B to the Magma palette, simplifying colorbar labels, or formatting all twenty-one pairwise CD8 scatterplots in one request. Every proposed edit is reviewed in a current-versus-proposed table before being applied.",
+      "Importantly, visual formatting never alters any underlying cell, median, or count. All twenty-one plots remain linked to the saved analysis and export directly as PNG, SVG, or PDF."
     ],
     "es": [
-      "En Figure Studio armamos los tres paneles enlazados de CD8 directamente desde los resultados guardados (UMAP y composición por paciente en A, perfiles de expresión por marcador en B, y el mapa celular compartido de sangre y tumor junto con la composición tisular en C), sin exportar tablas a otro programa.",
-      "Veamos ahora el Figure assistant en acción: el usuario describe ajustes estéticos en lenguaje natural, como ocultar valores de ejes en C, cambiar B a Magma, rotular extremos o formatear veintiún gráficos en una sola orden, revisando cada cambio antes de aplicarlo.",
-      "Lo fundamental es que editar la apariencia nunca toca los datos subyacentes: los veintiún gráficos permanecen vinculados al análisis y se exportan directo en PNG, SVG o PDF.\n\nExploremos ahora la trayectoria de agotamiento CD8 en tres dimensiones."
-    ]
+      "En Figure Studio armamos los tres paneles vinculados de CD8 en una sola página directamente desde los resultados guardados, sin exportar tablas a otro programa. El panel A muestra el UMAP y la composición por paciente, el panel B los perfiles de expresión por marcador, y el panel C integra el mapa celular de sangre y tumor junto con la composición tisular bajo una sola leyenda.",
+      "Aquí mostramos el Figure assistant. El usuario describe cambios estéticos en lenguaje natural, como ocultar valores de ejes en el panel C, cambiar el panel B a la paleta Magma, simplificar la barra de color o formatear los veintiún gráficos de pares CD8 en una sola solicitud. Cada cambio propuesto se revisa en una tabla antes de aplicarse.",
+      "Lo esencial es que editar la apariencia nunca modifica células, medianas ni conteos. Los veintiún gráficos permanecen vinculados al análisis guardado y se exportan directamente en PNG, SVG o PDF."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "3-panel linked figure (A, B, C)",
+          "point": "A: by patient; B: marker heatmap; C: blood/tumor UMAPs + tissue bars with one shared legend. Zero external exports."
+        },
+        {
+          "show": "Scripted Figure assistant demo",
+          "point": "Natural-language batch styling (hide ticks in C, Magma + Min/Max in B, all 21 plots at once) with Current vs Proposed diff review."
+        },
+        {
+          "show": "Final 21-plot page + export formats",
+          "point": "Formatting never alters underlying data; exports directly to PNG, SVG, or PDF.",
+          "bridge": "Next, let's examine the CD8 differentiation trajectory in three dimensions."
+        }
+      ],
+      "es": [
+        {
+          "show": "Figura vinculada de 3 paneles (A, B, C)",
+          "point": "A: por paciente; B: heatmap marcadores; C: UMAPs sangre/tumor + barras con 1 leyenda compartida. Sin exportar tablas."
+        },
+        {
+          "show": "Demo Figure assistant",
+          "point": "Edición visual por texto (ejes en C, Magma y Min/Max en B, 21 gráficos a la vez) revisando tabla Actual vs Propuesto."
+        },
+        {
+          "show": "Página final de 21 gráficos + exportación",
+          "point": "Nunca altera los datos subyacentes; exporta directo a PNG, SVG o PDF.",
+          "bridge": "Next, let's examine the CD8 differentiation trajectory in three dimensions."
+        }
+      ]
+    }
   },
   "s-rccres": {
     "summary": {
-      "en": "A rotating 3D CD8 UMAP makes the inferred naive-to-exhausted differentiation trajectory intuitive to inspect without visual clutter.",
-      "es": "El UMAP 3D giratorio de células CD8 permite explicar con claridad la trayectoria inferida desde vírgenes hasta residentes agotadas sin recargar la pantalla."
+      "en": "A rotating 3D UMAP colored by Slingshot pseudotime traces CD8 differentiation from naive CCR7+ TCF-1+ cells to tumor-resident exhausted states.",
+      "es": "Un UMAP 3D giratorio coloreado por pseudotiempo de Slingshot traza la diferenciación CD8 desde vírgenes CCR7+ TCF-1+ hasta residentes agotadas en tumor."
     },
     "en": [
-      "Here we focus comfortably on the CD8 T-cell compartment on this rotating 3D UMAP, colored by Slingshot inferred pseudotime from early naive to late tumor-resident exhausted states.\n\nGiving the 3D embedding full stage makes the biological progression immediately clear: starting at CCR7 and TCF-1 positive naive and progenitor cells, advancing through PD-1 and CD69 activation and tissue residence, and culminating in the TIM-3, CD39, and Ki-67 positive exhausted proliferating state enriched in the renal tumor.\n\nFinally, let's bring all layers of this 3D landscape together in one interactive view."
+      "Focusing on the CD8 compartment, this rotating 3D UMAP displays Slingshot inferred pseudotime from early naive to late tumor-resident exhausted states.\n\nViewing the embedding in three dimensions clarifies the biological progression: starting from CCR7 and TCF-1 positive naive and progenitor cells, advancing through PD-1 and CD69 activation and tissue residence, and reaching the terminal TIM-3, CD39, and Ki-67 positive exhausted proliferating state enriched in the tumor."
     ],
     "es": [
-      "Aquí nos concentramos cómodamente en este UMAP 3D giratorio de células T CD8 coloreado por pseudotiempo inferido con Slingshot, desde estados vírgenes hasta residentes agotadas en tumor.\n\nDarle todo el protagonismo al 3D permite seguir con claridad la progresión: partiendo en células vírgenes y progenitoras CCR7⁺ TCF-1⁺, avanzando hacia activación y residencia tisular con PD-1 y CD69, hasta culminar en el estado tumoral agotado y proliferativo TIM-3⁺ CD39⁺ Ki-67⁺.\n\nPara cerrar el estudio renal, integremos todas estas capas en un explorador 3D interactivo."
-    ]
+      "Enfocándonos en el compartimento CD8, este UMAP 3D giratorio muestra el pseudotiempo inferido con Slingshot desde estados vírgenes tempranos hasta estados tumorales residentes agotados.\n\nObservar el embedding en tres dimensiones aclara la progresión biológica: comienza en células vírgenes y progenitoras CCR7+ TCF-1+, avanza hacia activación y residencia tisular con PD-1 y CD69, y culmina en el estado terminal agotado y proliferativo TIM-3+ CD39+ Ki-67+ enriquecido en el tumor."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Rotating 3D CD8 UMAP + marker trend strip (right)",
+          "point": "Slingshot pseudotime: naive/progenitor (CCR7+ TCF-1+) -> activation/residence (PD-1+ CD69+) -> tumor exhausted proliferating (TIM-3+ CD39+ Ki-67+).",
+          "bridge": "To close the renal cancer analysis, let's inspect all layers together in one interactive 3D map."
+        }
+      ],
+      "es": [
+        {
+          "show": "UMAP 3D giratorio + curva de marcadores (der)",
+          "point": "Pseudotiempo Slingshot: vírgenes/progenitoras (CCR7+ TCF-1+) -> residencia/activación (PD-1+ CD69+) -> agotadas proliferativas en tumor (TIM-3+ CD39+ Ki-67+).",
+          "bridge": "To close the renal cancer analysis, let's inspect all layers together in one interactive 3D map."
+        }
+      ]
+    }
   },
   "s-ctend": {
     "summary": {
-      "en": "One interactive in-browser 3D explorer links phenotype, tissue origin, pseudotime, and individual markers on all 68,936 annotated CD8 T cells.",
-      "es": "Un explorador 3D interactivo en el navegador vincula fenotipo, tejido, pseudotiempo y marcadores individuales sobre las mismas 68.936 células T CD8 anotadas."
+      "en": "One interactive browser 3D explorer links cell type, tissue origin, pseudotime trajectories, and individual markers across all 68,936 CD8 T cells.",
+      "es": "Un explorador 3D interactivo conecta fenotipo, tejido, trayectorias de pseudotiempo y marcadores individuales en las 68.936 células T CD8."
     },
     "en": [
-      "We close the ccRCC reanalysis with this interactive 3D explorer covering all 68,936 clustered CD8 T cells.\n\nRather than looking at static plots in isolation, we can switch seamlessly across annotated cell types (including effector and resident exhausted subsets), tissue origin comparing blood and tumor, inferred pseudotime with Slingshot trajectories overlaid, or any individual marker directly on the same cells.\n\nBefore showing how your lab can access FlowCV today, let me highlight six capabilities built into FlowCV that you will not find in any other commercial or open-source cytometry software."
+      "We close the ccRCC study with this interactive 3D explorer covering all sixty-eight thousand nine hundred clustered CD8 T cells.\n\nOn the same cells, we can switch directly between annotated cell types, tissue origin comparing blood and tumor, inferred pseudotime with Slingshot trajectories overlaid, or any individual marker in the panel."
     ],
     "es": [
-      "Cerramos el estudio renal con este explorador 3D interactivo sobre las 68.936 células T CD8 agrupadas.\n\nEn lugar de vistas estáticas aisladas, podemos alternar en vivo entre fenotipo anotado (incluyendo efectoras y residentes agotadas), tejido de origen comparando sangre y tumor, pseudotiempo inferido con las trayectorias de Slingshot superpuestas, o cualquier marcador individual sobre las mismas células.\n\nAntes de mostrar cómo acceder hoy a FlowCV, quiero resumir seis capacidades ya operativas en FlowCV que no existen en ningún otro software de citometría, ni comercial ni gratuito."
-    ]
+      "Cerramos el estudio renal con este explorador 3D interactivo sobre las sesenta y ocho mil novecientas células T CD8 agrupadas.\n\nSobre las mismas células podemos alternar directamente entre fenotipos anotados, tejido de origen comparando sangre y tumor, pseudotiempo con trayectorias de Slingshot superpuestas, o cualquier marcador individual del panel."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Live 3D explorer (click Cell type / Tissue / Pseudotime / Marker)",
+          "point": "All ~69k CD8 T cells linked across phenotype, blood vs tumor, Slingshot trajectories, and individual markers.",
+          "bridge": "Before showing how to access FlowCV, let me summarize six capabilities built into the platform."
+        }
+      ],
+      "es": [
+        {
+          "show": "Explorador 3D interactivo (probar Cell type / Tissue / Pseudotime / Marker)",
+          "point": "Las ~69k células CD8 enlazadas por fenotipo, sangre vs tumor, trayectorias Slingshot y cada marcador.",
+          "bridge": "Before showing how to access FlowCV, let me summarize six capabilities built into the platform."
+        }
+      ]
+    }
   },
   "s-unique": {
     "summary": {
-      "en": "Six production capabilities unique to FlowCV: native MCP server for AI agents, diff-reviewed NL/voice figure assistant, live synced dual-screen web studios, interactive 3D HTML + orbit MP4 + Prism .pzfx export, cryptographic stale-output blocking + portable .fcv bundles, and parallel multi-method benchmarking (2 unmixing, 6 batch, 8 embedding, 4 clustering, 6 trajectories) with FlowJo .wsp & Gating-by-Example.",
-      "es": "Seis capacidades exclusivas de FlowCV ya en producción: servidor MCP nativo para agentes IA, asistente de figuras por texto/voz con revisión previa sin tocar datos, estudios web sincronizados en doble pantalla, exportación 3D HTML interactivo + video MP4 + Prism .pzfx, bloqueo criptográfico de salidas obsoletas + paquetes portables .fcv, y comparación en paralelo (2 unmixing, 6 batch, 8 embedding, 4 clustering y 6 trayectorias 3D) con importación .wsp y Gating-by-Example."
+      "en": "Six live FlowCV capabilities: native MCP server, text/voice Figure Assistant with diff review, dual-screen web studios, interactive 3D HTML/MP4/Prism export, hash-verified lineage + .fcv bundles, and parallel multi-method engine.",
+      "es": "Seis capacidades operativas en FlowCV: servidor MCP nativo, asistente de figuras por texto/voz, estudios web en doble pantalla, exportación 3D HTML/MP4/Prism, linaje con bloqueo de salidas obsoletas + .fcv y motor paralelo multimétodo."
     },
     "en": [
-      "Beyond reproducing commercial benchmarks on real ccRCC data, FlowCV introduces six production capabilities not found in FlowJo, OMIQ, Cytobank, FCS Express, SpectroFlo, or existing free tools.\n\nFirst, AI and modern ergonomics: FlowCV is the first cytometry platform with a native Model Context Protocol (MCP) server exposing sixteen OAuth-scoped tools so ChatGPT, Claude, or lab agents can inspect datasets, QC reports, and draft workflows while enforcing human review. Second, our natural language and voice Figure Assistant batch-styles twenty or more linked plots at once through a Current-to-Proposed diff table without ever mutating underlying cells or statistics. Third, browser-native live dual-screen studios automatically detect an external monitor so you can keep the workflow graph on Screen 1 while gating, unmixing, or inspecting FlowSOM trees live on Screen 2.",
-      "Second, publication export, reproducibility, and open breadth: directly from Figure Studio, FlowCV exports self-contained interactive 3D HTML compositions that any reviewer can rotate with zero software install, alongside 3D orbit MP4 videos, editable PowerPoint slides, and native GraphPad Prism .pzfx files.\n\nUnder the hood, cryptographic DAG lineage blocks reuse of stale outputs whenever a cofactor, gate, or matrix changes, recomputes only affected branches, and packs data, workflow, and saved results into one portable .fcv bundle.\n\nFinally, users can benchmark two focused spectral unmixing routes, six batch-correction methods, eight embeddings, four clustering methods, and six 3D trajectory engines (Slingshot, PAGA, VIA, CytoTree, Wishbone, and Wanderlust) in parallel branches without duplicating FCS files, while importing FlowJo .wsp workspaces natively and propagating manual gates with Gating-by-Example.",
-      "None of the existing commercial or open cytometry suites brings these capabilities together, yet all six are already live in FlowCV today, completely free for academia and self-hostable via Docker.\n\nHere is how your laboratory can open FlowCV right now."
+      "Beyond replicating commercial workflows on real ccRCC data, FlowCV includes six capabilities that are already running in production.\n\nIn the top row, FlowCV provides a native Model Context Protocol server with sixteen OAuth-scoped tools so ChatGPT, Claude, or lab agents can inspect datasets and draft workflows under mandatory human review. Next is our natural-language and voice Figure Assistant for batch-styling twenty or more panels through a diff table. Third are live synced dual-screen web studios, keeping the workflow graph on Screen 1 while gating, unmixing, or inspecting SOM trees on Screen 2.",
+      "In the bottom row, Figure Studio exports self-contained interactive 3D HTML files for reviewers, orbit MP4 videos, editable PowerPoint slides, and native GraphPad Prism files.\n\nFor reproducibility, hash-verified lineage blocks reuse of outdated outputs whenever an upstream parameter changes, and packages data, workflow, and results into one portable .fcv file. Finally, the parallel engine compares two unmixing, six batch, eight embedding, four clustering, and six trajectory methods without duplicating FCS files, alongside native FlowJo workspace import.",
+      "No single commercial or open cytometry suite combines all six capabilities today. All six are live in FlowCV, free for academia and self-hostable via Docker."
     ],
     "es": [
-      "Más allá de igualar los referentes comerciales en datos reales de ccRCC, FlowCV incorpora seis capacidades ya en producción que no existen en FlowJo, OMIQ, Cytobank, FCS Express, SpectroFlo ni herramientas gratuitas.\n\nPrimero, IA y ergonomía moderna: FlowCV es la primera plataforma de citometría con servidor MCP nativo (dieciséis herramientas vía OAuth2) para conectar ChatGPT, Claude o agentes de laboratorio a datasets, QC y borradores de flujos, manteniendo siempre la revisión humana. Segundo, el Figure Assistant por texto y voz formatea en bloque más de veinte gráficos vinculados mediante una tabla de cambios revisable sin tocar nunca células ni estadísticas. Tercero, los estudios web en doble pantalla sincronizada detectan un monitor externo para dejar el flujo en la Pantalla 1 mientras haces gating, unmixing o revisas árboles SOM en vivo en la Pantalla 2.",
-      "En exportación, reproducibilidad y amplitud abierta: desde Figure Studio exportamos composiciones 3D en HTML interactivo autocontenido (que cualquier revisor puede rotar en su navegador sin instalar nada), videos orbitales 3D en MP4, diapositivas editables .pptx y tablas nativas de GraphPad Prism .pzfx.\n\nBajo el capó, el linaje criptográfico bloquea salidas obsoletas ante cualquier cambio de cofactor, gate o matriz, recalcula solo las ramas afectadas y empaqueta datos, flujo y resultados en un solo archivo portable .fcv.\n\nAdemás, permite comparar dos métodos enfocados de unmixing, seis de corrección de batch, ocho de embedding, cuatro de clustering y seis motores de trayectorias 3D (Slingshot, PAGA, VIA, CytoTree, Wishbone y Wanderlust) en ramas paralelas sin duplicar FCS, importando archivos .wsp de FlowJo y propagando gates con Gating-by-Example.",
-      "Ninguna suite comercial ni abierta reúne estas capacidades; las seis ya están funcionando hoy en FlowCV, gratis para la academia y desplegables localmente con Docker.\n\nAsí puede acceder hoy mismo su laboratorio."
-    ]
+      "Más allá de replicar flujos comerciales en datos reales de ccRCC, FlowCV incorpora seis capacidades ya operativas en producción.\n\nEn la fila superior, FlowCV ofrece un servidor MCP nativo con dieciséis herramientas vía OAuth2 para conectar ChatGPT, Claude o agentes de laboratorio bajo revisión humana obligatoria; el asistente de figuras por texto y voz para editar en bloque más de veinte paneles revisando cambios previos; y estudios web sincronizados en doble pantalla para mantener el flujo en una pantalla mientras se hace gating, unmixing o revisión SOM en la segunda.",
+      "En la fila inferior, Figure Studio exporta archivos HTML 3D interactivos para revisores, videos orbitales MP4, presentaciones editables y archivos nativos de GraphPad Prism.\n\nEn reproducibilidad, el linaje verificado por hash bloquea la reutilización de salidas obsoletas cuando cambia un parámetro previo y empaqueta datos, flujo y resultados en un archivo portable .fcv. Finalmente, el motor paralelo compara dos métodos de unmixing, seis de batch, ocho de embedding, cuatro de clustering y seis trayectorias sin duplicar FCS, con importación nativa de workspaces FlowJo.",
+      "Ninguna plataforma comercial o abierta reúne estas seis capacidades hoy. Las seis están funcionando en FlowCV, gratis para la academia y desplegables con Docker."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Top 3 cards (AI & Ergonomics)",
+          "point": "1) Native MCP server (16 tools, human review); 2) Text/voice Figure Assistant (20+ panels, diff table); 3) Synced dual-screen studios."
+        },
+        {
+          "show": "Bottom 3 cards (Export, Lineage, Parallel Engine)",
+          "point": "4) Interactive 3D HTML, MP4, .pptx, Prism .pzfx; 5) Hash lineage blocking stale outputs + .fcv bundle; 6) Parallel engine (2/6/8/4/6) + FlowJo .wsp."
+        },
+        {
+          "show": "Bottom comparison bar",
+          "point": "Not combined in FlowJo, OMIQ, Cytobank, FCS Express, SpectroFlo, Floreada, or R/CATALYST. Live today, $0 for academia.",
+          "bridge": "Here is how your laboratory can access FlowCV today."
+        }
+      ],
+      "es": [
+        {
+          "show": "3 tarjetas superiores (IA y ergonomía)",
+          "point": "1) Servidor MCP (16 herramientas, revisión humana); 2) Figure Assistant texto/voz (20+ paneles, diff); 3) Estudios sincronizados en doble pantalla."
+        },
+        {
+          "show": "3 tarjetas inferiores (Exportación, linaje, motor)",
+          "point": "4) 3D HTML interactivo, MP4, .pptx, Prism .pzfx; 5) Bloqueo de salidas obsoletas + paquete .fcv; 6) Motor paralelo (2/6/8/4/6) + .wsp FlowJo."
+        },
+        {
+          "show": "Barra inferior comparativa",
+          "point": "No disponibles juntas en FlowJo, OMIQ, Cytobank, FCS Express, SpectroFlo, Floreada ni R/CATALYST. Gratis academia.",
+          "bridge": "Here is how your laboratory can access FlowCV today."
+        }
+      ]
+    }
   },
   "s-access": {
     "summary": {
-      "en": "FlowCV is free on the web with an institutional academic email, self-hostable via Docker, and coming soon as an offline Windows 11 installer.",
-      "es": "FlowCV es gratuito en la web con correo académico, autohospedable con Docker y próximamente disponible como instalador offline para Windows 11."
+      "en": "FlowCV is free on the web for verified academic emails, self-hostable via Docker, and coming as an offline Windows 11 desktop installer.",
+      "es": "FlowCV es gratis en la web con correo académico verificado, autohospedable con Docker y próximamente disponible como instalador offline para Windows 11."
     },
     "en": [
-      "FlowCV adapts to different laboratory infrastructures.\n\nFirst, the web platform hosted by Fundación Ciencia & Vida is open and free for academia: scan this QR code or visit apps.cienciavida.org/flowcv, sign in with your institutional email, and start analyzing FCS files immediately, with over one hundred thirty Chilean institutions and three thousand institutions worldwide already enabled.",
-      "Second, laboratories or cytometry cores that require local data governance can deploy FlowCV on their own servers using Docker.",
-      "Third, we are developing a standalone Windows 11 desktop installer bundling Python, R, and the local database for completely offline work.\n\nLet me summarize the main takeaways and our next priorities."
+      "FlowCV can be deployed according to each laboratory's needs.\n\nFirst, the web platform hosted by Fundación Ciencia & Vida is open and free for academia. Scanning this QR code or opening apps.cienciavida.org/flowcv with a verified institutional email grants a free Analyst account, with one hundred thirty-seven Chilean institutions and over three thousand institutions across twenty-one countries already enabled.",
+      "Second, laboratories or cytometry core facilities that require local data governance can deploy FlowCV on their own servers using Docker.",
+      "Third, we are developing a standalone Windows 11 desktop installer that bundles Python, R, and the local database for completely offline analysis."
     ],
     "es": [
-      "FlowCV se adapta a distintas necesidades de infraestructura.\n\nPrimero, la plataforma web alojada en Fundación Ciencia & Vida es gratuita para la academia: con este enlace o código QR y un correo institucional verificado obtienen una cuenta de analista gratuita, con más de ciento treinta instituciones chilenas y tres mil en veintiún países ya habilitadas.",
-      "Segundo, laboratorios o unidades de citometría que necesiten control local total sobre sus datos pueden desplegar FlowCV en su propio servidor con Docker.",
-      "Tercero, estamos desarrollando un instalador independiente para Windows 11 que incluye Python, R y la base de datos para trabajar sin conexión.\n\nResumamos las conclusiones y próximos pasos."
-    ]
+      "FlowCV se adapta a distintas necesidades de infraestructura.\n\nPrimero, la plataforma web alojada en Fundación Ciencia & Vida es gratuita para la academia. Con este código QR o en apps.cienciavida.org/flowcv, un correo institucional verificado entrega una cuenta gratuita de analista, con ciento treinta y siete instituciones chilenas y más de tres mil en veintiún países ya habilitadas.",
+      "Segundo, los laboratorios o unidades de citometría que requieran control local total pueden desplegar FlowCV en sus propios servidores mediante Docker.",
+      "Tercero, estamos desarrollando un instalador independiente para Windows 11 que incluye Python, R y la base de datos para trabajar sin conexión."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Main web access card + QR code",
+          "point": "apps.cienciavida.org/flowcv -> institutional email = free Analyst account (137 Chilean institutions, 3,024 in 21 countries)."
+        },
+        {
+          "show": "Top-right card: Self-hosted Docker",
+          "point": "Deploy on your lab or core server; full local data governance."
+        },
+        {
+          "show": "Bottom-right card: Windows 11 installer",
+          "point": "In development: Python, R, and database bundled for fully offline use.",
+          "bridge": "Let me close with our main conclusions and next steps."
+        }
+      ],
+      "es": [
+        {
+          "show": "Tarjeta principal acceso web + QR",
+          "point": "apps.cienciavida.org/flowcv -> correo institucional = cuenta gratuita (137 en Chile, 3.024 en 21 países)."
+        },
+        {
+          "show": "Tarjeta superior derecha: Docker",
+          "point": "Despliegue en servidor propio del laboratorio o core; datos quedan en la institución."
+        },
+        {
+          "show": "Tarjeta inferior derecha: Windows 11",
+          "point": "En desarrollo: Python, R y base de datos incluidos para trabajar 100% offline.",
+          "bridge": "Let me close with our main conclusions and next steps."
+        }
+      ]
+    }
   },
   "s-concl": {
     "summary": {
-      "en": "FlowCV connects data, analytical decisions, and biological interpretation in one open workflow. Next: training courses, immunology community input, and new scientist-driven features.",
-      "es": "FlowCV conecta datos, decisiones analíticas e interpretación biológica en un solo flujo abierto; próximos pasos: cursos de formación, aportes de la comunidad inmunológica y nuevas funciones para el quehacer científico."
+      "en": "FlowCV connects data, analytical decisions, and results in one open platform; next steps focus on training courses, immunology community feedback, and scientist-driven features.",
+      "es": "FlowCV conecta datos, decisiones analíticas y resultados en una plataforma abierta; próximos pasos: cursos, aportes de la comunidad inmunológica y funciones centradas en científicos."
     },
     "en": [
-      "To summarize, FlowCV addresses the analytical bottleneck of high-dimensional flow cytometry through four contributions: integrated methods from spectral unmixing and batch correction to clustering and figures; recorded parameters with dependency tracking that blocks stale outputs; shared analytical context across datasets and exports; and free institutional access for research and teaching without requiring coding.",
-      "Looking ahead, our next steps focus on three community-driven pillars: creating hands-on training courses to teach FlowCV workflows across research and teaching labs, gathering direct input from the immunology community to guide methods and usability, and building new analytical features tailored to the daily work of scientists.\n\nFinally, I would like to acknowledge the people and institutions behind this work."
+      "To conclude, FlowCV addresses the analytical bottleneck of high-dimensional flow cytometry through four contributions: integrated methods from spectral unmixing to publication figures in one graphical workflow; recorded analytical decisions with dependency tracking that prevents reuse of stale outputs; shared analytical context across datasets, workflows, and exports; and free institutional access for research and teaching.",
+      "Our next steps center on three priorities: organizing hands-on training courses for research and teaching laboratories, incorporating direct feedback from the immunology community to guide methods and usability, and developing new analytical features shaped by scientists' daily workflows."
     ],
     "es": [
-      "En resumen, FlowCV responde al cuello de botella analítico de la citometría de alta dimensión mediante cuatro aportes: métodos integrados desde unmixing y corrección de batch hasta clustering y figuras; registro de parámetros con control de dependencias que bloquea salidas obsoletas; contexto analítico compartido en workspaces y exportaciones; y acceso académico gratuito para investigación y docencia sin necesidad de programar.",
-      "Nuestros próximos pasos se enfocan en tres ejes: generar cursos prácticos para enseñar el uso de FlowCV en investigación y docencia, recibir aportes directos de la comunidad de inmunólogos para priorizar métodos y paneles, e incorporar nuevas funciones pensadas específicamente para el quehacer diario de un científico.\n\nFinalmente, quiero agradecer al equipo e instituciones que hicieron posible este trabajo."
-    ]
+      "Para concluir, FlowCV responde al cuello de botella analítico de la citometría de alta dimensión mediante cuatro aportes: métodos integrados desde unmixing hasta figuras en un flujo gráfico; registro de decisiones con control de dependencias que bloquea salidas obsoletas; contexto analítico compartido en datasets, workflows y exportaciones; y acceso institucional gratuito para investigación y docencia.",
+      "Nuestros próximos pasos se enfocan en tres prioridades: organizar cursos prácticos para laboratorios de investigación y docencia, incorporar comentarios directos de la comunidad inmunológica para guiar métodos y usabilidad, y desarrollar nuevas funciones construidas a partir del trabajo diario de los científicos."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "4 conclusion cards",
+          "point": "1) Integrated graphical workflow; 2) Recorded parameters + stale-output protection; 3) Shared analytical context; 4) Free access for research & teaching."
+        },
+        {
+          "show": "Next steps row",
+          "point": "1) Training courses; 2) Immunology community input; 3) New scientist-driven features.",
+          "bridge": "Finally, I would like to acknowledge the people and institutions behind this work."
+        }
+      ],
+      "es": [
+        {
+          "show": "4 tarjetas de conclusiones",
+          "point": "1) Métodos integrados; 2) Decisiones registradas + bloqueo obsoleto; 3) Contexto compartido; 4) Acceso gratuito investigación y docencia."
+        },
+        {
+          "show": "Fila próximos pasos",
+          "point": "1) Cursos prácticos; 2) Feedback de la comunidad inmunológica; 3) Nuevas funciones para el trabajo diario científico.",
+          "bridge": "Finally, I would like to acknowledge the people and institutions behind this work."
+        }
+      ]
+    }
   },
   "s-ack": {
     "summary": {
-      "en": "Acknowledgements: patients, team, institutions, and funding.",
-      "es": "Agradecimientos: pacientes, equipo, instituciones y financiamiento."
+      "en": "Acknowledgements: patients of Hospital Barros Luco Trudeau, Immunoncology Lab team, Universidad de Chile, Centro Ciencia & Vida / USS, and ANID funding.",
+      "es": "Agradecimientos: pacientes del Hospital Barros Luco Trudeau, equipo del Laboratorio de Inmunooncología, Universidad de Chile, Centro Ciencia & Vida / USS y financiamiento ANID."
     },
     "en": [
-      "First, I want to thank the patients of Hospital Barros Luco Trudeau who generously donated their blood and tumor samples to science.\n\nI thank our team at the Immunoncology Laboratory at Centro Ciencia & Vida and Universidad San Sebastián (especially Catalina Bustamante for the ccRCC study and Alvaro Lladser for leading the group), as well as our collaborators at Universidad de Chile for access to the Cytek Aurora, and ANID Basal, FONDECYT, and FONDEQUIP for funding.\n\nThank you very much for your attention, and I am happy to take questions."
+      "First, I would like to thank the patients of Hospital Barros Luco Trudeau who donated their blood and tumor samples to science.\n\nI thank our team at the Immunoncology Laboratory at Centro Ciencia & Vida and Universidad San Sebastián, especially Catalina Bustamante for the ccRCC study and Alvaro Lladser for leading the group, as well as our collaborators at Universidad de Chile for access to the Cytek Aurora, and ANID Basal, FONDECYT, and FONDEQUIP for research funding.\n\nThank you very much for your attention. I am happy to take any questions."
     ],
     "es": [
-      "Primero, agradezco profundamente a las y los pacientes del Hospital Barros Luco Trudeau que donaron sus muestras de sangre y tumor a la ciencia.\n\nAgradezco a nuestro equipo del Laboratorio de Inmunooncología del Centro Ciencia & Vida y la Universidad San Sebastián (especialmente a Catalina Bustamante por el estudio renal y a Álvaro Lladser por liderar el grupo), al Laboratorio de Inmunología de la Universidad de Chile por el acceso al Cytek Aurora, y a ANID Basal, FONDECYT y FONDEQUIP por el financiamiento.\n\nMuchas gracias. Con gusto respondo sus preguntas."
-    ]
+      "Primero, agradezco a las y los pacientes del Hospital Barros Luco Trudeau que donaron sus muestras de sangre y tumor a la ciencia.\n\nAgradezco a nuestro equipo del Laboratorio de Inmunooncología en Centro Ciencia & Vida y la Universidad San Sebastián, especialmente a Catalina Bustamante por el estudio renal y a Álvaro Lladser por dirigir el grupo, a nuestros colaboradores de la Universidad de Chile por el acceso al Cytek Aurora, y a ANID Basal, FONDECYT y FONDEQUIP por el financiamiento.\n\nMuchas gracias por su atención. Con gusto respondo sus preguntas."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "Patients, team portraits, institutions & ANID funding",
+          "point": "Thank Hospital Barros Luco patients, Catalina Bustamante, Alvaro Lladser & lab team, U. de Chile (Cytek Aurora), Centro Ciencia & Vida / USS, ANID.",
+          "bridge": "Thank you very much for your attention. I am happy to take any questions."
+        }
+      ],
+      "es": [
+        {
+          "show": "Pacientes, retratos del equipo, logos y financiamiento ANID",
+          "point": "Agradecer pacientes Hospital Barros Luco, Catalina Bustamante, Álvaro Lladser y equipo, U. de Chile (Aurora), FCV/USS, ANID.",
+          "bridge": "Thank you very much for your attention. I am happy to take any questions."
+        }
+      ]
+    }
   }
 };
