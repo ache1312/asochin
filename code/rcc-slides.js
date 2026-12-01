@@ -248,7 +248,7 @@
 
     // Top KPI cards
     const kpis = [
-      { big: "6 / 6", tx: 108, sub: "patients concordant", note: "CD8 exh ↑ · CD8 TEMRA ↓ · Treg ↑", bg: "#ecfdf3", bd: "#4ade80", fg: "#166534" },
+      { big: "6 / 6", tx: 108, sub: "patients concordant", note: "CD8 exh ↑ · CD8 effector ↓ · Treg ↑", bg: "#ecfdf3", bd: "#4ade80", fg: "#166534" },
       { big: `r = ${D.omiq.cd8Median.toFixed(2)}`, tx: 136, sub: "median CD8 correlation", note: "17 clusters · up to r = 0.99", bg: "#eef2ff", bd: "#818cf8", fg: "#3730a3" },
       { big: `r = ${D.omiq.cd4Median.toFixed(2)}`, tx: 136, sub: "median CD4 correlation", note: "16 clusters · up to r = 1.00", bg: "#fdf2f8", bd: "#f472b6", fg: "#9d174d" },
     ];

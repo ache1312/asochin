@@ -34,22 +34,18 @@ window.DECK_NOTES = {
   },
   "s-dims": {
     "summary": {
-      "en": "Classic 2D memory gates group distinct functional states under one label—97% of exhausted CD8 T cells sit inside effector memory—calling for multidimensional analysis.",
-      "es": "Las compuertas clásicas de memoria agrupan estados funcionales distintos bajo una misma etiqueta: el 97 % de las CD8 agotadas cae en memoria efectora, exigiendo análisis multidimensional."
+      "en": "Even 17 markers generate 136 pairwise 2D plots (overflowing a screen), and 50 markers jump to 1,225—making manual 2D inspection blind to anything outside our starting hypothesis.",
+      "es": "Solo 17 marcadores ya generan 136 gráficos 2D (que desbordan la pantalla) y 50 marcadores escalan a 1.225: mucha información, pero muy poca capacidad de ver más allá de nuestra pregunta biológica inicial."
     },
     "en": [
-      "First: phenotypic complexity.\n\nHere are T cells from one renal tumor sample viewed across just seven of our seventeen markers, which already generate twenty-one possible pairwise 2D plots.",
-      "A standard memory gating strategy uses only two of those twenty-one plots: CD4 versus CD8 to isolate CD8 T cells, and CCR7 versus CD45RO to define canonical naive and memory subsets.",
-      "Yet when we look at additional exhaustion markers—PD-1, TIM-3, and CD39—about twenty-one percent of the CD8 T cells are triple-positive, and ninety-seven percent of them sit inside the effector-memory gate.\n\nClassic gates aren't wrong, but they only reveal what you already chose to plot.",
-      "And when panels reach fifty markers, the number of possible 2D plots jumps to one thousand two hundred twenty-five.",
-      "To resolve complex cellular states reliably, we need explicit criteria combined with multidimensional analysis. Now let's look at the second challenge: scale and data reuse."
+      "First: phenotypic complexity.\n\nHere are all seventeen markers from just one unmixed renal tumor sample plotted pairwise—one hundred thirty-six 2D plots that literally overflow the screen. Even on a modest spectral panel, inspecting every pair by eye is already impossible, so manual gating typically inspects only three to six pairs.",
+      "And as panels have grown from one or two markers in the 1970s, to seventeen markers and one hundred thirty-six plots, all the way to fifty markers today, the number of possible 2D plots jumps quadratically—n times n minus one over two—to one thousand two hundred twenty-five views per sample. Our entire seventeen-marker panel is only eleven percent of that wall.",
+      "The consequence is clear: we collect massive single-cell information, yet sequential 2D plots leave us with very little capacity to see beyond our initial biological question. To explore the full panel objectively, we need multidimensional analysis. Now let's look at the second challenge: scale and data reuse."
     ],
     "es": [
-      "Primero: la complejidad fenotípica.\n\nAquí tenemos células T de un tumor renal vistas con solo siete de los diecisiete marcadores del panel, que ya generan veintiún gráficos 2D posibles.",
-      "Una estrategia estándar de memoria usa solo dos de esos veintiún gráficos: CD4 frente a CD8 para aislar CD8, y CCR7 frente a CD45RO para definir las poblaciones clásicas de memoria.",
-      "Sin embargo, al mirar los marcadores de agotamiento PD-1, TIM-3 y CD39, cerca del veintiuno por ciento de las CD8 son triple positivas, y el noventa y siete por ciento cae dentro de la compuerta de memoria efectora.\n\nLas compuertas clásicas no están mal, pero solo muestran lo que uno eligió mirar.",
-      "Y con paneles de cincuenta marcadores, las combinaciones posibles suben a mil doscientos veinticinco gráficos 2D.",
-      "Por eso necesitamos criterios explícitos combinados con análisis multidimensional. Veamos ahora el segundo desafío: el volumen de datos y su reutilización."
+      "Primero: la complejidad fenotípica.\n\nAquí graficamos de a pares los diecisiete marcadores de una sola muestra de tumor renal: son ciento treinta y seis gráficos 2D que literalmente desbordan la pantalla. Incluso en un panel moderado ya es imposible revisar cada combinación a ojo, y el gating manual suele mirar apenas tres a seis pares.",
+      "Y a medida que los paneles pasaron de uno o dos marcadores en los años setenta, a diecisiete marcadores con ciento treinta y seis gráficos, hasta cincuenta marcadores hoy, las combinaciones 2D explotan cuadráticamente —n por n menos uno dividido en dos— llegando a mil doscientos veinticinco gráficos por muestra. Todo nuestro panel de diecisiete marcadores representa apenas el once por ciento de esa matriz.",
+      "El mensaje es directo: generamos muchísima información, pero con gráficos 2D secuenciales tenemos muy poca capacidad de ver más allá de nuestra pregunta biológica inicial. Necesitamos análisis multidimensional. Pasemos ahora al segundo desafío: volumen de datos y reutilización."
     ]
   },
   "s-gold": {
@@ -90,18 +86,18 @@ window.DECK_NOTES = {
   },
   "s-rcc": {
     "summary": {
-      "en": "Our test case is 6 untreated ccRCC patients with paired blood and tumor (12 samples, 138k T cells, 17 markers), originally analyzed with SpectroFlo, FlowJo, and OMIQ.",
-      "es": "Nuestro caso de prueba son 6 pacientes con ccRCC sin tratamiento con sangre y tumor pareados (12 muestras, 138 mil células T, 17 marcadores), analizados originalmente en SpectroFlo, FlowJo y OMIQ."
+      "en": "Our test case is 6 ccRCC patients with paired blood and tumor (12 samples, 138k T cells, 17 markers), originally analyzed with SpectroFlo, FlowJo, and OMIQ.",
+      "es": "Nuestro caso de prueba son 6 pacientes con ccRCC con sangre y tumor pareados (12 muestras, 138 mil células T, 17 marcadores), analizados originalmente en SpectroFlo, FlowJo y OMIQ."
     },
     "en": [
-      "We revisited a spectral cytometry cohort from our laboratory studying T-cell heterogeneity in clear cell renal cell carcinoma.\n\nSix untreated patients each contributed paired peripheral blood and tumor samples at surgery—twelve samples and 138,024 T cells in total, keeping each patient as the biological unit.",
+      "We revisited a spectral cytometry cohort from our laboratory studying T-cell heterogeneity in clear cell renal cell carcinoma.\n\nSix patients each contributed paired peripheral blood and tumor samples at surgery—twelve samples and 138,024 T cells in total, keeping each patient as the biological unit.",
       "Our seventeen-marker panel covers T-cell lineage, memory, tissue residence, exhaustion, regulation, cytotoxicity, and proliferation across T-cell subsets.",
-      "In the original 2025 analysis led by Catalina Bustamante, samples were acquired on a Cytek Aurora and analyzed across SpectroFlo, FlowJo, and OMIQ, resolving twenty-three T-cell clusters.\n\nNow let's open this cohort inside FlowCV."
+      "In the original 2025 analysis led by Catalina Bustamante, fresh surgical samples from Hospital Barros Luco Trudeau were processed, acquired on a Cytek Aurora, and analyzed across SpectroFlo, FlowJo, and OMIQ.\n\nNow let's open this cohort inside FlowCV."
     ],
     "es": [
-      "Reanalizamos una cohorte de citometría espectral de nuestro laboratorio sobre heterogeneidad de células T en carcinoma renal de células claras.\n\nSeis pacientes sin tratamiento aportaron sangre periférica y tumor pareados en cirugía: doce muestras y 138.024 células T, manteniendo al paciente como unidad biológica.",
+      "Reanalizamos una cohorte de citometría espectral de nuestro laboratorio sobre heterogeneidad de células T en carcinoma renal de células claras.\n\nSeis pacientes aportaron sangre periférica y tumor pareados en cirugía: doce muestras y 138.024 células T, manteniendo al paciente como unidad biológica.",
       "El panel de diecisiete marcadores cubre linaje, memoria, residencia tisular, agotamiento, regulación, citotoxicidad y proliferación en distintos subtipos T.",
-      "En el análisis original de 2025 realizado por Catalina Bustamante, las muestras se adquirieron en un Cytek Aurora y se analizaron en SpectroFlo, FlowJo y OMIQ, identificando veintitrés clústeres.\n\nAbramos ahora esta cohorte directamente en FlowCV."
+      "En el análisis original de 2025 liderado por Catalina Bustamante, las muestras del Hospital Barros Luco Trudeau fueron procesadas, medidas en un Cytek Aurora y analizadas en SpectroFlo, FlowJo y OMIQ.\n\nAbramos ahora esta cohorte directamente en FlowCV."
     ]
   },
   "s-workflow": {
@@ -145,73 +141,47 @@ window.DECK_NOTES = {
     },
     "en": [
       "Next is Batch Correction. FlowCV integrates eight methods—MNN, MNN robust, fastMNN, CyCombine, Harmony, CytoNorm, gaussNorm, and fdaNorm—and lets us test alternatives in parallel branches without duplicating the dataset.\n\nHere we tested three methods side by side: MNN, CyCombine, and Harmony, each connected to its own UMAP and FlowSOM.",
-      "Here is the MNN batch-correction result across all six paired ccRCC patients: inter-patient technical drift is removed while preserving the biological blood-to-tumor shifts in six out of six patients—resident exhausted CD8 T cells expand from a median of three percent in blood to forty-five percent in tumor, circulating CD8 TEMRA cells drop from seventy-two to nine percent, and CD4 Tregs rise from eight to twenty-six percent.",
-      "Comparing FlowCV directly against Catalina's original OMIQ analysis confirms strong quantitative concordance: directional agreement in six out of six patients, and median cluster marker-profile correlations of r equals zero point nine one across all seventeen matched CD8 clusters and zero point nine five across all sixteen matched CD4 clusters.\n\nNow, what happens if we tune a parameter inside a workflow like this?"
+      "Here is the MNN batch-correction result across all six paired ccRCC patients: inter-patient technical drift is removed while preserving the biological blood-to-tumor shifts in six out of six patients—resident exhausted CD8 T cells expand from a median of three percent in blood to forty-five percent in tumor, circulating CD8 effector cells drop from seventy-two to nine percent, and CD4 Tregs rise from eight to twenty-six percent.",
+      "Comparing FlowCV directly against Catalina's original OMIQ analysis confirms strong quantitative concordance: directional agreement in six out of six patients, and median cluster marker-profile correlations of r equals zero point nine one across all seventeen matched CD8 clusters and zero point nine five across all sixteen matched CD4 clusters.\n\nWith unmixing and batch correction validated, let's explore the full ccRCC T-cell biology."
     ],
     "es": [
       "El siguiente paso crítico es la corrección de efecto batch. FlowCV integra ocho métodos —MNN, MNN robust, fastMNN, CyCombine, Harmony, CytoNorm, gaussNorm y fdaNorm— y permite probar alternativas en ramas paralelas sin duplicar el dataset.\n\nAquí probamos tres en paralelo: MNN, CyCombine y Harmony, cada uno con su propio UMAP y FlowSOM.",
-      "Aquí vemos el resultado obtenido con MNN en los seis pacientes pareados: se alinea el desplazamiento técnico entre pacientes preservando los cambios biológicos sangre–tumor en seis de seis pacientes. Las CD8 residentes agotadas suben de una mediana de tres a cuarenta y cinco por ciento, las CD8 TEMRA caen de setenta y dos a nueve por ciento, y las Treg suben de ocho a veintiséis por ciento.",
-      "Al comparar FlowCV directamente contra el análisis original de Cata en OMIQ, la dirección coincide en seis de seis pacientes y la correlación mediana de perfiles de marcadores alcanza r igual cero coma noventa y uno en los diecisiete clústeres CD8 y cero coma noventa y cinco en los dieciséis clústeres CD4.\n\nAntes de ver la biología renal en detalle, veamos qué ocurre cuando cambiamos un parámetro dentro del flujo."
-    ]
-  },
-  "s-deps": {
-    "summary": {
-      "en": "When a parameter changes, FlowCV recomputes only dependent steps, blocks outdated outputs, and produces results identical to a full rerun.",
-      "es": "Cuando cambia un parámetro, FlowCV recalcula solo los pasos dependientes, bloquea resultados obsoletos y entrega un resultado idéntico al de correr todo desde cero."
-    },
-    "en": [
-      "Keeping every module linked also guarantees consistency whenever an analytical parameter changes.\n\nHere we demonstrate FlowCV's dependency engine on a compact six-thousand-lymphocyte workflow.",
-      "Suppose we open Clustering Studio and change a single parameter in FlowSOM, increasing the number of metaclusters from six to eight.",
-      "When we run that module, FlowCV inspects the dependency graph: because UMAP does not depend on FlowSOM, UMAP is kept untouched, only FlowSOM recomputes, and downstream Review, Figure, and Export nodes wait until the updated clusters finish.",
-      "FlowSOM completes in five seconds. More importantly, when we tested an upstream scaling cofactor change from one hundred fifty to five, one-third of cells changed clusters, FlowCV refused to reuse outdated results, and partial recomputation produced the exact same labels and exported CSV as recomputing the entire workflow.\n\nWith the analytical pipeline verified from unmixing to dependency tracking, let's explore the ccRCC T-cell biology."
-    ],
-    "es": [
-      "Conectar cada módulo también garantiza consistencia cada vez que ajustamos un parámetro.\n\nAquí mostramos el motor de dependencias de FlowCV en un flujo compacto de seis mil linfocitos.",
-      "Supongamos que abrimos Clustering Studio y cambiamos un solo parámetro en FlowSOM, aumentando los metaclústeres de seis a ocho.",
-      "Al ejecutar el módulo, FlowCV revisa el grafo de dependencias: deja UMAP intacto, ejecuta únicamente FlowSOM y deja en espera la revisión, la figura y las exportaciones hasta tener los nuevos clústeres.",
-      "FlowSOM termina en cinco segundos. Más importante que la velocidad es la integridad: al probar un cambio de cofactor de escalado de ciento cincuenta a cinco, un tercio de las células cambió de grupo, FlowCV bloqueó la reutilización de salidas obsoletas y el recálculo parcial dio exactamente las mismas etiquetas y CSV que correr todo de nuevo.\n\nCon el flujo técnico validado, sumerjámonos sin interrupciones en los resultados biológicos del estudio renal."
+      "Aquí vemos el resultado obtenido con MNN en los seis pacientes pareados: se alinea el desplazamiento técnico entre pacientes preservando los cambios biológicos sangre–tumor en seis de seis pacientes. Las CD8 residentes agotadas suben de una mediana de tres a cuarenta y cinco por ciento, las CD8 efectoras caen de setenta y dos a nueve por ciento, y las Treg suben de ocho a veintiséis por ciento.",
+      "Al comparar FlowCV directamente contra el análisis original de Cata en OMIQ, la dirección coincide en seis de seis pacientes y la correlación mediana de perfiles de marcadores alcanza r igual cero coma noventa y uno en los diecisiete clústeres CD8 y cero coma noventa y cinco en los dieciséis clústeres CD4.\n\nCon el unmixing y la corrección de batch validados, exploremos los resultados biológicos del estudio renal."
     ]
   },
   "s-rccsteps": {
     "summary": {
-      "en": "Jointly clustering all 138,000 ccRCC T cells across 17 markers resolves the main blood-to-tumor shift: expansion of resident exhausted CD8 T cells and drop in circulating CD8 TEMRA.",
-      "es": "Al agrupar juntas las 138 mil células T renales con los 17 marcadores, el mayor cambio de sangre a tumor es la expansión de CD8 residentes agotadas y la caída de CD8 TEMRA circulantes."
+      "en": "Jointly clustering all 138,000 ccRCC T cells across 17 markers resolves the main blood-to-tumor shift: expansion of resident exhausted CD8 T cells and drop in circulating CD8 effector cells.",
+      "es": "Al agrupar juntas las 138 mil células T renales con los 17 marcadores, el mayor cambio de sangre a tumor es la expansión de CD8 residentes agotadas y la caída de CD8 efectoras circulantes."
     },
     "en": [
       "Turning to our full ccRCC cohort of 138,024 T cells across all seventeen markers, FlowCV links four complementary analytical views.\n\nFirst, we inspect the transformed marker distributions and positivity thresholds across blood and tumor—for example, CD69 rises sharply from five percent in blood to sixty-two percent in tumor.",
       "Next, UMAP summarizes the global phenotypic structure while FlowSOM clusters cells jointly across all seventeen markers.",
-      "Biological annotation is grounded directly in the median marker expression heatmap.\n\nWithin CD8 T cells, we resolve naive and central-memory cells, CD8 TEMRA, effector-memory, tissue-resident, and resident exhausted populations; within CD4 T cells, we resolve naive, cytotoxic, memory, resident, and regulatory T cells.",
-      "Placing paired blood and tumor medians beside each cluster makes the compartment shift unmistakable: resident exhausted CD8 T cells expand from under one percent in blood to nearly a third of tumor T cells, while circulating CD8 TEMRA drop from thirty-two to five percent.\n\nNext, let's focus on the CD8 compartment and build a linked publication figure directly from these saved results."
+      "Biological annotation is grounded directly in the median marker expression heatmap.\n\nWithin CD8 T cells, we resolve naive and central-memory cells, CD8 effector, effector-memory, tissue-resident, and resident exhausted populations; within CD4 T cells, we resolve naive, cytotoxic, memory, resident, and regulatory T cells.",
+      "Placing paired blood and tumor medians beside each cluster makes the compartment shift unmistakable: resident exhausted CD8 T cells expand from under one percent in blood to nearly a third of tumor T cells, while circulating CD8 effector cells drop from thirty-two to five percent.\n\nNext, let's focus on the CD8 compartment and build a linked publication figure directly from these saved results."
     ],
     "es": [
       "Volviendo a nuestra cohorte renal completa de 138.024 células T y diecisiete marcadores, FlowCV conecta cuatro vistas complementarias.\n\nPrimero inspeccionamos las distribuciones transformadas y umbrales por tejido: CD69 sube de cinco por ciento en sangre a sesenta y dos por ciento en tumor.",
       "Segundo, UMAP resume la estructura fenotípica global mientras FlowSOM agrupa las células usando los diecisiete marcadores simultáneamente.",
-      "La anotación biológica se sustenta directamente en este heatmap de expresión mediana por marcador.\n\nEn CD8 distinguimos vírgenes y memoria central, CD8 TEMRA, memoria efectora, residentes y residentes agotadas; en CD4 distinguimos vírgenes, citotóxicas, memoria, residentes y Treg.",
-      "Al mostrar las medianas pareadas de sangre y tumor junto a cada clúster, el cambio es evidente: las CD8 residentes agotadas pasan de menos de uno por ciento en sangre a casi un tercio de las T tumorales, mientras las CD8 TEMRA circulantes bajan de treinta y dos a cinco por ciento.\n\nAhora enfoquémonos en CD8 para armar una figura multipanel directamente desde estos resultados."
+      "La anotación biológica se sustenta directamente en este heatmap de expresión mediana por marcador.\n\nEn CD8 distinguimos vírgenes y memoria central, CD8 efectoras, memoria efectora, residentes y residentes agotadas; en CD4 distinguimos vírgenes, citotóxicas, memoria, residentes y Treg.",
+      "Al mostrar las medianas pareadas de sangre y tumor junto a cada clúster, el cambio es evidente: las CD8 residentes agotadas pasan de menos de uno por ciento en sangre a casi un tercio de las T tumorales, mientras las CD8 efectoras circulantes bajan de treinta y dos a cinco por ciento.\n\nAhora enfoquémonos en CD8 para armar una figura multipanel directamente desde estos resultados."
     ]
   },
   "s-figure": {
     "summary": {
-      "en": "Multi-panel CD8 figures are composed directly from saved FlowCV outputs; visual edits via the Figure assistant never alter underlying data.",
-      "es": "Las figuras multipanel de CD8 se arman directamente desde resultados guardados; las ediciones visuales con el asistente nunca alteran los datos."
+      "en": "Multi-panel CD8 figures are composed directly from saved FlowCV outputs; visual edits via the Figure assistant format 21+ plots at once without ever altering underlying data.",
+      "es": "Las figuras multipanel de CD8 se arman directamente desde resultados guardados; el Figure assistant edita más de 21 gráficos a la vez sin alterar jamás los datos subyacentes."
     },
     "en": [
-      "Inside Figure Studio, we focus specifically on the CD8 T-cell compartment and assemble a multi-panel publication figure directly from our saved FlowCV outputs—no exporting count tables to external plotting software.",
-      "Panel A shows the CD8 UMAP projections separated by patient alongside each sample's phenotypic composition.",
-      "Panel B shows the shared CD8 phenotypic map with consistent coordinates and colors.",
-      "Panel C summarizes the median marker profiles across every annotated CD8 population.",
-      "Panel D compares paired blood and tumor CD8 composition as stacked percentages.",
-      "Visual formatting can be adjusted plot by plot or across an entire page. With the Figure assistant, users describe styling edits—such as hiding axis ticks, switching to Magma, relabeling colorbars, or formatting twenty-one scatterplots at once—in natural language, reviewing every proposed change before applying it.",
-      "Crucially, styling never alters a single cell, median, or count—the figure stays traceable to its saved analysis and exports directly to PNG, SVG, or PDF.\n\nNow let's examine the CD8 differentiation trajectory in three dimensions."
+      "Inside Figure Studio, we assemble all four linked CD8 panels on one publication page directly from saved FlowCV outputs—UMAP by patient and composition in A, the shared CD8 phenotypic map in B, median marker expression profiles in C, and blood-versus-tumor composition in D—without exporting tables to external plotting software.",
+      "Now watch the Figure assistant in action: users describe visual styling edits in natural language—hiding axis ticks, switching to Magma, relabeling colorbars, or formatting all twenty-one CD8 scatterplots in one request—inspecting every proposed change before applying it.",
+      "Crucially, styling never alters a single cell, median, or count: all twenty-one plots stay traceable to the saved analysis and export directly to PNG, SVG, or PDF.\n\nNow let's examine the CD8 differentiation trajectory in three dimensions."
     ],
     "es": [
-      "En Figure Studio nos enfocamos en las células T CD8 y armamos una figura multipanel de publicación directamente desde los resultados guardados, sin exportar tablas a otro programa.",
-      "El panel A muestra los UMAP de CD8 por paciente junto con la composición de cada muestra.",
-      "El panel B presenta el mapa fenotípico compartido de CD8 con coordenadas y colores consistentes.",
-      "El panel C resume la expresión mediana de marcadores en cada población CD8 anotada.",
-      "El panel D compara en barras apiladas la composición CD8 pareada entre sangre y tumor.",
-      "El formato visual se puede ajustar gráfico por gráfico o en bloque. Con el Figure assistant, el usuario describe cambios estéticos en lenguaje natural —ocultar ejes, cambiar a Magma, rotular extremos o formatear veintiún gráficos de una sola vez— revisando cada cambio antes de aplicarlo.",
-      "Lo esencial es que editar la apariencia nunca toca los datos subyacentes: la figura sigue vinculada a su análisis y se exporta directamente en PNG, SVG o PDF.\n\nExploremos ahora la trayectoria de agotamiento CD8 en tres dimensiones."
+      "En Figure Studio armamos los cuatro paneles enlazados de CD8 directamente desde los resultados guardados —UMAP por paciente en A, mapa fenotípico compartido en B, perfiles de expresión en C y composición sangre versus tumor en D— sin exportar tablas a otro programa.",
+      "Veamos ahora el Figure assistant en acción: el usuario describe ajustes estéticos en lenguaje natural —ocultar ejes, cambiar a Magma, rotular extremos o formatear veintiún gráficos en una sola orden— revisando cada cambio antes de aplicarlo.",
+      "Lo fundamental es que editar la apariencia nunca toca los datos subyacentes: los veintiún gráficos permanecen vinculados al análisis y se exportan directo en PNG, SVG o PDF.\n\nExploremos ahora la trayectoria de agotamiento CD8 en tres dimensiones."
     ]
   },
   "s-rccres": {
@@ -232,10 +202,10 @@ window.DECK_NOTES = {
       "es": "Un explorador 3D interactivo en el navegador vincula fenotipo, tejido, pseudotiempo y marcadores individuales sobre las mismas 68.936 células T CD8 anotadas."
     },
     "en": [
-      "We close the ccRCC reanalysis with this interactive 3D explorer covering all 68,936 clustered CD8 T cells.\n\nRather than looking at static plots in isolation, we can switch seamlessly across annotated cell types—including TEMRA and resident exhausted subsets—tissue origin comparing blood and tumor, inferred pseudotime with Slingshot trajectories overlaid, or any individual marker directly on the same cells.\n\nBefore showing how your lab can access FlowCV today, let me highlight six capabilities built into FlowCV that you will not find in any other commercial or open-source cytometry software."
+      "We close the ccRCC reanalysis with this interactive 3D explorer covering all 68,936 clustered CD8 T cells.\n\nRather than looking at static plots in isolation, we can switch seamlessly across annotated cell types—including effector and resident exhausted subsets—tissue origin comparing blood and tumor, inferred pseudotime with Slingshot trajectories overlaid, or any individual marker directly on the same cells.\n\nBefore showing how your lab can access FlowCV today, let me highlight six capabilities built into FlowCV that you will not find in any other commercial or open-source cytometry software."
     ],
     "es": [
-      "Cerramos el estudio renal con este explorador 3D interactivo sobre las 68.936 células T CD8 agrupadas.\n\nEn lugar de vistas estáticas aisladas, podemos alternar en vivo entre fenotipo anotado —incluyendo TEMRA y residentes agotadas—, tejido de origen comparando sangre y tumor, pseudotiempo inferido con las trayectorias de Slingshot superpuestas, o cualquier marcador individual sobre las mismas células.\n\nAntes de mostrar cómo acceder hoy a FlowCV, quiero resumir seis capacidades ya operativas en FlowCV que no existen en ningún otro software de citometría, ni comercial ni gratuito."
+      "Cerramos el estudio renal con este explorador 3D interactivo sobre las 68.936 células T CD8 agrupadas.\n\nEn lugar de vistas estáticas aisladas, podemos alternar en vivo entre fenotipo anotado —incluyendo efectoras y residentes agotadas—, tejido de origen comparando sangre y tumor, pseudotiempo inferido con las trayectorias de Slingshot superpuestas, o cualquier marcador individual sobre las mismas células.\n\nAntes de mostrar cómo acceder hoy a FlowCV, quiero resumir seis capacidades ya operativas en FlowCV que no existen en ningún otro software de citometría, ni comercial ni gratuito."
     ]
   },
   "s-unique": {
@@ -272,16 +242,16 @@ window.DECK_NOTES = {
   },
   "s-concl": {
     "summary": {
-      "en": "FlowCV connects data, analytical decisions, and biological interpretation in one open, traceable, and accessible workflow.",
-      "es": "FlowCV conecta datos, decisiones analíticas e interpretación biológica en un solo flujo abierto, trazable y accesible."
+      "en": "FlowCV connects data, analytical decisions, and biological interpretation in one open workflow—next: training courses, immunology community input, and new scientist-driven features.",
+      "es": "FlowCV conecta datos, decisiones analíticas e interpretación biológica en un solo flujo abierto; próximos pasos: cursos de formación, aportes de la comunidad inmunológica y nuevas funciones para el quehacer científico."
     },
     "en": [
       "To summarize, FlowCV addresses the analytical bottleneck of high-dimensional flow cytometry through four contributions: integrated methods from spectral unmixing and batch correction to clustering and figures; recorded parameters with dependency tracking that blocks stale outputs; shared analytical context across datasets and exports; and free institutional access for research and teaching without requiring coding.",
-      "Our immediate priorities are expanding validation across additional datasets and laboratories with cell-by-cell OMIQ comparisons, integrating tumor CD8 states with clinical outcomes, validating automated gating on our own panels, and releasing both the public code repository and the Windows desktop installer.\n\nFinally, I would like to acknowledge the people and institutions behind this work."
+      "Looking ahead, our next steps focus on three community-driven pillars: creating hands-on training courses to teach FlowCV workflows across research and teaching labs, gathering direct input from the immunology community to guide methods and usability, and building new analytical features tailored to the daily work of scientists.\n\nFinally, I would like to acknowledge the people and institutions behind this work."
     ],
     "es": [
       "En resumen, FlowCV responde al cuello de botella analítico de la citometría de alta dimensión mediante cuatro aportes: métodos integrados desde unmixing y corrección de batch hasta clustering y figuras; registro de parámetros con control de dependencias que bloquea salidas obsoletas; contexto analítico compartido en workspaces y exportaciones; y acceso académico gratuito para investigación y docencia sin necesidad de programar.",
-      "Nuestras prioridades inmediatas son ampliar la validación en más laboratorios con comparaciones célula a célula frente a OMIQ, vincular los estados CD8 tumorales con desenlaces clínicos, validar gating automático en nuestros paneles, y liberar el repositorio público junto con el instalador para Windows.\n\nFinalmente, quiero agradecer al equipo e instituciones que hicieron posible este trabajo."
+      "Nuestros próximos pasos se enfocan en tres ejes: generar cursos prácticos para enseñar el uso de FlowCV en investigación y docencia, recibir aportes directos de la comunidad de inmunólogos para priorizar métodos y paneles, e incorporar nuevas funciones pensadas específicamente para el quehacer diario de un científico.\n\nFinalmente, quiero agradecer al equipo e instituciones que hicieron posible este trabajo."
     ]
   },
   "s-ack": {

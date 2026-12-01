@@ -166,7 +166,7 @@
   // CD8 T cells of the kidney case (rcc-cd8-umap.js): 3D UMAP coloured by cell type (thesis clusters matched by profile).
   // The title uses a denser display sample from the same embedding as the labeled map.
   const CT_COL = ["#e2e8f0", "#f59e0b", "#fde047", "#f472b6", "#22d3ee", "#3b82f6", "#4ade80", "#a3e635", "#a78bfa", "#e879f9"];
-  const CT_SHORT = ["Naive", "Central memory", "Circulating memory (TCF-1⁺)", "Progenitor (TCF-1⁺)", "TEMRA", "Effector memory",
+  const CT_SHORT = ["Naive", "Central memory", "Circulating memory (TCF-1⁺)", "Progenitor (TCF-1⁺)", "Effector", "Effector memory",
     "Resident memory (CD103⁺)", "Resident memory (CD103⁻)", "Resident, exhausted", "Exhausted, dividing (Ki67⁺)"];
   function cd8Map(canvas, o, U = window.DECK_RCC_UMAP_MAP || window.DECK_RCC_UMAP) {
     if (!U || !U.ct) return make3D(canvas, Object.assign({ color: byPop }, o));
@@ -762,56 +762,36 @@
   }
 
   // ---------- 3 · problem 1: a gating strategy finds what it was built to find ----------
-  const MS = [{ y: "1970s", n: 2 }, { y: "2004", n: 17 }, { y: "2011", n: 34 }, { y: "2020", n: 40 }, { y: "2024", n: 50 }];
-  // Kidney thesis dataset (rcc-dims.js): 6,000 T cells, 7 of the 17 markers -> 21 plots.
-  // Strategy: ① CD4 × CD8 -> CD8 T, ② CCR7 × CD45RO -> naive / memory. Hidden: exhausted CD8 (PD-1⁺ TIM-3⁺), in a plot it never opens.
+  const MS = [{ y: "1970s", n: 2 }, { y: "2004", n: 17, me: true }, { y: "2011", n: 34 }, { y: "2020", n: 40 }, { y: "2024", n: 50 }];
+  // Kidney thesis dataset (rcc-dims.js) retained for s-gold panel helper.
   const DM = window.DECK_DIMS && (() => {
     const D = window.DECK_DIMS, raw = atob(D.v), fr = atob(D.f), n = D.n, k = D.markers.length;
     const v = new Uint8Array(n * k), f = new Uint8Array(n);
     for (let i = 0; i < n * k; i++) v[i] = raw.charCodeAt(i);
     for (let i = 0; i < n; i++) f[i] = fr.charCodeAt(i);
-    // slide 5: CD4 and CD8 of the same cells on an unclipped range (rcc-dims.js "wide"), so no cell piles up on the frame
     const W = D.wide && (() => { const r = atob(D.wide.v), a = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return Object.assign({}, D.wide, { V: a, k: 2, tag: "wide" }); })();
     return Object.assign({}, D, { V: v, F: f, k, W });
   })();
-  const DCOL = ["#0e7490", "#be185d", "#a16207", "#15803d", "#c2410c", "#7c3aed", "#475569"];
   FIGS["s-dims"] = {
-    STRAT: [[0, 1, "1"], [2, 3, "2"]], // CD4 × CD8, then CCR7 × CD45RO (q, r in marker order)
-    HID: [4, 5], // PD-1 × TIM-3, a plot the strategy never opens
-    SUB: [{ name: "naive", ccr7: true, ro: false, color: "#0284c7" }, { name: "Tcm", ccr7: true, ro: true, color: "#d97706" },
-          { name: "Tem", ccr7: false, ro: true, color: "#db2777" }, { name: "Temra", ccr7: false, ro: false, color: "#0d9488" }],
+    cache: new Map(),
     init(el) {
-      this.c = el.querySelector("#dims-mat");
-      const C = DM.counts, set = (id, t) => { const e = el.querySelector(id); if (e) e.textContent = t; };
-      set("#dims-n-ex", nf(C.exh)); set("#dims-p-ex", pct(C.exh / C.cd8, 0)); set("#dims-ex-tem", nf(C.exh_tem)); set("#dims-p-tem", pct(C.exh_tem / C.exh, 0));
-      el.querySelector("#dims-bars").innerHTML = MS.map((m) => { const p = m.n * (m.n - 1) / 2; return `<div class="pb${m.me ? " me" : ""}"><span>${m.y}</span><span>${m.n === 2 ? "1–2" : m.n}</span><span class="pt"><i style="--w:${Math.max(0.8, p / 1225 * 100).toFixed(1)}%"></i></span><b>${nf(p)}</b></div>`; }).join("");
-      // 19 Nov 2026 (user: "show the selected examples much larger"): the selected plots, enlarged next to the matrix (clicks 1–2)
-      this.z = el.querySelector("#dims-zoom"); this.zw = el.querySelector("#dims-zoom-wrap");
-      { const u = (i, j) => DM.V[i * DM.k + j] / 255, hi = (i, j) => u(i, j) > DM.thr[j]; const c = { naive: 0, Tcm: 0, Tem: 0, Temra: 0 };
-        for (let i = 0; i < DM.n; i++) if (DM.F[i] & 2) { const t = this.SUB.find((t) => hi(i, 2) === t.ccr7 && hi(i, 3) === t.ro); c[t.name]++; }
-        this.subN = c; }
-      this.cache = new Map(); this.st = { s: 0, gd: 0 }; this.tg = { s: 0, gd: 0 }; this.draw();
+      this.layers = [...el.querySelectorAll(".dims-layer")];
+      const bars = el.querySelector("#dims-bars");
+      if (bars) {
+        bars.innerHTML = MS.map((m) => {
+          const p = m.n * (m.n - 1) / 2;
+          return `<div class="pb${m.me ? " me" : ""}"><span>${m.y}</span><span>${m.n === 2 ? "1–2" : m.n}</span><span class="pt"><i style="--w:${Math.max(0.8, p / 1225 * 100).toFixed(1)}%"></i></span><b>${nf(p)}</b></div>`;
+        }).join("");
+      }
+      this.cache = new Map();
     },
-    enter() {
-      this.active = true; let last = performance.now();
-      const loop = (t) => {
-        if (!this.active) return; const dt = Math.min(0.05, (t - last) / 1000); last = t;
-        for (const k of ["s", "gd"]) this.st[k] = this.tg[k] > this.st[k] ? Math.min(this.tg[k], this.st[k] + dt * 2) : Math.max(this.tg[k], this.st[k] - dt * 2);
-        this.draw(); requestAnimationFrame(loop);
-      };
-      requestAnimationFrame(loop);
-    },
-    leave() { this.active = false; },
     step(n) {
-      this.tg = { s: n >= 1 ? 1 : 0, gd: n >= 2 ? 1 : 0 }; if (STATE.printing || !this.active) this.st = { ...this.tg };
-      if (this.zw) { this.zw.classList.toggle("on", n >= 1 && n <= 2); this.zw.classList.toggle("gone", n >= 3); }
-      this.draw();
+      if (!this.layers || !this.layers.length) return;
+      const k = n >= 1 ? 1 : 0;
+      this.layers.forEach((img, i) => img.classList.toggle("on", i === k));
     },
-    lay(W, H) { const n = DM.k - 1, gap = 5, s = Math.min((W - 96) / n, (H - 52) / n) - gap; return { n, gap, s, L0: 88 + (W - 96 - n * (s + gap)) / 2, T0: 20 }; },
-    at(L, q, r) { return [L.L0 + q * (L.s + L.gap), L.T0 + (r - 1) * (L.s + L.gap)]; },
-    // grey density (darker = more cells), then each layer in its colour. only: draw just the cells with that bit (a gated view).
-    // layer bits: 1 CD4 T, 2 CD8 T, 4 exhausted CD8
-    panel(q, r, s, layers, only = 0, src = null) { // src: another value matrix of the same cells (slide 5: DM.W)
+    // Helper retained for s-gold.drawKidney()
+    panel(q, r, s, layers, only = 0, src = null) {
       const key = `${q},${r},${Math.round(s)},${only},${src ? src.tag : ""},${layers.map((l) => l.key || l.bit).join("+")}`;
       if (this.cache.has(key)) return this.cache.get(key);
       const c = document.createElement("canvas"); c.width = c.height = Math.ceil(s * 2); const x = c.getContext("2d"); x.scale(2, 2);
@@ -820,7 +800,7 @@
       const h = new Float32Array(B * B); let mx = 0;
       for (let i = 0; i < n; i++) if (keep(i)) h[bin(u(i, r)) * B + bin(u(i, q))]++;
       for (let i = 0; i < B * B; i++) mx = Math.max(mx, h[i]);
-      const px = (i) => 2 + u(i, q) * (s - 4), py = (i) => s - 2 - u(i, r) * (s - 4), ds = Math.max(1.1, s / 190); // dot size grows with the panel
+      const px = (i) => 2 + u(i, q) * (s - 4), py = (i) => s - 2 - u(i, r) * (s - 4), ds = Math.max(1.1, s / 190);
       x.fillStyle = "#fff"; x.fillRect(0, 0, s, s);
       for (let i = 0; i < n; i++) {
         if (!keep(i)) continue;
@@ -829,118 +809,6 @@
       }
       for (const l of layers) { x.fillStyle = l.color; for (let i = 0; i < n; i++) if (keep(i) && (l.test ? l.test(i) : F[i] & l.bit)) x.fillRect(px(i) - ds * 0.65, py(i) - ds * 0.65, ds * 1.3, ds * 1.3); }
       this.cache.set(key, c); return c;
-    },
-    // threshold lines (Otsu) of a plot, in panel coordinates
-    cross(x, L, q, r) {
-      const [ox, oy] = this.at(L, q, r), s = L.s, tx = ox + 2 + DM.thr[q] * (s - 4), ty = oy + s - 2 - DM.thr[r] * (s - 4);
-      x.beginPath(); x.moveTo(tx, oy); x.lineTo(tx, oy + s); x.moveTo(ox, ty); x.lineTo(ox + s, ty); x.stroke(); return [tx, ty];
-    },
-    draw() {
-      const x = ctxOf(this.c), [W, H] = cssSize(this.c), L = this.lay(W, H), s = L.s, { s: S, gd: G } = this.st;
-      x.clearRect(0, 0, W, H);
-      const L4 = { bit: 1, color: BLUE }, L8 = { bit: 2, color: PINK }, LX = { bit: 4, color: PURPLE };
-      // ② coloured by the four subsets its own gates define (same Otsu thresholds as the dashed lines): CCR7 = marker 2, CD45RO = 3.
-      // 11 Nov 2026: one colour per quadrant instead of all-pink; in step 2 they fade to grey so the exhausted cells (purple) stand out.
-      const u = (i, j) => DM.V[i * DM.k + j] / 255, hi = (i, j) => u(i, j) > DM.thr[j], cd8 = (i) => DM.F[i] & 2;
-      const SUB = this.SUB, LS = SUB.map((t) => ({ key: "s" + t.name, color: t.color, test: (i) => cd8(i) && hi(i, 2) === t.ccr7 && hi(i, 3) === t.ro }));
-      const LG = { key: "g8", color: "#d6d9e0", test: cd8 };
-      const isStrat = (q, r) => this.STRAT.some(([a, b]) => a === q && b === r), isHid = (q, r) => q === this.HID[0] && r === this.HID[1];
-      for (let r = 1; r <= L.n; r++) for (let q = 0; q < r; q++) {
-        const [ox, oy] = this.at(L, q, r);
-        // colour only where the story is: ① all cells (CD4 / CD8), ② and the hidden plot show the gated CD8 T cells
-        const a = isStrat(q, r) ? 1 : isHid(q, r) ? 1 - 0.7 * S + 0.7 * G : 1 - 0.7 * S;
-        const only = (q === 2 && r === 3) || isHid(q, r) ? 2 : 0;
-        const gated = only && ((isStrat(q, r) && S > 0) || (isHid(q, r) && G > 0)); // once shown, ② and the hidden plot are gated views
-        x.globalAlpha = a; x.drawImage(this.panel(q, r, s, [], gated ? only : 0), ox, oy, s, s);
-        if (isStrat(q, r) && S > 0) { x.globalAlpha = S; x.drawImage(this.panel(q, r, s, only ? LS : [L4, L8], only), ox, oy, s, s); }
-        if ((isStrat(q, r) || isHid(q, r)) && G > 0) { x.globalAlpha = G; x.drawImage(this.panel(q, r, s, only ? (isStrat(q, r) ? [LG, LX] : [L8, LX]) : [L4, L8], only), ox, oy, s, s); }
-        x.globalAlpha = a; x.strokeStyle = "#cbd5e1"; x.lineWidth = 1; x.strokeRect(ox, oy, s, s);
-      }
-      // marker labels
-      x.globalAlpha = 1; x.font = "700 17px 'Source Sans 3'";
-      for (let r = 1; r <= L.n; r++) { const [ox, oy] = this.at(L, 0, r); x.fillStyle = DCOL[r]; x.textAlign = "right"; x.fillText(DM.markers[r], ox - 8, oy + s / 2 + 6); }
-      for (let q = 0; q < L.n; q++) { const [ox, oy] = this.at(L, q, L.n); x.fillStyle = DCOL[q]; x.textAlign = "center"; x.fillText(DM.markers[q], ox + s / 2, oy + s + 22); }
-      if (S > 0) { // the strategy: its two plots, its gates and the order they are used in
-        x.globalAlpha = S;
-        for (const [q, r, no] of this.STRAT) {
-          const [ox, oy] = this.at(L, q, r); x.strokeStyle = "#1d4ed8"; x.lineWidth = 3.5; x.strokeRect(ox - 1, oy - 1, s + 2, s + 2);
-          x.strokeStyle = "#0f172a"; x.lineWidth = 1.6; x.setLineDash([5, 4]); const [tx, ty] = this.cross(x, L, q, r); x.setLineDash([]);
-          if (q === 0) { x.lineWidth = 2.2; x.strokeRect(ox + 3, oy + 3, tx - ox - 6, ty - oy - 6); } // CD8 T: CD8⁺ CD4⁻
-          else { // subset names in their own colours, with a white halo; they grey out with the subsets in step 2
-            x.font = "800 14px 'Source Sans 3'"; x.lineJoin = "round";
-            const lab = (t, X, Y, al) => { x.textAlign = al; x.lineWidth = 4; x.strokeStyle = "rgba(255,255,255,.95)"; x.strokeText(t.name, X, Y); x.fillStyle = G > 0.5 ? "#94a3b8" : t.color; x.fillText(t.name, X, Y); };
-            const T = Object.fromEntries(this.SUB.map((t) => [t.name, t]));
-            lab(T.Tem, ox + 6, oy + 18, "left"); lab(T.Tcm, ox + s - 6, oy + 18, "right"); lab(T.naive, ox + s - 6, oy + s - 8, "right"); lab(T.Temra, ox + 6, oy + s - 8, "left"); x.strokeStyle = "#0f172a"; }
-          x.fillStyle = "#1d4ed8"; x.beginPath(); x.arc(ox, oy, 15, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = "800 18px 'Source Sans 3'"; x.textAlign = "center"; x.fillText(no, ox, oy + 6);
-        }
-        x.textAlign = "left"; x.globalAlpha = 1;
-      }
-      this.drawZoom();
-      if (G > 0) { // exhausted CD8 T cells, in a plot the strategy never opens
-        const [ox, oy] = this.at(L, ...this.HID); x.globalAlpha = G;
-        x.strokeStyle = "#7c3aed"; x.lineWidth = 3.5; x.strokeRect(ox - 1, oy - 1, s + 2, s + 2);
-        x.strokeStyle = "#6d28d9"; x.lineWidth = 1.6; x.setLineDash([5, 4]); this.cross(x, L, ...this.HID); x.setLineDash([]);
-        const tx = ox + 8, ty = oy - 74, txt = `exhausted CD8 · ${nf(DM.counts.exh)}`, OUT = "within effector memory"; // in the empty cell above the plot
-        x.font = "600 16px 'Source Sans 3'"; const sw = x.measureText(OUT).width; x.font = "800 22px 'Source Sans 3'"; const tw = Math.max(x.measureText(txt).width, sw);
-        x.fillStyle = "rgba(255,255,255,.95)"; x.fillRect(tx - 8, ty - 4, tw + 16, 58); x.strokeStyle = "#7c3aed"; x.lineWidth = 2; x.strokeRect(tx - 8, ty - 4, tw + 16, 58);
-        x.fillStyle = "#6d28d9"; x.textAlign = "left"; x.fillText(txt, tx, ty + 20); x.font = "600 16px 'Source Sans 3'"; x.fillText(OUT, tx, ty + 44);
-        x.globalAlpha = 1;
-      }
-    },
-    // the selected plots at ~3.5× the matrix size: click 1 = the strategy (①, ②); click 2 = ② and the plot it never opens
-    drawZoom() {
-      if (!this.z) return;
-      const x = ctxOf(this.z), [W, H] = cssSize(this.z), { s: S, gd: G } = this.st; x.clearRect(0, 0, W, H);
-      if (S <= 0) return;
-      const P = 340, X0 = [80, W - P - 14], Y0 = 52, F = "'Source Sans 3'";
-      // axis values in decades, as on slide 5: arcsinh(x / 150) of these processed files (assumed cofactor; display only)
-      const DEC = [[0, "0"], [100, "10²"], [1000, "10³"], [10000, "10⁴"], [100000, "10⁵"]];
-      const ticks = (j) => DEC.map(([v, t]) => [(Math.asinh(v / 150) - DM.lo[j]) / (DM.hi[j] - DM.lo[j]), t]).filter(([u]) => u >= 0.02 && u <= 0.98);
-      const u = (i, j) => DM.V[i * DM.k + j] / 255, hi = (i, j) => u(i, j) > DM.thr[j], cd8 = (i) => DM.F[i] & 2;
-      const L4 = { bit: 1, color: BLUE }, L8 = { bit: 2, color: PINK }, LX = { bit: 4, color: PURPLE }, LG = { key: "g8", color: "#d6d9e0", test: cd8 };
-      const LS = this.SUB.map((t) => ({ key: "s" + t.name, color: t.color, test: (i) => cd8(i) && hi(i, 2) === t.ccr7 && hi(i, 3) === t.ro }));
-      const nfmt = (v) => nf(v), pc = (v) => pct(v, 0);
-      const halo = (t, X, Y, col, al = "left", font = `800 22px ${F}`) => { x.font = font; x.textAlign = al; x.lineJoin = "round"; x.lineWidth = 5; x.strokeStyle = "rgba(255,255,255,.95)"; x.strokeText(t, X, Y); x.fillStyle = col; x.fillText(t, X, Y); };
-      const panel = (k, q, r, layers, only, title, tcol, badge, frame, cap, capCol) => {
-        const ox = X0[k], oy = Y0;
-        x.drawImage(this.panel(q, r, P, layers, only), ox, oy, P, P);
-        const tx = ox + 2 + DM.thr[q] * (P - 4), ty = oy + P - 2 - DM.thr[r] * (P - 4);
-        x.strokeStyle = frame; x.lineWidth = 1.8; x.setLineDash([7, 5]); x.beginPath(); x.moveTo(tx, oy); x.lineTo(tx, oy + P); x.moveTo(ox, ty); x.lineTo(ox + P, ty); x.stroke(); x.setLineDash([]);
-        x.strokeStyle = frame; x.lineWidth = 3.5; x.strokeRect(ox - 1, oy - 1, P + 2, P + 2);
-        // badge + title
-        x.fillStyle = frame; x.beginPath(); x.arc(ox + 14, oy - 26, 15, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = `800 18px ${F}`; x.textAlign = "center"; x.fillText(badge, ox + 14, oy - 20);
-        x.fillStyle = tcol; x.font = `800 24px ${F}`; x.textAlign = "left"; x.fillText(title, ox + 38, oy - 18);
-        // axes: values in decades, then the marker names
-        x.fillStyle = "#475569"; x.strokeStyle = "#94a3b8"; x.lineWidth = 1.4; x.font = `500 19px ${F}`;
-        x.textAlign = "center"; for (const [u, t] of ticks(q)) { const px = ox + 2 + u * (P - 4); x.beginPath(); x.moveTo(px, oy + P + 1); x.lineTo(px, oy + P + 7); x.stroke(); x.fillText(t, px, oy + P + 26); }
-        x.textAlign = "right"; for (const [u, t] of ticks(r)) { const py = oy + P - 2 - u * (P - 4); x.beginPath(); x.moveTo(ox - 1, py); x.lineTo(ox - 7, py); x.stroke(); x.fillText(t, ox - 10, py + 6); }
-        x.font = `800 21px ${F}`; x.textAlign = "center"; x.fillStyle = DCOL[q]; x.fillText(DM.markers[q], ox + P / 2, oy + P + 52);
-        x.save(); x.translate(ox - 52, oy + P / 2); x.rotate(-Math.PI / 2); x.fillStyle = DCOL[r]; x.fillText(DM.markers[r], 0, 0); x.restore();
-        x.font = `700 20px ${F}`; x.fillStyle = capCol; x.textAlign = "left"; x.fillText(cap, ox - 60, oy + P + 84);
-        return { ox, oy, tx, ty };
-      };
-      const C = DM.counts, N = this.subN;
-      const quad = (o, grey) => { // subset names and their share of CD8 T, in each quadrant of ②
-        const T = Object.fromEntries(this.SUB.map((t) => [t.name, t])), col = (t) => grey ? "#94a3b8" : T[t].color, lab = (t) => `${t} ${pc(N[t] / C.cd8)}`;
-        halo(lab("Tem"), o.ox + 10, o.oy + 30, col("Tem")); halo(lab("Tcm"), o.ox + P - 10, o.oy + 30, col("Tcm"), "right");
-        halo(lab("Temra"), o.ox + 10, o.oy + P - 14, col("Temra")); halo(lab("naive"), o.ox + P - 10, o.oy + P - 14, col("naive"), "right");
-      };
-      if (G < 1) { // click 1: the strategy
-        x.globalAlpha = S * (1 - G);
-        const a = panel(0, 0, 1, [L4, L8], 0, "CD4 × CD8 · all T cells", "#0f172a", "1", "#1d4ed8", `CD8 T cells: ${nfmt(C.cd8)}`, "#be185d");
-        x.strokeStyle = "#0f172a"; x.lineWidth = 2.6; x.strokeRect(a.ox + 5, a.oy + 5, a.tx - a.ox - 10, a.ty - a.oy - 10);
-        halo("CD8 T", a.ox + 14, a.oy + 32, "#be185d"); halo("CD4 T", a.ox + P - 12, a.oy + P - 16, "#1d4ed8", "right");
-        const b = panel(1, 2, 3, LS, 2, "CCR7 × CD45RO · CD8 T", "#0f172a", "2", "#1d4ed8", "naive and memory subsets", "#475569");
-        quad(b, false);
-      }
-      if (G > 0) { // click 2: the exhausted CD8 T cells, in ② and in a plot the strategy never opens
-        x.globalAlpha = G;
-        const b = panel(0, 2, 3, [LG, LX], 2, "CCR7 × CD45RO · CD8 T", "#0f172a", "2", "#1d4ed8", `${nfmt(C.exh_tem)} of them in Tem (${pc(C.exh_tem / C.exh)})`, "#6d28d9");
-        quad(b, true);
-        const h = panel(1, 4, 5, [L8, LX], 2, "PD-1 × TIM-3 · never opened", "#6d28d9", "!", "#7c3aed", `exhausted CD8: ${nfmt(C.exh)} (${pc(C.exh / C.cd8)} of CD8)`, "#6d28d9");
-        halo("exhausted", h.ox + P - 10, h.oy + 30, "#6d28d9", "right");
-      }
-      x.globalAlpha = 1; x.textAlign = "left";
     },
   };
 
@@ -1354,33 +1222,19 @@
         this.rows = [...el.querySelectorAll(".figure-sources li")];
         this.out = el.querySelector("#fig-src");
         this.focus = el.querySelector(".figure-focus");
-        const map = el.querySelector("#fig-map"), image = map.querySelector("img");
-        // Coordinates use the SVG's viewBox, with space outside rotated axis labels.
-        // Convert to percentages only after the complete panel bounds are known.
-        const figureWidth = +image.getAttribute("width"), figureHeight = +image.getAttribute("height");
-        this.bounds = JSON.parse(map.dataset.panelBounds).map(([x, y, w, h]) =>
-          [100 * x / figureWidth, 100 * y / figureHeight, 100 * w / figureWidth, 100 * h / figureHeight]);
+        if (this.focus) this.focus.hidden = true;
         if (el.hasAttribute("data-assistant-demo")) {
-          this.demo = new window.FlowCVFigureAssistantDemo(el, () => window.DECK.go(window.DECK.slides.indexOf(el), 6));
+          this.demo = new window.FlowCVFigureAssistantDemo(el, () => window.DECK.go(window.DECK.slides.indexOf(el), 2));
         }
       },
       step(n) {
         const captions = [
           "UMAP coordinates, marker measurements and population counts from the same CD8 analysis.",
-          "Cells from the six patients share one map. The bars show the cell-type composition of each blood and tumor sample.",
-          "The blood and tumor UMAPs share coordinates. Colors denote eight groups matched to the study’s marker profiles.",
-          "The heatmap uses the median marker values for each phenotype across the saved CD8 cells.",
-          "Each bar totals 100% of the pooled CD8 cells in that tissue. Blood has 34,505 cells and tumor has 34,431.",
           "Type a styling request in the Figure assistant, review it, then apply it.",
           "The second page shows all 21 CD8 marker pairs after the same formatting changes were applied together.",
         ];
-        const k = n >= 1 && n <= 4 ? n - 1 : -1;
-        this.rows.forEach((row, i) => row.classList.toggle("is-current", i === k));
-        this.focus.hidden = k < 0;
-        if (k >= 0) {
-          const [left, top, width, height] = this.bounds[k];
-          Object.assign(this.focus.style, { left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` });
-        }
+        this.rows.forEach((row) => row.classList.remove("is-current"));
+        if (this.focus) this.focus.hidden = true;
         this.out.textContent = captions[Math.min(n, captions.length - 1)];
         this.demo?.step(n);
       },

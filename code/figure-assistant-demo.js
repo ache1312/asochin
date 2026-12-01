@@ -123,7 +123,7 @@
       this.pagesDrawn = false;
       this.pauseButton.addEventListener("click", () => this.toggle());
       this.root.querySelectorAll("[data-ai-finish]").forEach((button) => button.addEventListener("click", () => this.finish()));
-      slide.querySelector("[data-ai-replay]").addEventListener("click", () => window.DECK.go(window.DECK.slides.indexOf(slide), 5));
+      slide.querySelector("[data-ai-replay]").addEventListener("click", () => window.DECK.go(window.DECK.slides.indexOf(slide), 1));
       // Review by edit: the four requests are sections. Clicking a section label, → / PgDn / Space / left click on the
       // page jump to the next edit (after the last one: the edited figure); ← / PgUp / right click replay the current
       // edit, or go to the previous one in its first 1.5 s. Captured on window so the deck never sees these keys while
@@ -180,11 +180,11 @@
 
     step(number) {
       this.stepNumber = number;
-      const final = number >= 6;
+      const final = number >= 2;
       if (final) this.drawPages();
       this.slide.classList.toggle("figure-ai-result-shown", final);
       this.slide.querySelector(".figure-context").textContent = final ? "Four requests. The last edited all 21 scatterplots." : "Combine saved results on one page for an article.";
-      if (number === 5 && !window.DECK_STATE?.printing) this.start();
+      if (number === 1 && !window.DECK_STATE?.printing) this.start();
       else this.close();
     }
 
@@ -264,13 +264,13 @@
     // scene to the previous slide step, like ← everywhere else in the deck (it never gets stuck replaying edit 1).
     prevSection() {
       const i = this.section(), early = this.elapsed - (i === 0 ? 0 : START[i]) <= 1.5;
-      if (i === 0 && early) { this.close(); window.DECK.go(window.DECK.slides.indexOf(this.slide), 4); return; }
+      if (i === 0 && early) { this.close(); window.DECK.go(window.DECK.slides.indexOf(this.slide), 0); return; }
       this.goSection(early ? i - 1 : i);
     }
 
     finish() {
       this.pause();
-      if (this.stepNumber === 5 && this.slide.classList.contains("active")) this.onComplete();
+      if (this.stepNumber === 1 && this.slide.classList.contains("active")) this.onComplete();
       else this.close();
     }
 

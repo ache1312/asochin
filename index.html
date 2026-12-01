@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261201-v6">
+<link rel="stylesheet" href="code/deck.css?v=20261201-v7">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -63,21 +63,20 @@
 </section>
 
 
-<section class="slide act1" id="s-dims" data-time="75" data-title="Canonical memory gates leave CD8 exhaustion unresolved">
-  <h1>Canonical memory gates <em>leave CD8 exhaustion unresolved</em></h1>
-  <div class="body" style="gap:52px;align-items:flex-start">
-    <div class="card" style="padding:14px 14px 4px">
-      <canvas id="dims-mat" width="1520" height="1520" style="width:760px;height:760px;display:block"></canvas>
+<section class="slide act1" id="s-dims" data-time="65" data-title="Dozens of markers overflow manual 2D inspection">
+  <h1>Dozens of markers <em>overflow manual 2D inspection</em></h1>
+  <div class="body" style="gap:44px;align-items:flex-start;margin-top:24px">
+    <div class="dims-stage">
+      <img class="dims-layer on" src="assets/img/pairwise-17-overflow.jpg?v=20261201-v7" alt="Real 17-marker ccRCC tumor pairwise matrix showing 136 2D scatterplots overflowing the screen">
+      <img class="dims-layer" src="assets/img/pairwise-50-scale.jpg?v=20261201-v7" alt="50-marker pairwise matrix showing 1,225 tiny unreadable 2D scatterplots with the 17-marker panel as only 11 percent">
     </div>
     <div class="col grow facts dims-facts">
-      <div class="fact" data-step="1" style="border-color:#1d4ed8"><b>This illustrative strategy uses 2 of 21 plots</b></div>
-      <div class="fact" data-step="2" style="border-color:#7c3aed"><b><span id="dims-n-ex" class="in">618</span> exhausted CD8 T cells (<span id="dims-p-ex" class="in">21%</span>) inside these gates</b><span>PD-1⁺ TIM-3⁺ CD39⁺ · <span id="dims-ex-tem" class="in">599</span> (<span id="dims-p-tem" class="in">97%</span>) sit in the effector-memory gate</span></div>
-      <div class="dims-zoom" id="dims-zoom-wrap"><canvas id="dims-zoom" width="1740" height="1080" style="width:870px;height:540px;display:block"></canvas></div>
-      <div class="fact" data-step="3"><b>With 50 markers: 1,225 2D views</b><div class="pbars" id="dims-bars"></div><span style="margin-top:2px">possible two-axis plots: n·(n−1)/2</span></div>
-      <div class="fact" data-step="4" style="border-color:var(--blue)"><b>Marker selection and gate boundaries affect annotation</b><span>Explicit gating criteria help analysts compare population definitions.</span></div>
+      <div class="fact" style="border-color:#1d4ed8"><b>One 17-marker sample already creates 136 2D plots</b><span>Even on a modest spectral panel, plotting every pair overflows the screen—manual gating can only look at a handful of pairs.</span></div>
+      <div class="fact" data-step="1"><b>With 50 markers: 1,225 2D views</b><div class="pbars" id="dims-bars"></div><span style="margin-top:2px">possible two-axis plots: n·(n−1)/2</span></div>
+      <div class="fact" data-step="2" style="border-color:var(--blue)"><b>High information, low visibility beyond our starting question</b><span>Sequential 2D inspection only tests the few combinations we already expect—missing biology across the rest of the panel.</span></div>
     </div>
   </div>
-  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).<br>50-marker panel: Konecny et al., <em>Cytometry A</em> 2024 (OMIP-102).</span><span class="num"></span></div>
+  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Real unmixed human ccRCC tumor T cells (17 markers, 136 pairs) · Hidalgo et al., <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).<br>50-marker panel: Konecny et al., <em>Cytometry A</em> 2024 (OMIP-102).</span><span class="num"></span></div>
   
 </section>
 
@@ -163,8 +162,7 @@
         <div role="listitem"><b>3</b><strong>Measure</strong><span>Spectral panel · Cytek Aurora</span></div>
         <div role="listitem"><b>4</b><strong>Analyze</strong><span>SpectroFlo → FlowJo → OMIQ</span></div>
       </div>
-      <div class="rcc-foot">
-        <p class="rcc-track-note">6 untreated patients, partial or radical nephrectomy · OMIQ analysis: 23 annotated T-cell clusters.</p>
+      <div class="rcc-foot rcc-foot-right">
         <div class="rcc-source"><span>Samples</span><img src="assets/img/ack/hospital-barros-luco.png" width="740" height="204" alt="Hospital Barros Luco Trudeau"></div>
       </div>
     </div>
@@ -234,49 +232,18 @@
       <div class="chap on"><b>1</b><div><h3>8 methods available · 3 tested</h3><p>Test alternatives in parallel branches without duplicating datasets.</p>
         <div class="batch-pills"><span class="tested">MNN ✓</span><span class="tested">CyCombine ✓</span><span class="tested">Harmony ✓</span><span>MNN robust</span><span>fastMNN</span><span>CytoNorm</span><span>gaussNorm</span><span>fdaNorm</span></div>
       </div></div>
-      <div class="chap" data-step="1"><b>2</b><div><h3>MNN aligns cohorts &amp; keeps biology</h3><p>Inter-patient technical drift is corrected while paired blood-vs-tumor shifts hold in <b>6 / 6 patients</b> (CD8 exh ↑, CD8 TEMRA ↓, Treg ↑).</p></div></div>
+      <div class="chap" data-step="1"><b>2</b><div><h3>MNN aligns cohorts &amp; keeps biology</h3><p>Inter-patient technical drift is corrected while paired blood-vs-tumor shifts hold in <b>6 / 6 patients</b> (CD8 exh ↑, CD8 effector ↓, Treg ↑).</p></div></div>
       <div class="chap omiq-chap" data-step="2"><b>3</b><div><h3>Comparison vs Cata's OMIQ analysis</h3><p>Directional agreement in <b>6 / 6 patients</b>; cluster median marker-profile correlation <b>r = 0.91 (CD8)</b> and <b>r = 0.95 (CD4)</b> across 33 matched clusters.</p></div></div>
     </div>
   </div>
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
 
-<section class="slide" id="s-deps" data-time="70" data-title="Dependency tracking avoids stale outputs and redundant runs">
-  <h1>Dependency tracking avoids <em>stale outputs and redundant runs</em></h1>
-  <div class="body" style="gap:40px;align-items:flex-start;margin-top:26px">
-    <div class="tour">
-      <div class="tour-screen"><span class="tag blue tour-badge">FlowCV · real screens</span>
-        <div class="tour-world"><img class="tour-img on" data-img="dp3-0-canvas.jpg" src="assets/app/dp3-0-canvas.jpg" alt=""><img class="tour-img" alt=""><i class="tour-cur"></i></div>
-        <div class="run-stage" aria-hidden="true">
-          <video src="assets/video/deps-run-1p5x.mp4" poster="assets/video/deps-run-poster.jpg" muted playsinline preload="auto"></video>
-          <div class="run-watch">
-            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="face"/><circle cx="50" cy="50" r="46" class="sweep" pathLength="100"/><g class="ticks"><line x1="50" y1="6" x2="50" y2="13" transform="rotate(0 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(12 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(24 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(36 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(48 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(60 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(72 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(84 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(96 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(108 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(120 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(132 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(144 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(156 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(168 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(180 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(192 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(204 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(216 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(228 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(240 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(252 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(264 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(276 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(288 50 50)"/><line x1="50" y1="6" x2="50" y2="13" transform="rotate(300 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(312 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(324 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(336 50 50)"/><line x1="50" y1="6" x2="50" y2="10" transform="rotate(348 50 50)"/></g><line x1="50" y1="50" x2="50" y2="12" class="hand"/><circle cx="50" cy="50" r="3.2" class="hub"/></svg>
-            <div class="run-read"><b class="run-time">0.0 s</b><span>real run time · shown at 1.5×</span>
-              <ol class="run-steps"><li data-t="0">Queued</li><li data-t="1.82">Starting the run</li><li data-t="14.41">FlowSOM running</li><li data-t="19.9">Done · 1/1 modules</li></ol></div>
-          </div>
-        </div>
-      </div>
-      <p class="tour-cap"></p>
-    </div>
-    <div class="col grow chaps tour-side">
-      <div class="chap"><b>1</b><div><h3>Change one parameter</h3><p>FlowSOM: 6 → 8 groups, in the module's own Studio.</p></div></div>
-      <div class="chap"><b>2</b><div><h3>Recompute the clustering</h3><p>A partial run. UMAP is kept as it was; Review, Figure and Export wait for the new result.</p></div></div>
-      <div class="chap"><b>3</b><div><h3>Preserve upstream results</h3><p>FlowSOM now has 8 groups, computed in 5 s. Nothing upstream was computed again.</p></div></div>
-      <div class="dep-proof" data-step="3"><span class="k">Checked with the engine · same 6,000 cells</span>
-        <ul><li>Scaling cofactor 150 → 5: old results are <b>refused</b> for reuse.</li>
-        <li>Recomputing only the dependent steps gives the <b>same labels and the same exported file</b> as recomputing everything.</li>
-        <li>The cofactor change moved <b>33%</b> of the cells to another group.</li></ul></div>
-      <i class="mk" data-step="1"></i><i class="mk" data-step="2"></i>
-    </div>
-  </div>
-  <div class="foot"><span class="src">Public example panel: FlowSOM (Van Gassen et al., <em>Cytometry A</em> 2015; Couckuyt et al., <em>Bioinformatics</em> 2024).</span><span class="num"></span></div>
-</section>
-
 <section class="slide" id="s-rccsteps" data-time="95" data-title="High-dimensional clustering resolves blood–tumor T-cell shifts">
   <h1>High-dimensional clustering resolves <em>blood–tumor T-cell shifts</em></h1>
   <div class="body" style="flex-direction:column;gap:8px;margin-top:22px">
     <canvas id="rs-cv" width="3424" height="1500" style="width:1712px;height:750px"></canvas>
-    <div class="rs-leg" data-step="1"><span><i style="background:#93c5fd"></i>CD8 naive / central memory</span><span><i style="background:#0891b2"></i>CD8 TEMRA</span><span><i style="background:#67e8f9"></i>CD8 effector memory</span><span><i style="background:#86efac"></i>CD8 resident</span><span><i style="background:#7c3aed"></i>CD8 resident, exhausted</span><span><i style="background:#fde68a"></i>CD4 naive / central memory</span><span><i style="background:#f97316"></i>CD4 cytotoxic</span><span><i style="background:#fdba74"></i>CD4 memory</span><span><i style="background:#a3a3a3"></i>CD4 resident</span><span><i style="background:#db2777"></i>CD4 regulatory (Treg)</span></div>
+    <div class="rs-leg" data-step="1"><span><i style="background:#93c5fd"></i>CD8 naive / central memory</span><span><i style="background:#0891b2"></i>CD8 effector</span><span><i style="background:#67e8f9"></i>CD8 effector memory</span><span><i style="background:#86efac"></i>CD8 resident</span><span><i style="background:#7c3aed"></i>CD8 resident, exhausted</span><span><i style="background:#fde68a"></i>CD4 naive / central memory</span><span><i style="background:#f97316"></i>CD4 cytotoxic</span><span><i style="background:#fdba74"></i>CD4 memory</span><span><i style="background:#a3a3a3"></i>CD4 resident</span><span><i style="background:#db2777"></i>CD4 regulatory (Treg)</span></div>
     <i class="mk" data-step="2"></i><i class="mk" data-step="3"></i>
   </div>
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
@@ -304,14 +271,13 @@
         <li><span>D</span><div><h3>CD8 composition</h3><p>Stacked percentages for blood and tumor.</p></div></li>
       </ol>
       <p class="figure-reading" id="fig-src" aria-live="polite"></p>
-      <div class="figure-ai-result" data-step="6" tabindex="-1">
+      <div class="figure-ai-result" data-step="2" tabindex="-1">
         <p class="figure-ai-result-title">Edited with the Figure assistant</p>
         <ul><li><b>B</b><span>Axis values hidden</span></li><li><b>C</b><span>Magma colormap</span></li><li><b>C</b><span>Min / Max colorbar labels</span></li><li><b>21</b><span>Titles hidden, larger points and axis titles: one request</span></li></ul>
         <button class="figure-ai-replay" data-ai-replay type="button">Replay assistant demo <span aria-hidden="true">↻</span></button>
       </div>
-      <div class="figure-export" data-step="6"><strong>Compose once, export the figure.</strong><p>PNG · SVG · PDF</p></div>
-      <i class="mk" data-step="1"></i><i class="mk" data-step="2"></i><i class="mk" data-step="3"></i>
-      <i class="mk" data-step="4"></i><i class="mk" data-step="5"></i><i class="mk" data-step="6"></i>
+      <div class="figure-export" data-step="2"><strong>Compose once, export the figure.</strong><p>PNG · SVG · PDF</p></div>
+      <i class="mk" data-step="1"></i><i class="mk" data-step="2"></i>
     </div>
   </div>
   <div class="figure-ai-demo" hidden inert role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="figure-ai-title" tabindex="-1" data-clickable>
@@ -517,12 +483,11 @@
       <div class="cc3-card"><h2>Research and teaching access</h2><p>Institutional web access supports research and teaching; code and installer release are planned.</p><div class="cc3-tags">institutional access · web platform</div></div>
     </div>
     <div class="cc3-next" data-step="1">
-      <div class="ic">Validation and release priorities</div>
+      <div class="ic">Next steps</div>
       <div class="cc3-road">
-        <div><h3>Method comparison</h3><p>More datasets and laboratories; cell-by-cell comparison with OMIQ.</p></div>
-        <div><h3>Clinical integration</h3><p>Link tumor CD8 states and exhaustion ratios to clinical outcomes.</p></div>
-        <div><h3>Panel-specific validation</h3><p>Automated gating checked on our own panels.</p></div>
-        <div><h3>Release</h3><p>Public repository and Windows installer.</p></div>
+        <div><h3>Training courses</h3><p>Hands-on courses and workshops to teach FlowCV workflows for research and teaching.</p></div>
+        <div><h3>Immunology community input</h3><p>Feedback from immunologists to guide methods, panel support, and everyday usability.</p></div>
+        <div><h3>New scientist-driven features</h3><p>New analytical tools and capabilities built directly around scientists' daily needs.</p></div>
       </div>
     </div>
   </div>
@@ -607,23 +572,23 @@ window.PRESENTER = {
 <script src="data/spectral-rcc.js?v=20261130-v2"></script>
 <script src="data/rcc-dims.js"></script>
 <script src="data/cd8-figure-markers.js?v=20261120-polish"></script>
-<script src="code/figure-assistant-demo.js?v=20261130-ai"></script>
+<script src="code/figure-assistant-demo.js?v=20261201-v7"></script>
 <script src="data/rcc-cd8-umap-detail.js"></script>
 <script src="code/point-cloud.js?v=20261120-allcells"></script>
-<script src="code/figs.js?v=20261201-v5"></script>
-<script src="data/batch-omiq.js?v=20261130-v4"></script>
+<script src="code/figs.js?v=20261201-v7"></script>
+<script src="data/batch-omiq.js?v=20261201-v7"></script>
 <script src="data/rcc-patients.js"></script>
 <script src="data/rcc-cd8-umap.js"></script>
 <script src="data/rcc-cd8-umap-12k.js"></script>
 <script src="data/pseudotime-cd8.js"></script>
-<script src="code/rcc-slides.js?v=20261201-v5"></script>
-<script src="data/rcc-steps.js?v=20261130-v3"></script>
+<script src="code/rcc-slides.js?v=20261201-v7"></script>
+<script src="data/rcc-steps.js?v=20261201-v7"></script>
 <script src="code/rcc-steps-fig.js?v=20261120-axis"></script>
 <script src="data/rcc-trajectories.js"></script>
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>
 <script src="code/apptour.js?v=20261130-v4"></script>
-<script src="data/presenter-notes.js?v=20261201-v6"></script>
+<script src="data/presenter-notes.js?v=20261201-v7"></script>
 <script src="code/deck.js?v=20261129-keymsg"></script>
 <script src="code/presenter-tools.js?v=20261129-final"></script>
 </body>

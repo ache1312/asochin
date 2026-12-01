@@ -1152,7 +1152,7 @@ p .saved { margin: 0 8px 0 0; }
 #s-concl .cc3-tags { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--blue); }
 #s-concl .cc3-next { background: var(--blue-soft); border-radius: 22px; padding: 26px 32px; display: flex; flex-direction: column; gap: 14px; }
 #s-concl .cc3-next > .ic { font-size: 22px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
-#s-concl .cc3-road { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
+#s-concl .cc3-road { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
 #s-concl .cc3-road h3 { font-size: 28px; margin: 0 0 6px; }
 #s-concl .cc3-road h3::before { content: "→ "; color: var(--blue); }
 #s-concl .cc3-road p { font-size: 22px; line-height: 1.35; color: var(--ink-2); margin: 0; }
@@ -1323,9 +1323,19 @@ p .saved { margin: 0 8px 0 0; }
 
 /* s-rcc · sample source next to the analysis note (logo kept inside the card) */
 #s-rcc .rcc-foot { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+#s-rcc .rcc-foot.rcc-foot-right { justify-content: flex-end; }
 #s-rcc .rcc-foot .rcc-track-note { margin: 0; flex: 1 1 auto; }
 #s-rcc .rcc-source { display: flex; align-items: center; gap: 12px; flex: none; color: var(--muted); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
 #s-rcc .rcc-source img { height: 46px; width: auto; display: block; }
+
+/* s-dims: real overflowing 17-marker pairwise plot -> 50-marker 1,225-plot scale view */
+#s-dims .dims-stage { position: relative; width: 940px; height: 750px; flex: none; overflow: hidden; border-radius: 14px; border: 1.5px solid var(--line-2); background: #fff; box-shadow: 0 12px 34px rgba(15,23,42,.08); }
+#s-dims .dims-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+#s-dims .dims-layer.on { opacity: 1; }
+#s-dims .dims-facts { gap: 18px; }
+#s-dims .dims-facts .fact { padding: 20px 24px; }
+#s-dims .dims-facts .fact b { font-size: 27px; }
+#s-dims .dims-facts .fact > span { font-size: 21px; line-height: 1.35; }
 
 /* s-unique: 6 standout FlowCV-only capabilities (3x2 grid + landscape contrast banner) */
 #s-unique .uq-sub { margin: 8px 0 0; font-size: 24px; line-height: 1.3; color: var(--ink-2); }
