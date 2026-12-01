@@ -416,7 +416,7 @@ window.DECK_NOTES = {
         {
           "show": "Side-by-side UMAPs: FlowCV from scratch vs 2025 OMIQ",
           "point": "Same 12-population legend (~37k CD8 cells): 12/12 populations, r = 0.999 (markers & frequencies), median diff 0.4 pp, 6/6 patients.",
-          "bridge": "Now that we know one workflow reproduces the full pipeline, let's examine the T-cell biology across the cohort."
+          "bridge": "Once the analysis outputs are ready, let's see how Figure Studio turns them into publication plots."
         }
       ],
       "es": [
@@ -427,7 +427,55 @@ window.DECK_NOTES = {
         {
           "show": "UMAPs lado a lado: FlowCV desde cero vs OMIQ 2025",
           "point": "Misma leyenda de 12 poblaciones (~37k células): 12/12 recuperadas, r = 0.999 en marcadores y abundancias, Δ mediana 0.4 pp, 6/6 pacientes.",
-          "bridge": "Now that we know one workflow reproduces the full pipeline, let's examine the T-cell biology across the cohort."
+          "bridge": "Once the analysis outputs are ready, let's see how Figure Studio turns them into publication plots."
+        }
+      ]
+    }
+  },
+  "s-figstudio": {
+    "summary": {
+      "en": "Figure Studio builds 30 cytometry plot types natively, groups panels into synced Compare Groups, auto-permutes across markers or metadata, and exports to SVG, PDF, .pptx, Prism .pzfx, and 3D HTML.",
+      "es": "Figure Studio crea 30 tipos de gráficos nativos, agrupa paneles en Compare Groups sincronizados, permuta automáticamente por marcador o metadatos y exporta a SVG, PDF, .pptx, Prism .pzfx y 3D HTML."
+    },
+    "en": [
+      "Once the workflow finishes, Figure Studio builds figures directly from saved results, without exporting tables to external software.\n\nFlowCV supports thirty native cytometry plot types across six families: single-cell density, contour, and 3D UMAPs; expression heatmaps, biological dot plots, histograms, violins, boxplots, and radar plots; stacked bars and paired dumbbells for abundance; plus volcano plots, forest plots, SOM and gating trees, pseudotime curves, and cell-cycle QC.",
+      "Rather than formatting each panel individually, users can group plots into synced Compare Groups to keep axes, scales, fonts, and sizes aligned. You can copy exact population color palettes across panels by cluster ID, or automatically permute one plot across every marker, tissue, or patient in a grid.",
+      "Every visual parameter remains flexible, from arcsinh or logicle display scales to thresholds, point sizes, and reusable page templates including PDF reports per sample. Figures export directly to SVG, PDF, PowerPoint, GraphPad Prism, and interactive 3D HTML. Because all panels share this structured layout model, we can also style dozens of linked plots together with the Figure assistant."
+    ],
+    "es": [
+      "Una vez completado el análisis, Figure Studio arma las figuras directamente desde los resultados guardados, sin exportar tablas a programas externos.\n\nFlowCV soporta treinta tipos de gráficos nativos en seis familias: densidad, contorno y UMAP 3D; heatmaps, dot plots biológicos, histogramas, violines, boxplots y radar; barras apiladas y dumbbells pareados de abundancia; además de volcano, forest, árboles SOM y de gating, curvas de pseudotiempo y control de ciclo celular.",
+      "En lugar de formatear cada panel uno por uno, puedes agrupar gráficos en Compare Groups sincronizados para alinear ejes, escalas, tipografías y tamaños. También puedes copiar paletas exactas por identidad de población entre paneles, o permutar automáticamente un gráfico por cada marcador, tejido o paciente.",
+      "Cada parámetro visual es flexible, desde escalas arcsinh o logicle hasta umbrales, tamaños de punto y plantillas reutilizables con reportes PDF por muestra, exportando directo a SVG, PDF, PowerPoint, GraphPad Prism y 3D HTML interactivo. Como todos los paneles comparten este modelo estructurado, ahora podemos formatear decenas de gráficos juntos con el Figure assistant."
+    ],
+    "cues": {
+      "en": [
+        {
+          "show": "12-plot Figure Studio gallery (left) + 6 families card (right)",
+          "point": "30 native plot types: Density, Contour, 3D UMAP, Heatmap, Bio Dot Plot, Violin/Box, Stacked Bar, Dumbbell, Volcano, Forest, SOM/Gating Trees."
+        },
+        {
+          "show": "Blue Compare Group selection frame (4 synced panels)",
+          "point": "Group panels to sync axes, fonts, and sizes; copy exact population palettes; auto-permute grids across markers, tissues, or patients."
+        },
+        {
+          "show": "Bottom parameter & export bar + Card 3",
+          "point": "Full control (arcsinh/logicle, thresholds, templates, PDF/sample) + export to SVG, PDF, .pptx, Prism .pzfx, 3D HTML.",
+          "bridge": "Because every panel shares these structured settings, let's see how the Figure assistant styles linked plots in one step."
+        }
+      ],
+      "es": [
+        {
+          "show": "Galería de 12 gráficos (izq) + 6 familias (der)",
+          "point": "30 tipos nativos: Densidad, Contorno, UMAP 3D, Heatmap, Bio Dot Plot, Violín/Box, Barras, Dumbbell, Volcano, Forest y Árboles SOM/Gating."
+        },
+        {
+          "show": "Marco azul Compare Group (4 paneles sincronizados)",
+          "point": "Agrupar gráficos para sincronizar ejes, tamaños y paletas por población; auto-permutar grillas por marcador, tejido o paciente."
+        },
+        {
+          "show": "Barra inferior de parámetros y exportación + Tarjeta 3",
+          "point": "Escalas arcsinh/logicle, plantillas, PDF por muestra y exportación a SVG, PDF, .pptx, Prism .pzfx y 3D HTML.",
+          "bridge": "Because every panel shares these structured settings, let's see how the Figure assistant styles linked plots in one step."
         }
       ]
     }

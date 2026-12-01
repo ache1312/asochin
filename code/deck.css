@@ -1258,7 +1258,28 @@ p .saved { margin: 0 8px 0 0; }
 #s-share .sh-layouts p { font-size: 20px; line-height: 1.35; margin: 0; color: var(--ink-2); }
 #s-rccres #rp-mode { align-self: flex-start; }
 #s-rccres #rp-mode button { font-size: 20px; }
-/* ccRCC four-steps slide (Challenge 1 resolved across all 138k T cells) */
+/* slide 10: Figure Studio plot gallery & grouping */
+#s-figstudio .fs-body { gap: 34px; align-items: flex-start; margin-top: 24px; }
+#s-figstudio .fs-stage { width: 1120px; flex: 0 0 1120px; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line-2); background: #f8fafc; box-shadow: 0 14px 40px rgba(15,23,42,.11); }
+#s-figstudio #fs-gallery-cv { display: block; width: 1120px; height: 725px; }
+#s-figstudio .fs-side { gap: 14px; }
+#s-figstudio .fs-card { background: #fff; border: 1.5px solid var(--line-2); border-radius: 14px; padding: 15px 18px 16px; display: flex; flex-direction: column; gap: 7px; transition: border-color .18s, box-shadow .18s; }
+#s-figstudio .fs-card.on { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.13); }
+#s-figstudio .fs-card.exp.on { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.14); }
+#s-figstudio .fs-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#s-figstudio .fs-eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #2563eb; }
+#s-figstudio .fs-card.exp .fs-eyebrow { color: #15803d; }
+#s-figstudio .fs-badge { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+#s-figstudio .fs-card.exp .fs-badge { background: #dcfce7; color: #166534; border-color: #86efac; }
+#s-figstudio .fs-card h3 { margin: 0; font-size: 21px; line-height: 1.18; color: var(--ink); font-weight: 700; }
+#s-figstudio .fs-card p { margin: 0; font-size: 16.5px; line-height: 1.35; color: var(--ink-2); }
+#s-figstudio .fs-fams { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+#s-figstudio .fs-fams > div { display: grid; grid-template-columns: 10px 136px minmax(0, 1fr); align-items: baseline; gap: 8px; font-size: 15px; line-height: 1.28; padding: 5px 8px; border-radius: 8px; background: #f8fafc; border: 1px solid var(--line); }
+#s-figstudio .fs-fams i { width: 8px; height: 8px; border-radius: 50%; align-self: center; }
+#s-figstudio .fs-fams b { font-weight: 700; color: var(--ink); white-space: nowrap; }
+#s-figstudio .fs-fams span { color: var(--muted); }
+
+/* ccRCC four-steps slide (backup R1: Challenge 1 resolved across all 138k T cells) */
 #s-rccsteps .rs-kicker { margin: 8px 0 0; font-size: 20px; color: var(--muted); display: flex; align-items: center; gap: 12px; }
 #s-rccsteps .rs-kicker span { font-size: 13.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 3px 11px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
 #s-rccsteps .rs-takeaways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }

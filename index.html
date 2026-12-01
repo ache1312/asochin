@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowCV: integrated analysis of high-dimensional flow cytometry · ASOCHIN 2026</title>
 <link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="code/deck.css?v=20261201-v17">
+<link rel="stylesheet" href="code/deck.css?v=20261201-v18">
 <link rel="stylesheet" href="code/presenter-tools.css?v=20261129-final">
 </head>
 <body class="deck-spectral">
@@ -29,8 +29,8 @@
 </section>
 
 
-<section class="slide act1" id="s-spec" data-time="65" data-title="Spectral cytometry expands panels and shifts the bottleneck">
-  <h1>Spectral cytometry expands panels <em>and shifts the bottleneck</em></h1>
+<section class="slide act1" id="s-spec" data-time="65" data-title="More markers per cell make data analysis the main limit">
+  <h1>More markers per cell make <em>data analysis the main limit</em></h1>
   <p class="say"><span data-at="0">A <b>T cell from a renal tumor</b>: <b>64 detectors</b> capture its full fluorescence spectrum.</span><span data-at="1"><b>Single-stain controls</b> provide <b>18 reference signatures</b> for this panel.</span><span data-at="2"><b>Spectral unmixing</b> separates overlapping signals into one intensity per fluorophore.</span><span data-at="3"><b>More markers in one tube</b> (including autofluorescence): FlowCV supports conventional panels too; here we focus on spectral.</span><span data-at="4">The bottleneck shifts from acquisition to analysis: <b>phenotypic complexity, data reuse and method integration</b>.</span></p>
   <div class="body" style="gap:36px;margin-top:22px;align-items:flex-start">
     <div class="col" style="width:1080px;gap:20px">
@@ -63,8 +63,8 @@
 </section>
 
 
-<section class="slide act1" id="s-dims" data-time="65" data-title="Dozens of markers overflow manual 2D inspection">
-  <h1>Dozens of markers <em>overflow manual 2D inspection</em></h1>
+<section class="slide act1" id="s-dims" data-time="65" data-title="Manual 2D gating misses most marker combinations">
+  <h1>Manual 2D gating misses <em>most marker combinations</em></h1>
   <div class="body" style="gap:44px;align-items:flex-start;margin-top:24px">
     <div class="dims-stage">
       <img class="dims-layer on" src="assets/img/pairwise-17-overflow.jpg?v=20261201-v13" alt="Real 17-marker ccRCC tumor pairwise matrix after unmixing and compensation showing 136 2D scatterplots overflowing the screen">
@@ -81,8 +81,8 @@
 </section>
 
 
-<section class="slide act1" id="s-gold" data-time="55" data-title="High-volume cytometry requires scalable, reusable context">
-  <h1>High-volume cytometry requires <em>scalable, reusable context</em></h1>
+<section class="slide act1" id="s-gold" data-time="55" data-title="Raw FCS files alone cannot reproduce or reuse a study">
+  <h1>Raw FCS files alone cannot <em>reproduce or reuse a study</em></h1>
   <div class="body ctx-body">
     <div class="col ctx-stage">
       <div class="ctx-disk">
@@ -137,8 +137,8 @@
 </section>
 
 
-<section class="slide act1" id="s-gap" data-time="65" data-title="From unmixing to figures: fragmented tools break traceability">
-  <h1>From unmixing to figures: <em>fragmented tools break traceability</em></h1>
+<section class="slide act1" id="s-gap" data-time="65" data-title="Separate programs break the link from data to figures">
+  <h1>Separate programs break <em>the link from data to figures</em></h1>
   <div class="body" style="flex-direction:column;gap:16px;margin-top:30px">
     <div class="routes">
       <div class="rh"></div><div class="rh">Signal<small>compensation · unmixing</small></div><div class="rh">Gating</div><div class="rh">Exploration<small>UMAP · clustering</small></div><div class="rh">Statistics and plots</div>
@@ -164,8 +164,8 @@
 </section>
 
 
-<section class="slide" id="s-rcc" data-time="50" data-title="Six paired ccRCC patients resolve blood and tumor T-cell states" data-generated-illustrations>
-  <h1>Six paired ccRCC patients resolve <em>blood and tumor T-cell states</em></h1>
+<section class="slide" id="s-rcc" data-time="50" data-title="Our test case: paired blood and tumor from 6 ccRCC patients" data-generated-illustrations>
+  <h1>Our test case: <em>paired blood and tumor from 6 ccRCC patients</em></h1>
   
   <div class="body rcc-fig">
     <div class="card rcc-a">
@@ -198,8 +198,8 @@
 </section>
 
 
-<section class="slide" id="s-workflow" data-time="55" data-title="One workflow connects FCS, unmixing, batch and figures">
-  <h1>One workflow connects <em>FCS, unmixing, batch and figures</em></h1>
+<section class="slide" id="s-workflow" data-time="55" data-title="FlowCV connects the entire analysis in one workflow">
+  <h1>FlowCV connects <em>the entire analysis in one workflow</em></h1>
   <div class="body" style="gap:40px;align-items:flex-start;margin-top:26px">
     <div class="tour">
       <div class="tour-screen"><span class="tag blue tour-badge">FlowCV · ccRCC cohort · real loaded workflow</span>
@@ -217,8 +217,8 @@
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
 
-<section class="slide" id="s-unmixing" data-time="70" data-title="Spectral Unmixing resolves overlapping signatures cleanly">
-  <h1>Spectral Unmixing resolves <em>overlapping signatures cleanly</em></h1>
+<section class="slide" id="s-unmixing" data-time="70" data-title="Spectral unmixing cleanly separates markers across patients">
+  <h1>Spectral unmixing cleanly <em>separates markers across patients</em></h1>
   <div class="body" style="gap:40px;align-items:flex-start;margin-top:26px">
     <div class="tour">
       <div class="unmix-stage">
@@ -240,8 +240,8 @@
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">FlowCV Spectral Unmixing Studio &amp; real human ccRCC PBMC samples (P1–P3, 64-detector Cytek Aurora) · Hidalgo et al., <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
 
-<section class="slide" id="s-batch" data-time="85" data-title="Parallel workflow branches replicate the 2025 OMIQ analysis">
-  <h1>Parallel workflow branches <em>replicate the 2025 OMIQ analysis</em></h1>
+<section class="slide" id="s-batch" data-time="85" data-title="One FlowCV workflow replicates our 2025 OMIQ analysis">
+  <h1>One FlowCV workflow <em>replicates our 2025 OMIQ analysis</em></h1>
   <div class="body" style="gap:36px;align-items:flex-start;margin-top:26px">
     <div class="tour">
       <div class="batch-stage">
@@ -378,29 +378,42 @@
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Real human ccRCC tumor CD8⁺ T cells (6 tumors, 36,894 cells, 12 populations) · Hidalgo et al., <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
 
-<section class="slide" id="s-rccsteps" data-time="80" data-title="Resolving 17-marker complexity across all 138,000 T cells">
-  <h1>Resolving 17-marker complexity <em>across all 138,000 T cells</em></h1>
-  <p class="rs-kicker"><span>Challenge 1 resolved</span> 17 markers · 138,024 paired CD4⁺ &amp; CD8⁺ T cells · 10 populations analyzed jointly instead of 136 manual 2D plots</p>
-  <div class="body" style="flex-direction:column;gap:14px;margin-top:14px">
-    <canvas id="rs-cv" width="3424" height="1272" style="width:1712px;height:636px"></canvas>
-    <div class="rs-takeaways" data-step="2">
-      <div class="rs-tcard" style="border-color:#7c3aed"><b style="color:#7c3aed">&lt;1% → 33%</b><div><strong>CD8 resident, exhausted</strong><span>Strongest expansion in renal tumors</span></div></div>
-      <div class="rs-tcard" style="border-color:#0891b2"><b style="color:#0891b2">32% → 5%</b><div><strong>CD8 effector (circulating)</strong><span>Depleted from blood into tumor tissue</span></div></div>
-      <div class="rs-tcard" style="border-color:#db2777"><b style="color:#db2777">4% → 8% (2×)</b><div><strong>CD4 regulatory (Treg)</strong><span>Plus CD4 resident (&lt;1% → 17%) enriched in tumor</span></div></div>
-      <div class="rs-tcard hi"><b style="color:#1d4ed8">CD4 + CD8</b><div><strong>Full T-cell landscape in 1 view</strong><span>Next: zoom into CD8 for publication figures</span></div></div>
+<section class="slide" id="s-figstudio" data-time="75" data-title="Build and group 30 plot types in one Figure Studio">
+  <h1>Build and group 30 plot types <em>in one Figure Studio</em></h1>
+  <div class="body fs-body">
+    <div class="fs-stage">
+      <canvas id="fs-gallery-cv" width="2240" height="1450" style="width:1120px;height:725px" role="img" aria-label="FlowCV Figure Studio gallery showing 12 representative cytometry plot types from 30 available plots, compare groups, and export options"></canvas>
     </div>
-    <i class="mk" data-step="1"></i>
+    <div class="col grow fs-side">
+      <div class="fs-card on">
+        <div class="fs-card-top"><span class="fs-eyebrow">30 plot types</span><span class="fs-badge">6 families</span></div>
+        <h3>Every cytometry plot in one studio</h3>
+        <div class="fs-fams">
+          <div><i style="background:#2563eb"></i><b>Single-cell &amp; 3D</b><span>Density · Contour · 2D &amp; 3D UMAP · Cross-check</span></div>
+          <div><i style="background:#059669"></i><b>Expression</b><span>Heatmap · Bio Dot Plot · Histogram · Violin · Box · Radar</span></div>
+          <div><i style="background:#7c3aed"></i><b>Abundance</b><span>Stacked Bar · Paired Dumbbell · Abundance Box &amp; Violin</span></div>
+          <div><i style="background:#d97706"></i><b>Stats &amp; Trees</b><span>Volcano · Forest · SOM &amp; Gating Trees · Pseudotime · Cell Cycle</span></div>
+        </div>
+      </div>
+
+      <div class="fs-card grp" data-step="1">
+        <div class="fs-card-top"><span class="fs-eyebrow">Grouping &amp; Sync</span><span class="fs-badge">Compare Groups</span></div>
+        <h3>Group panels, sync palettes &amp; auto-permute</h3>
+        <p>Select multiple plots into a synced <b>Compare Group</b> to lock axes, scales, fonts, and sizes. Copy exact <b>population palettes</b> across panels, or auto-permute one plot across every <b>marker, tissue, or patient</b>.</p>
+      </div>
+
+      <div class="fs-card exp" data-step="2">
+        <div class="fs-card-top"><span class="fs-eyebrow">Flexibility &amp; Export</span><span class="fs-badge">Templates &amp; Batch</span></div>
+        <h3>Full parameter control, ready for AI styling</h3>
+        <p>Tune <b>arcsinh / logicle</b> scales, thresholds, point sizes, and reusable <b>page templates</b> (including <b>PDF per sample</b>). Export to <b>SVG, PDF, .pptx, Prism .pzfx, and 3D HTML</b>.</p>
+      </div>
+    </div>
   </div>
-  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
-  
+  <div class="foot"><span class="src">FlowCV Figure Studio production catalog: 30 native plot types, Compare Groups, metadata permutations, and multi-format export.</span><span class="num"></span></div>
 </section>
 
-
-
-
-
-<section class="slide guided-figure" id="s-figure" data-time="80" data-title="Linked CD8 panels remain traceable to analysis outputs" data-guided-figure data-assistant-demo>
-  <h1>Linked CD8 panels remain <em>traceable to analysis outputs</em></h1>
+<section class="slide guided-figure" id="s-figure" data-time="80" data-title="Style linked publication figures without touching the data" data-guided-figure data-assistant-demo>
+  <h1>Style linked publication figures <em>without touching the data</em></h1>
   <div class="body linked-figure-body">
     <div class="linked-figure-wrap" id="fig-map" data-panel-bounds="[[4,4,623,397],[643,4,653,397],[4,408,1292,336]]">
       <img class="linked-figure-image" src="assets/img/cd8-linked-figure.svg?v=20261201-v14" width="1300" height="748" alt="Three linked views of CD8 T cells from paired blood and tumor. A, UMAP by patient and sample composition. B, median marker profiles heatmap by CD8 phenotype. C, shared blood and tumor CD8 cell map alongside pooled tissue composition." draggable="false">
@@ -461,8 +474,8 @@
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
 </section>
 
-<section class="slide" id="s-rccres" data-time="90" data-title="Inferred CD8 exhaustion trajectory on a rotating 3D UMAP">
-  <h1>Inferred CD8 exhaustion trajectory <em>on a rotating 3D UMAP</em></h1>
+<section class="slide" id="s-rccres" data-time="90" data-title="3D trajectory maps CD8 T cells from naive to exhausted">
+  <h1>3D trajectory maps CD8 T cells <em>from naive to exhausted</em></h1>
   <div class="body umap3d-hero">
     <div class="umap3d-stage">
       <canvas id="rp-umap" width="2400" height="1480" style="width:1200px;height:740px" role="img" aria-label="Rotating 3D UMAP of CD8 T cells colored by inferred pseudotime"></canvas>
@@ -483,7 +496,7 @@
 </section>
 
 
-<section class="slide dark" id="s-ctend" data-time="65" data-title="One 3D map links phenotype, tissue, pseudotime and markers">
+<section class="slide dark" id="s-ctend" data-time="65" data-title="Explore cell types, tissue, trajectories, and markers in 3D">
   <canvas id="ctend3d" width="3840" height="2160" style="width:1920px;height:1080px"></canvas>
   <div class="ct-panel" data-clickable>
     <div class="ct-modes" role="group" aria-label="Color cells by">
@@ -501,14 +514,14 @@
       <div class="ct-traj-list"></div>
     </div>
   </div>
-  <div class="ct-head"><h1>One 3D map links <em>phenotype, tissue, pseudotime and markers</em></h1></div>
+  <div class="ct-head"><h1>Explore cell types, tissue, <em>trajectories, and markers in 3D</em></h1></div>
   <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
   
 </section>
 
 
-<section class="slide" id="s-unique" data-time="115" data-title="Capabilities not found in any other cytometry software">
-  <h1>Capabilities <em>not found in any other</em> cytometry software</h1>
+<section class="slide" id="s-unique" data-time="115" data-title="Six FlowCV features not combined in other cytometry tools">
+  <h1>Six FlowCV features not combined <em>in other cytometry tools</em></h1>
   <p class="uq-sub">Six live production capabilities not available together in any other commercial or free tool.</p>
   <div class="body uq-wrap">
     <div class="uq-grid">
@@ -582,8 +595,8 @@
 </section>
 
 
-<section class="slide" id="s-access" data-time="50" data-title="FlowCV runs free on the web for academia or locally via Docker">
-  <h1>FlowCV runs free on the web <em>for academia or locally via Docker</em></h1>
+<section class="slide" id="s-access" data-time="50" data-title="FlowCV is free for academia on the web or your server">
+  <h1>FlowCV is free for academia <em>on the web or your server</em></h1>
   <div class="body acc3">
     <div class="acc3-main">
       <div class="acc3-head"><span class="acc2-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c5 5 5 25 0 30M24 9c-5 5-5 25 0 30"/></svg></span><div><div class="ic">Web access · institutional account</div><h3>Access the web platform</h3></div><img class="acc3-logos" src="assets/img/logo-uss-fcv.png" alt="Universidad San Sebastián · Fundación Ciencia &amp; Vida"></div>
@@ -610,9 +623,9 @@
 </section>
 
 
-<section class="slide global-conclusions" id="s-concl" data-time="70" data-title="FlowCV connects data, analytical decisions and results">
+<section class="slide global-conclusions" id="s-concl" data-time="70" data-title="FlowCV keeps data, decisions, and figures connected">
   <p class="kicker">Conclusions</p>
-  <h1>FlowCV connects <em>data, analytical decisions and results</em></h1>
+  <h1>FlowCV keeps data, decisions, <em>and figures connected</em></h1>
   <div class="body cc3">
     <div class="cc3-row">
       <div class="cc3-card"><h2>Integrated methods</h2><p>Unmixing, gating, clustering and figures are connected in a graphical workflow.</p><div class="cc3-tags">unmixing · gating · clustering · figures</div></div>
@@ -680,6 +693,22 @@
   <div class="foot"><span class="src"></span><span class="num"></span></div>
 </section>
 
+<section class="slide" id="s-rccsteps" data-time="0" data-title="Backup: Joint 17-marker analysis across all 138,000 T cells">
+  <h1>Resolving 17-marker complexity <em>across all 138,000 T cells</em></h1>
+  <p class="rs-kicker"><span>Backup slide · CD4 + CD8</span> 17 markers · 138,024 paired CD4⁺ &amp; CD8⁺ T cells · 10 populations analyzed jointly instead of 136 manual 2D plots</p>
+  <div class="body" style="flex-direction:column;gap:14px;margin-top:14px">
+    <canvas id="rs-cv" width="3424" height="1272" style="width:1712px;height:636px"></canvas>
+    <div class="rs-takeaways" data-step="2">
+      <div class="rs-tcard" style="border-color:#7c3aed"><b style="color:#7c3aed">&lt;1% → 33%</b><div><strong>CD8 resident, exhausted</strong><span>Strongest expansion in renal tumors</span></div></div>
+      <div class="rs-tcard" style="border-color:#0891b2"><b style="color:#0891b2">32% → 5%</b><div><strong>CD8 effector (circulating)</strong><span>Depleted from blood into tumor tissue</span></div></div>
+      <div class="rs-tcard" style="border-color:#db2777"><b style="color:#db2777">4% → 8% (2×)</b><div><strong>CD4 regulatory (Treg)</strong><span>Plus CD4 resident (&lt;1% → 17%) enriched in tumor</span></div></div>
+      <div class="rs-tcard hi"><b style="color:#1d4ed8">CD4 + CD8</b><div><strong>Full T-cell landscape in 1 view</strong><span>All 10 T-cell subsets quantified jointly</span></div></div>
+    </div>
+    <i class="mk" data-step="1"></i>
+  </div>
+  <div class="foot"><span class="src" style="font-size:14.5px;line-height:1.2">Hidalgo et al., “The differentiation and functional landscape of tumor-resident CD8⁺ T cells shapes immunity and clinical outcomes in clear cell renal cell carcinoma,” <em>bioRxiv</em> 2026 (<a href="https://www.biorxiv.org/content/10.64898/2026.03.12.711359v1" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">doi:10.64898/2026.03.12.711359</a>).</span><span class="num"></span></div>
+</section>
+
 </div></div>
 
 <div id="progress"></div>
@@ -723,11 +752,12 @@ window.PRESENTER = {
 <script src="code/rcc-slides.js?v=20261201-v16"></script>
 <script src="data/rcc-steps.js?v=20261201-v7"></script>
 <script src="code/rcc-steps-fig.js?v=20261201-v17"></script>
+<script src="code/fig-studio-gallery.js?v=20261201-v18"></script>
 <script src="data/rcc-trajectories.js"></script>
 <script src="data/rcc-cd8-explorer.js?v=20261120-allcells"></script>
 <script src="code/rcc-traj-fig.js?v=20261129"></script>
 <script src="code/apptour.js?v=20261201-v11"></script>
-<script src="data/presenter-notes.js?v=20261201-v17"></script>
+<script src="data/presenter-notes.js?v=20261201-v18"></script>
 <script src="code/deck.js?v=20261201-v15"></script>
 <script src="code/presenter-tools.js?v=20261129-final"></script>
 </body>
