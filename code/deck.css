@@ -1009,14 +1009,26 @@ p .saved { margin: 0 8px 0 0; }
 #s-batch .bo-pill.omiq { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 #s-batch .bo-chain { width: 100%; font-size: 13.5px; font-weight: 600; color: var(--muted); margin: 3px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #s-batch .bo-plot { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
-#s-batch .bo-plot img { width: auto; max-width: 100%; max-height: 100%; height: 100%; object-fit: contain; display: block; }
-#s-batch .bo-axes { position: absolute; left: 2px; bottom: 0; pointer-events: none; overflow: visible; }
+#s-batch .bo-plot img, #s-batch .bo-plot .bo-cv { width: auto; max-width: 100%; max-height: 100%; height: 100%; object-fit: contain; display: block; }
+#s-batch .bo-plot .bo-cv { position: absolute; inset: 0; margin: auto; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+#s-batch .bo-plot.cv-ready img { opacity: 0; }
+#s-batch .bo-plot.cv-ready .bo-cv { opacity: 1; }
+#s-batch .bo-axes { position: absolute; left: 2px; bottom: 0; pointer-events: none; overflow: visible; z-index: 2; }
 #s-batch .bo-axes text { font: 600 12px 'Source Sans 3', sans-serif; fill: #475569; }
-#s-batch .bo-leg { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 12px; padding: 9px 14px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--line); }
-#s-batch .bo-leg span { display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
-#s-batch .bo-leg i { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(15,23,42,.15); }
-#s-batch .bo-proof { display: flex; align-items: center; justify-content: space-around; gap: 16px; padding: 8px 16px; border-radius: 10px; background: #f0fdf4; border: 1px solid #86efac; font-size: 15.5px; color: #166534; }
-#s-batch .bo-proof b { font-size: 17px; font-weight: 800; margin-right: 4px; color: #15803d; }
+#s-batch .bo-leg-wrap { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 11px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line); }
+#s-batch .bo-fams { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+#s-batch .bo-fam { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font: 700 13.5px 'Source Sans 3', sans-serif; cursor: pointer; transition: background .14s, border-color .14s, color .14s, transform .14s; }
+#s-batch .bo-fam i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+#s-batch .bo-fam:hover { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
+#s-batch .bo-fam.on { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+#s-batch .bo-fam.on i { box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
+#s-batch .bo-hint { margin-left: auto; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+#s-batch .bo-leg { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 8px; }
+#s-batch .bo-leg button { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 9px; border: 1.5px solid #e2e8f0; background: #fff; font: 700 16.5px 'Source Sans 3', sans-serif; color: var(--ink); cursor: pointer; white-space: nowrap; transition: opacity .16s, border-color .14s, background .14s, box-shadow .14s, transform .14s; }
+#s-batch .bo-leg button i { width: 14px; height: 14px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(15,23,42,.18); }
+#s-batch .bo-leg button:hover { border-color: #3b82f6; background: #f8fbff; transform: translateY(-1px); }
+#s-batch .bo-leg button.on { border-color: #2563eb; background: #eff6ff; color: #0f172a; box-shadow: 0 0 0 2px rgba(37,99,235,.16); }
+#s-batch .bo-leg button.dim { opacity: 0.36; }
 #s-batch .br-side { gap: 13px; }
 #s-batch .br-side .chap { padding: 14px 18px; gap: 12px; }
 #s-batch .br-side .chap h3 { font-size: 22px; margin: 0 0 3px; }

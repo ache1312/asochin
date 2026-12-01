@@ -519,6 +519,89 @@
     cluNodes.forEach((cn, i) => drawNode(cn, seg(2820 + i * 130, 380)));
   }
 
+  // Interactive 12-population dual-UMAP layer engine for Slide 9.1 (FlowCV vs OMIQ)
+  const BO_POPS = [
+    [0x73, 0x29, 0x5e], // 0 Exh1
+    [0xe1, 0x87, 0xbb], // 1 Exh2
+    [0x97, 0x83, 0xe6], // 2 Exh3
+    [0xf3, 0x5b, 0x68], // 3 Exh4
+    [0x75, 0xbc, 0x1e], // 4 Trm
+    [0xac, 0xe1, 0x86], // 5 Trm Prog
+    [0x21, 0x8a, 0x21], // 6 Trm Exh
+    [0x54, 0xb5, 0xea], // 7 Act
+    [0x00, 0x45, 0x8e], // 8 Tcirc
+    [0x26, 0x75, 0xab], // 9 Tcirc Tcm
+    [0xab, 0x77, 0x00], // 10 Tcirc Tem
+    [0x8c, 0x48, 0x09], // 11 Tcirc Teff
+  ];
+  const BO_FAMS = {
+    all: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    exh: [0, 1, 2, 3],
+    trm: [4, 5, 6],
+    tcirc: [8, 9, 10, 11],
+  };
+
+  function buildUmapLayers(img) {
+    const W = img.naturalWidth || 920, H = img.naturalHeight || 920;
+    const src = document.createElement("canvas");
+    src.width = W; src.height = H;
+    const sctx = src.getContext("2d", { willReadFrequently: true });
+    sctx.drawImage(img, 0, 0, W, H);
+    const data = sctx.getImageData(0, 0, W, H).data;
+
+    // Precompute ink vectors u_i = (255 - R_i, 255 - G_i, 255 - B_i) for clean white-ray matching
+    const inks = BO_POPS.map(([r, g, b]) => {
+      const ur = 255 - r, ug = 255 - g, ub = 255 - b;
+      return { r, g, b, ur, ug, ub, dot: ur * ur + ug * ug + ub * ub };
+    });
+
+    const ghostData = new ImageData(W, H);
+    const layerDatas = BO_POPS.map(() => new ImageData(W, H));
+    const gd = ghostData.data;
+
+    for (let idx = 0; idx < data.length; idx += 4) {
+      const a0 = data[idx + 3];
+      if (a0 < 8) continue;
+      const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+      const vr = 255 - r, vg = 255 - g, vb = 255 - b;
+      const maxInk = vr > vg ? (vr > vb ? vr : vb) : (vg > vb ? vg : vb);
+      if (maxInk < 10) continue;
+
+      // Soft ghost silhouette pixel (neutral slate gray scaled by pixel darkness)
+      gd[idx] = 176; gd[idx + 1] = 188; gd[idx + 2] = 204;
+      gd[idx + 3] = Math.min(115, Math.round(maxInk * 0.48));
+
+      // Project ink vector onto each palette ray from white -> captures antialiased edges accurately
+      let bestI = 0, bestErr = 1e12, bestT = 1;
+      for (let i = 0; i < 12; i++) {
+        const u = inks[i];
+        let t = (vr * u.ur + vg * u.ug + vb * u.ub) / u.dot;
+        if (t < 0) t = 0;
+        else if (t > 1.08) t = 1.08;
+        const dr = vr - t * u.ur, dg = vg - t * u.ug, db = vb - t * u.ub;
+        const err = dr * dr + dg * dg + db * db;
+        if (err < bestErr) { bestErr = err; bestI = i; bestT = t; }
+      }
+      if (bestErr > 3800) continue; // ignore murky dark/neutral overlap pixels far from any pure population color
+      const ld = layerDatas[bestI].data;
+      const pal = inks[bestI];
+      if (bestT >= 0.85) {
+        ld[idx] = r; ld[idx + 1] = g; ld[idx + 2] = b; ld[idx + 3] = 255;
+      } else {
+        ld[idx] = pal.r; ld[idx + 1] = pal.g; ld[idx + 2] = pal.b;
+        ld[idx + 3] = Math.min(255, Math.round(bestT * 255));
+      }
+    }
+
+    const toCanvas = (imData) => {
+      const c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      c.getContext("2d").putImageData(imData, 0, 0);
+      return c;
+    };
+    return { W, H, full: src, ghost: toCanvas(ghostData), layers: layerDatas.map(toCanvas) };
+  }
+
   FIGS["s-batch"] = {
     init(el) {
       this.el = el;
@@ -529,6 +612,170 @@
       this.k = 0;
       this.raf = 0;
       this.t0 = 0;
+
+      // Interactive dual-UMAP state for #9.1
+      this.umapMaps = [
+        { img: el.querySelector("#bo-img-fc"), cv: el.querySelector("#bo-cv-fc"), data: null },
+        { img: el.querySelector("#bo-img-omiq"), cv: el.querySelector("#bo-cv-omiq"), data: null },
+      ];
+      this.popBtns = [...el.querySelectorAll(".bo-leg button[data-pop]")];
+      this.famBtns = [...el.querySelectorAll(".bo-fam[data-fam]")];
+      this.pinned = new Set();
+      this.hoverSet = null; // Set of indices when hovering a pop or family
+      this.curAlpha = new Float32Array(12).fill(1);
+      this.umapRaf = 0;
+      this.umapLast = 0;
+
+      const syncUi = () => {
+        const active = this.activeSet();
+        const filtering = active !== null;
+        this.popBtns.forEach((b) => {
+          const id = +b.dataset.pop;
+          const isOn = filtering && active.has(id);
+          b.classList.toggle("on", this.pinned.has(id) || (this.hoverSet !== null && this.hoverSet.has(id)));
+          b.classList.toggle("dim", filtering && !isOn);
+        });
+        this.famBtns.forEach((b) => {
+          const f = b.dataset.fam;
+          if (f === "all") {
+            b.classList.toggle("on", this.pinned.size === 0 && !this.hoverSet);
+          } else {
+            const members = BO_FAMS[f];
+            const allPinned = members.every((m) => this.pinned.has(m)) && this.pinned.size === members.length;
+            const exactHover = this.hoverSet && members.length === this.hoverSet.size && members.every((m) => this.hoverSet.has(m));
+            b.classList.toggle("on", !!(allPinned || exactHover));
+          }
+        });
+        this.animateUmaps();
+      };
+      this.syncUmapUi = syncUi;
+
+      this.popBtns.forEach((b) => {
+        const id = +b.dataset.pop;
+        b.addEventListener("pointerenter", () => {
+          this.hoverSet = new Set([id]);
+          syncUi();
+        });
+        b.addEventListener("pointerleave", () => {
+          this.hoverSet = null;
+          syncUi();
+        });
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.hoverSet = null;
+          if (this.pinned.has(id)) this.pinned.delete(id);
+          else this.pinned.add(id);
+          if (this.pinned.size === 12) this.pinned.clear();
+          syncUi();
+        });
+      });
+
+      this.famBtns.forEach((b) => {
+        const f = b.dataset.fam;
+        b.addEventListener("pointerenter", () => {
+          this.hoverSet = f === "all" ? null : new Set(BO_FAMS[f]);
+          syncUi();
+        });
+        b.addEventListener("pointerleave", () => {
+          this.hoverSet = null;
+          syncUi();
+        });
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.hoverSet = null;
+          if (f === "all") {
+            this.pinned.clear();
+          } else {
+            const members = BO_FAMS[f];
+            const allIn = members.every((m) => this.pinned.has(m));
+            if (allIn && this.pinned.size === members.length) {
+              this.pinned.clear();
+            } else {
+              this.pinned = new Set(members);
+            }
+          }
+          syncUi();
+        });
+      });
+    },
+    activeSet() {
+      if (this.hoverSet && this.hoverSet.size > 0) return this.hoverSet;
+      if (this.pinned.size > 0) return this.pinned;
+      return null;
+    },
+    ensureUmapLayers() {
+      this.umapMaps.forEach((m) => {
+        if (m.data || !m.img || !m.cv) return;
+        const build = () => {
+          if (m.data || !m.img.naturalWidth) return;
+          m.data = buildUmapLayers(m.img);
+          m.cv.width = m.data.W;
+          m.cv.height = m.data.H;
+          m.cv.parentElement?.classList.add("cv-ready");
+          this.drawUmaps();
+        };
+        if (m.img.complete && m.img.naturalWidth) build();
+        else m.img.addEventListener("load", build, { once: true });
+      });
+    },
+    drawUmaps() {
+      const active = this.activeSet();
+      const allFull = !active && this.curAlpha.every((v) => v > 0.995);
+      this.umapMaps.forEach((m) => {
+        if (!m.data || !m.cv) return;
+        const ctx2 = m.cv.getContext("2d");
+        const { W, H, full, ghost, layers } = m.data;
+        ctx2.clearRect(0, 0, W, H);
+        ctx2.fillStyle = "#ffffff";
+        ctx2.fillRect(0, 0, W, H);
+        if (allFull) {
+          ctx2.globalAlpha = 1;
+          ctx2.drawImage(full, 0, 0);
+          return;
+        }
+        ctx2.globalAlpha = 1;
+        ctx2.drawImage(ghost, 0, 0);
+        for (let i = 0; i < 12; i++) {
+          const a = this.curAlpha[i];
+          if (a <= 0.01) continue;
+          ctx2.globalAlpha = a;
+          ctx2.drawImage(layers[i], 0, 0);
+        }
+        ctx2.globalAlpha = 1;
+      });
+    },
+    animateUmaps() {
+      this.ensureUmapLayers();
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const active = this.activeSet();
+      if (reduce) {
+        for (let i = 0; i < 12; i++) this.curAlpha[i] = (!active || active.has(i)) ? 1 : 0;
+        this.drawUmaps();
+        return;
+      }
+      if (this.umapRaf) return;
+      this.umapLast = performance.now();
+      const stepFrame = (now) => {
+        const dt = Math.min(0.06, Math.max(0.008, (now - this.umapLast) / 1000));
+        this.umapLast = now;
+        const act = this.activeSet();
+        const rate = 1 - Math.exp(-dt * 14);
+        let moving = false;
+        for (let i = 0; i < 12; i++) {
+          const target = (!act || act.has(i)) ? 1 : 0;
+          const diff = target - this.curAlpha[i];
+          if (Math.abs(diff) > 0.008) {
+            this.curAlpha[i] += diff * rate;
+            moving = true;
+          } else {
+            this.curAlpha[i] = target;
+          }
+        }
+        this.drawUmaps();
+        if (moving) this.umapRaf = requestAnimationFrame(stepFrame);
+        else this.umapRaf = 0;
+      };
+      this.umapRaf = requestAnimationFrame(stepFrame);
     },
     startDag() {
       this.stop();
@@ -547,15 +794,28 @@
       };
       this.raf = requestAnimationFrame(tick);
     },
-    stop() { if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; },
-    enter() { if (this.k === 0) this.startDag(); },
+    stop() {
+      if (this.raf) cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      if (this.umapRaf) cancelAnimationFrame(this.umapRaf);
+      this.umapRaf = 0;
+    },
+    enter() {
+      if (this.k === 0) this.startDag();
+      else this.ensureUmapLayers();
+    },
     leave() { this.stop(); },
     step(n) {
       const k = Math.max(0, Math.min(n, 1));
       this.k = k;
       this.items.forEach((e, i) => { e.classList.toggle("on", i === k); e.classList.toggle("done", i < k); });
       if (this.omiqStage) this.omiqStage.classList.toggle("on", k === 1);
-      if (k === 0) this.startDag(); else this.stop();
+      if (k === 0) this.startDag();
+      else {
+        this.stop();
+        this.ensureUmapLayers();
+        this.drawUmaps();
+      }
       if (this.cap) {
         const caps = [
           "One workflow grows linearly and branches in parallel: <b>6 Batch</b>, <b>8 Embedding</b>, and <b>4 Clustering</b> options with zero file duplication.",
