@@ -866,6 +866,32 @@ p .saved { margin: 0 8px 0 0; }
 .route-legend .tag.code { background: #fff; border: 2px dashed #94a3b8; }
 .route-legend .tag.gui { background: #fde9c8; color: #8a5a12; }
 .route-legend .tag.hopk { background: #fdecec; color: var(--bad); }
+
+/* s-unmixing: Before vs After overlay inside tour-screen on step 2 */
+.unmix-ba { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; transition: opacity .25s ease; display: flex; align-items: center; justify-content: center; }
+.unmix-ba.on { opacity: 1; pointer-events: auto; }
+.unmix-ba canvas { width: 100%; height: 100%; display: block; }
+
+/* s-batch: methods & OMIQ comparison callout cards */
+#s-batch .br-still { background: #f8fafc; }
+#s-batch .br-still img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.batch-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.batch-pills span { padding: 4px 11px; border-radius: 999px; font-size: 16px; font-weight: 600; background: #f1f5f9; color: var(--ink-2); border: 1px solid var(--line-2); }
+.batch-pills span.tested { background: var(--blue-soft); color: var(--blue); border-color: #93c5fd; }
+.batch-omiq { padding: 14px 18px; border-radius: 12px; background: #ecfdf3; border: 1.5px solid #4ade80; }
+.batch-omiq h3 { margin: 0 0 6px; font-size: 20px; color: #166534; }
+.batch-omiq p { margin: 0; font-size: 18px; line-height: 1.38; color: #14532d; }
+
+/* s-rccres: rotating 3D UMAP centerpiece */
+.umap3d-hero { display: flex; gap: 36px; align-items: flex-start; margin-top: 18px; }
+.umap3d-stage { width: 1200px; position: relative; }
+.umap3d-stage canvas { width: 1200px; height: 740px; display: block; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+.umap3d-stage .seg { position: absolute; right: 18px; top: 16px; }
+.umap3d-side { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.umap3d-side .card { padding: 16px 18px; }
+.umap3d-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.umap3d-notes li { padding: 12px 15px; border-radius: 10px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--blue); font-size: 19px; line-height: 1.35; color: var(--ink-2); }
+.umap3d-notes li b { display: block; color: var(--ink); font-size: 20px; margin-bottom: 2px; }
 /* s-gate-app: replaces the recording's caption ("of the total") with the explicit denominator */
 .guided-gating .vid-fix { position: absolute; left: 150px; top: 622px; width: 900px; padding: 14px 24px 16px; white-space: nowrap; background: #fff; border-radius: 12px; box-shadow: 0 8px 26px rgba(15,23,42,.14); font-size: 27px; font-weight: 600; color: var(--ink); z-index: 3; line-height: 1.2; }
 .guided-gating .vid-fix small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }

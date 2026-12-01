@@ -166,7 +166,7 @@
   // CD8 T cells of the kidney case (rcc-cd8-umap.js): 3D UMAP coloured by cell type (thesis clusters matched by profile).
   // The title uses a denser display sample from the same embedding as the labeled map.
   const CT_COL = ["#e2e8f0", "#f59e0b", "#fde047", "#f472b6", "#22d3ee", "#3b82f6", "#4ade80", "#a3e635", "#a78bfa", "#e879f9"];
-  const CT_SHORT = ["Naive", "Central memory", "Circulating memory (TCF-1⁺)", "Progenitor (TCF-1⁺)", "Effector", "Effector memory",
+  const CT_SHORT = ["Naive", "Central memory", "Circulating memory (TCF-1⁺)", "Progenitor (TCF-1⁺)", "TEMRA", "Effector memory",
     "Resident memory (CD103⁺)", "Resident memory (CD103⁻)", "Resident, exhausted", "Exhausted, dividing (Ki67⁺)"];
   function cd8Map(canvas, o, U = window.DECK_RCC_UMAP_MAP || window.DECK_RCC_UMAP) {
     if (!U || !U.ct) return make3D(canvas, Object.assign({ color: byPop }, o));

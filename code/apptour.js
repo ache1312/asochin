@@ -271,29 +271,63 @@
       ],
     ],
   });
-  // ---------- slide 13 · change one decision, re-run only that module ----------
-  // Re-recorded 11 Nov 2026 (output/talk-app-slides-2026-11-09/rec_deps2.mjs, local build with the "all markers ticked by
-  // default" fix): real worker, frames through the whole partial run, played at 1.5x real time with an elapsed clock.
-  // Re-recorded 19 Nov 2026 with the live frontend and backend (output/deck-rerecord-2026-11-19/rec-lymph).
-  const CHAIN = [925, 562, 1.3];
+  // Slide 7 (s-workflow): loaded 8-module workflow, zoomed in for legibility (no step-by-step building).
+  FIGS["s-workflow"] = tour({
+    on: [0, 1, 2],
+    cut: true,
+    chapters: [
+      [
+        { img: "chain/c-figure-fit.jpg", cam: [925, 536, 1.38], ring: [[349, 495, 1152, 82]], cur: null,
+          cap: "Complete loaded workflow: <b>Dataset (.fcs / .wsp) → Spectral Unmixing → Scaling → Batch Correction → UMAP → FlowSOM → Review → Figure</b>." },
+      ],
+      [
+        { img: "chain/c-figure-fit.jpg", cam: [640, 536, 2.25], ring: [[495, 495, 430, 82]], cur: null,
+          cap: "<b>Upstream preparation:</b> Spectral Unmixing, arcsinh scaling, and Batch Correction—every method and parameter saved." },
+      ],
+      [
+        { img: "chain/c-figure-fit.jpg", cam: [1190, 536, 2.25], ring: [[920, 495, 580, 82]], cur: null,
+          cap: "<b>Downstream exploration:</b> UMAP, FlowSOM, population review, and linked publication figures." },
+      ],
+    ],
+  });
+
+  // Slide 8 (s-unmixing): loaded Spectral Unmixing Studio (controls -> matrix result -> before/after).
+  FIGS["s-unmixing"] = tour({
+    on: [0, 1, 2],
+    cut: true,
+    chapters: [
+      [
+        { img: "unmix/unmix-controls.jpg", cam: [760, 420, 1.28], ring: [[24, 118, 1552, 76]], cur: null,
+          cap: "<b>Spectral Unmixing Studio (loaded):</b> 30 single-stain + AF controls assigned, plus SpectroFlo / .wsp import." },
+      ],
+      [
+        { img: "unmix/unmix-result.jpg", cam: [800, 480, 1.32], ring: [[24, 300, 1552, 115]], cur: null,
+          cap: "<b>Matrix ready:</b> 30 unmixed outputs from 64 detectors, cosine similarity matrix, and zero residual flags." },
+      ],
+      [
+        { img: "unmix/unmix-result.jpg", cam: [800, 500, 1.0], ring: null, cur: null,
+          cap: "<b>Before vs After unmixing:</b> raw 64-detector mixed spectrum resolved into clean per-marker intensities (R² = 0.9996)." },
+      ],
+    ],
+  });
+
+  // Slide 12 · change one decision, re-run only that module (zoomed in for clear reading from the back of the room)
+  const CHAIN = [925, 562, 1.48];
   FIGS["s-deps"] = tour({
     on: [-1, 0, 1, 2],
     chapters: [
-      [ { img: "dp3-0-canvas.jpg", cam: FULL, ring: null, cur: null, clock: null, run: false, cap: "The finished analysis of the 6,000 lymphocytes: every module is complete.", hold: 900 },
-        { cam: CHAIN, ring: [[349, 526, 1151, 70]], hold: 300 } ],
-      [ { ring: null, cur: [1003, 576], cap: "A colleague asks: what if FlowSOM looks for 8 groups instead of 6?", hold: 900 }, { tap: true, img: "dp3-1-selected.jpg", hold: 700 },
-        { cur: [347, 937], hold: 700 }, { tap: true, hold: 300 },
-        { img: "dp3-2-studio.jpg", cam: FULL, cur: null, ring: [[344, 245, 873, 180]], cap: "Clustering Studio: the <b>7 markers</b> that went into the run are ticked.", hold: 2200 },
-        { cam: [1340, 700, 1.75], ring: [[1236, 744, 356, 82]], cap: "One parameter of one module: <b>Fixed Metaclusters</b>.", hold: 1300 },
-        { img: "dp3-3-cleared.jpg", hold: 450 }, { img: "dp3-4-typed.jpg", hold: 500 },
-        { img: "dp3-5-set.jpg", cap: "In the Clustering Studio: <b>Fixed Metaclusters 6 → 8</b>. One parameter of one module.", hold: 300 } ],
-      // 19 Nov 2026 (output/deck-rerecord-2026-11-19): the live frontend confirms a re-run and lists what depends on it.
-      [ { img: "dp3-6-back.jpg", cam: [800, 640, 1.2], ring: null, cur: [593, 937], cap: "Back in the workspace: <b>Run</b> on that module only.", hold: 1300 }, { tap: true, hold: 500 },
-        { img: "dp3-7a-confirm.jpg", cam: [800, 500, 1.45], ring: [[570, 281, 460, 439]], cur: null, cap: "FlowCV says what the change touches: <b>only this module runs</b>; the figure that depends on it is listed.", hold: 2600 },
-        { cur: [917, 682], hold: 900 }, { tap: true, hold: 400 },
-        { img: "dp3-6-back.jpg", cam: [800, 640, 1.2], ring: null, cur: null, run: true, cap: "The real run, shown at 1.5×: the stopwatch counts its <b>real seconds</b>; FlowSOM's own counter runs in the panel.", hold: 14600 } ],
-      [ { run: false, img: "dp3-8-done.jpg", cam: [1000, 562, 2.2], ring: [[933, 530, 127, 65]], cur: null, clock: null, cap: "Done: <b>FlowSOM · 8 clusters</b>.", hold: 2400 },
-        { cam: [590, 330, 1.36], ring: [[16, 90, 400, 38], [933, 530, 127, 65]], cap: "<b>Latest partial run: completed · clustering.</b> 8 groups; the UMAP was not recomputed." } ],
+      [ { img: "dp3-0-canvas.jpg", cam: CHAIN, ring: [[349, 526, 1151, 70]], cur: null, clock: null, run: false, cap: "The finished analysis: every module is complete.", hold: 900 } ],
+      [ { ring: null, cur: [1003, 576], cap: "What if FlowSOM looks for 8 groups instead of 6?", hold: 700 }, { tap: true, img: "dp3-1-selected.jpg", hold: 550 },
+        { img: "dp3-2-studio.jpg", cam: [800, 430, 1.32], cur: null, ring: [[344, 245, 873, 180]], cap: "Clustering Studio: the <b>7 markers</b> that went into the run are ticked.", hold: 1800 },
+        { cam: [1370, 725, 2.25], ring: [[1236, 744, 356, 82]], cap: "One parameter of one module: <b>Fixed Metaclusters</b>.", hold: 1100 },
+        { img: "dp3-3-cleared.jpg", hold: 400 }, { img: "dp3-4-typed.jpg", hold: 450 },
+        { img: "dp3-5-set.jpg", cap: "In Clustering Studio: <b>Fixed Metaclusters 6 → 8</b>. One parameter of one module.", hold: 300 } ],
+      [ { img: "dp3-6-back.jpg", cam: [800, 680, 1.45], ring: null, cur: [593, 937], cap: "Back in the workspace: <b>Run</b> on that module only.", hold: 1100 }, { tap: true, hold: 400 },
+        { img: "dp3-7a-confirm.jpg", cam: [800, 500, 1.85], ring: [[570, 281, 460, 439]], cur: null, cap: "FlowCV lists what depends on it: <b>only FlowSOM runs</b>; downstream outputs wait.", hold: 2200 },
+        { cur: [917, 682], hold: 700 }, { tap: true, hold: 350 },
+        { img: "dp3-6-back.jpg", cam: [800, 660, 1.4], ring: null, cur: null, run: true, cap: "The real run (1.5×): stopwatch counts <b>real seconds</b> while FlowSOM runs.", hold: 14600 } ],
+      [ { run: false, img: "dp3-8-done.jpg", cam: [1000, 562, 2.55], ring: [[933, 530, 127, 65]], cur: null, clock: null, cap: "Done: <b>FlowSOM · 8 clusters</b> in 5 s.", hold: 2000 },
+        { cam: [590, 330, 1.6], ring: [[16, 90, 400, 38], [933, 530, 127, 65]], cap: "<b>Latest partial run: completed · clustering.</b> UMAP was not recomputed." } ],
     ],
   });
 
