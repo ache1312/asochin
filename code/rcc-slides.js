@@ -117,6 +117,40 @@
     },
   };
 
+  // ---------- slide 8: Spectral Unmixing (4 stages: Studio methods -> Spectra QC -> Real ccRCC Before/After -> FlowCV vs SpectroFlo) ----------
+  FIGS["s-unmixing"] = {
+    init(el) {
+      this.layers = [...el.querySelectorAll(".unmix-layer")];
+      this.items = [...el.querySelectorAll(".chap")];
+      this.cap = el.querySelector(".tour-cap");
+      this.badge = el.querySelector("#unmix-badge");
+    },
+    step(n) {
+      const k = Math.max(0, Math.min(n, this.layers.length - 1));
+      this.layers.forEach((img, i) => img.classList.toggle("on", i === k));
+      this.items.forEach((e, i) => { e.classList.toggle("on", i === k); e.classList.toggle("done", i < k); });
+      if (this.badge) {
+        const badges = [
+          "FlowCV · Spectral Unmixing Studio · real screen",
+          "FlowCV · Spectra & Similarity QC · real screen",
+          "Real human ccRCC samples · RCC73 PBMC & Tumor",
+          "Validation vs Cytek SpectroFlo · exact same events",
+        ];
+        this.badge.textContent = badges[k];
+        this.badge.style.display = k >= 2 ? "none" : "";
+      }
+      if (this.cap) {
+        const caps = [
+          "Real FlowCV <b>Spectral Unmixing Studio</b>: <b>4 unmixing methods</b> available and <b>64 / 64 Cytek Aurora detectors</b> loaded with autofluorescence extraction.",
+          "<b>Result diagnostics:</b> normalized reference spectra across 64 detectors and cosine similarity matrix—<b>0 outputs to review · 0 very similar pairs</b>.",
+          "<b>Real stained human ccRCC cells:</b> 45° spillover—and even <b>Viability vs CD69 sharing peak detector R7-A</b>—separate cleanly into orthogonal populations.",
+          "<b>FlowCV vs Cytek SpectroFlo:</b> pixel-for-pixel equivalence (<b>median r = 1.000</b> across all 20 channels incl. AF) and <b>99.9% gate concordance</b> across 12 / 12 samples.",
+        ];
+        this.cap.innerHTML = caps[k];
+      }
+    },
+  };
+
   // ---------- slide 9: Batch Correction (parallel branches -> MNN paired result -> FlowCV vs OMIQ) ----------
   function drawBatchPaired(cv) {
     const D = window.DECK_BATCH_OMIQ; if (!D || !cv) return;

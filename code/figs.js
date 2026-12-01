@@ -736,7 +736,7 @@
   // slides 6-8: real recordings of FlowCV, one chapter per click (data-chapters="start,end;..." in seconds). Stepping
   // forward plays the next chapter and stops at its end; any other jump shows that chapter's last frame. Steps past the
   // last chapter (slide 8's deck-computed card) keep the last frame.
-  for (const id of ["s-flowcv", "s-prep-app", "s-gate-app", "s-unmixing"]) FIGS[id] = chapterVideo();
+  for (const id of ["s-flowcv", "s-prep-app", "s-gate-app"]) FIGS[id] = chapterVideo();
 
   // The spectral talk introduces the journey before the real Studio recordings.
   // Other deck variants retain their existing chapter-video introduction.
