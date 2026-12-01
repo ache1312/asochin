@@ -146,16 +146,16 @@ window.DECK_NOTES = {
   },
   "s-gold": {
     "summary": {
-      "en": "Raw .fcs files are only the tip of the iceberg; five analytical context layers sit beneath (and changing just one cofactor reassigns 33% of FlowSOM clusters).",
-      "es": "Los archivos .fcs son solo la punta del iceberg; cinco capas analíticas quedan fuera (y cambiar un solo cofactor reasigna el 33% de los clústeres FlowSOM)."
+      "en": "Raw .fcs files are only the tip of the iceberg; five analytical context layers sit beneath and are essential for reproducibility and reuse.",
+      "es": "Los archivos .fcs son solo la punta del iceberg; cinco capas analíticas quedan fuera y son esenciales para reproducir o reutilizar un estudio."
     },
     "en": [
-      "The second analytical challenge is reproducibility and data reuse at scale.\n\nWhat stays archived on disk is only the tip of the iceberg: raw FCS fluorescence numbers. Below the waterline sit five essential analytical layers that do not live inside the FCS file: spectral unmixing and autofluorescence, scaling cofactors, gating hierarchies, high-dimensional parameters, and biological annotations. To show how sensitive this is, changing just one unrecorded parameter, an arcsinh cofactor from one hundred fifty to five, reassigns thirty-three percent of cells to different FlowSOM clusters. Meanwhile, one active laboratory accumulates roughly fourteen thousand FCS files and four billion cells over ten years.",
+      "The second analytical challenge is reproducibility and data reuse at scale.\n\nWhat stays archived on disk is only the tip of the iceberg: raw FCS fluorescence numbers. Below the waterline sit five essential analytical layers that do not live inside the FCS file: spectral unmixing and autofluorescence, scaling cofactors, gating hierarchies, high-dimensional parameters, and biological annotations. Without them, raw files alone cannot reproduce a published analysis. Meanwhile, one active laboratory accumulates roughly fourteen thousand FCS files and four billion cells over ten years.",
       "This rapid growth also strains public infrastructure: FlowRepository temporarily paused new uploads due to storage limits, a problem made worse when labs duplicate raw FCS files across multiple disconnected programs.",
       "By contrast, large meta-analyses such as the 10,000 Immunomes project show that millions of published cells can be reanalyzed with zero new experiments, provided that the raw files and their full analytical context remain linked."
     ],
     "es": [
-      "El segundo desafío analítico es la reproducibilidad y reutilización de datos a gran escala.\n\nLo que queda archivado en disco es solo la punta del iceberg: las intensidades crudas del archivo FCS. Bajo la superficie están las cinco capas analíticas que el archivo FCS no guarda: unmixing espectral y autofluorescencia, cofactores de escalado, jerarquías de gates, parámetros multidimensionales y anotaciones biológicas. Para dimensionar su impacto, cambiar un solo parámetro no registrado, el cofactor arcsinh de ciento cincuenta a cinco, cambia de clúster FlowSOM al treinta y tres por ciento de las células. Y mientras tanto, un solo laboratorio activo acumula cerca de catorce mil archivos FCS y cuatro mil millones de células en diez años.",
+      "El segundo desafío analítico es la reproducibilidad y reutilización de datos a gran escala.\n\nLo que queda archivado en disco es solo la punta del iceberg: las intensidades crudas del archivo FCS. Bajo la superficie están las cinco capas analíticas que el archivo FCS no guarda: unmixing espectral y autofluorescencia, cofactores de escalado, jerarquías de gates, parámetros multidimensionales y anotaciones biológicas. Sin ellas, los archivos crudos por sí solos no bastan para reproducir un análisis publicado. Y mientras tanto, un solo laboratorio activo acumula cerca de catorce mil archivos FCS y cuatro mil millones de células en diez años.",
       "Este crecimiento también tensiona la infraestructura pública: FlowRepository debió pausar temporalmente nuevas cargas por límites de almacenamiento, un problema que empeora cuando duplicamos archivos FCS en distintos programas.",
       "En contraste, proyectos como 10,000 Immunomes demuestran que millones de células publicadas pueden reanalizarse sin nuevos experimentos, siempre que los archivos crudos y su contexto analítico permanezcan vinculados."
     ],
@@ -163,7 +163,7 @@ window.DECK_NOTES = {
       "en": [
         {
           "show": "Iceberg (raw .fcs tip vs 5 submerged layers) + lab volume bars (~14k FCS / 4B cells)",
-          "point": "Raw .fcs omits 5 layers (unmixing, cofactors, .wsp gates, high-D params, labels); missing just 1 cofactor (150 -> 5) reassigns 33% of FlowSOM clusters."
+          "point": "Raw .fcs omits 5 layers (unmixing, cofactors, .wsp gates, high-D params, labels); without them, raw files cannot reproduce a study."
         },
         {
           "show": "Middle point: FlowRepository paused uploads (Oct 2026)",
@@ -178,7 +178,7 @@ window.DECK_NOTES = {
       "es": [
         {
           "show": "Iceberg (punta .fcs vs 5 capas sumergidas) + barras de volumen (~14k FCS / 4B células)",
-          "point": "El .fcs omite 5 capas (unmixing, cofactores, gates .wsp, parámetros high-D, etiquetas); perder 1 solo cofactor (150 -> 5) cambia el 33% de los clústeres."
+          "point": "El .fcs omite 5 capas (unmixing, cofactores, gates .wsp, parámetros high-D, etiquetas); sin ellas no se reproduce un estudio."
         },
         {
           "show": "Punto medio: FlowRepository pausó cargas (oct 2026)",

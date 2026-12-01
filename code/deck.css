@@ -687,7 +687,8 @@ p .saved { margin: 0 8px 0 0; }
 .vs .pro::before, .vs .con::before { position: absolute; left: 2px; font-weight: 800; }
 .vs .pro::before { content: "+"; color: var(--ok); }
 .vs .con::before { content: "−"; color: var(--bad); }
-.vs.gone { opacity: 0 !important; pointer-events: none; }
+.vs.gone,
+.what-bottom:has(.problem.shown) .vs { opacity: 0 !important; pointer-events: none; }
 
 /* slide 6: the real recording, one chapter per click */
 .chaps { gap: 16px; }
