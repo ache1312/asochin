@@ -867,23 +867,20 @@ p .saved { margin: 0 8px 0 0; }
 .route-legend .tag.gui { background: #fde9c8; color: #8a5a12; }
 .route-legend .tag.hopk { background: #fdecec; color: var(--bad); }
 
-/* s-unmixing: 4-stage visual (2-method Studio -> Spectra QC -> 3-patient FlowCV Before/After -> FlowCV vs SpectroFlo) */
+/* s-unmixing: 3-stage visual (2-method Studio -> Spectra QC -> 3-patient FlowCV Before/After) */
 #s-unmixing .unmix-stage { position: relative; width: 1160px; height: 725px; overflow: hidden; border-radius: 14px; border: 1px solid var(--line-2); background: #fff; box-shadow: 0 14px 40px rgba(15,23,42,.12); }
 #s-unmixing .unmix-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 #s-unmixing .unmix-layer.on { opacity: 1; }
 #s-unmixing .unmix-cv-wrap { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
 #s-unmixing .unmix-cv-wrap.on { opacity: 1; pointer-events: auto; }
 #s-unmixing .unmix-cv-wrap canvas { width: 1160px; height: 725px; display: block; }
-#s-unmixing .unmix-side { gap: 11px; }
-#s-unmixing .unmix-side .chap { padding: 13px 18px; gap: 14px; }
-#s-unmixing .unmix-side .chap > b { width: 38px; height: 38px; font-size: 20px; }
-#s-unmixing .unmix-side .chap h3 { font-size: 24px; margin: 0 0 3px; }
-#s-unmixing .unmix-side .chap p { font-size: 19px; line-height: 1.28; }
-#s-unmixing .unmix-side .batch-pills { gap: 6px; margin-top: 7px; }
-#s-unmixing .unmix-side .batch-pills span { padding: 3px 9px; font-size: 15px; }
-#s-unmixing .chap.sf-chap { background: #f0fdf4; border-color: #86efac; }
-#s-unmixing .chap.sf-chap.on { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.16); }
-#s-unmixing .chap.sf-chap h3 { color: #166534; }
+#s-unmixing .unmix-side { gap: 16px; }
+#s-unmixing .unmix-side .chap { padding: 16px 20px; gap: 15px; }
+#s-unmixing .unmix-side .chap > b { width: 40px; height: 40px; font-size: 21px; }
+#s-unmixing .unmix-side .chap h3 { font-size: 26px; margin: 0 0 4px; }
+#s-unmixing .unmix-side .chap p { font-size: 20px; line-height: 1.32; }
+#s-unmixing .unmix-side .batch-pills { gap: 8px; margin-top: 9px; }
+#s-unmixing .unmix-side .batch-pills span { padding: 4px 11px; font-size: 16px; }
 
 /* s-batch: 3-stage visual (zoomed parallel branches -> paired MNN result -> FlowCV vs OMIQ) */
 #s-batch .batch-stage { position: relative; width: 1160px; height: 725px; overflow: hidden; border-radius: 14px; border: 1px solid var(--line-2); background: #f8fafc; box-shadow: 0 14px 40px rgba(15,23,42,.12); }
