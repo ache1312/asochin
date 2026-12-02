@@ -8,10 +8,10 @@ window.DECK_NOTES = {
       "es": "FlowCV es una plataforma abierta para ejecutar análisis de citometría multiparamétrica de principio a fin en un solo lugar."
     },
     "en": [
-      "Thank you. Today I'm going to show you FlowCV, an open platform we've been developing to run high-dimensional flow cytometry analyses from start to finish and keep every step of the process in one place."
+      "Thank you. Today I'm going to show you FlowCV, an open platform we've been developing to run high-dimensional flow cytometry analyses from start to finish in one place, free for academia."
     ],
     "es": [
-      "Muchas gracias. Hoy les voy a mostrar FlowCV, una plataforma abierta que estamos desarrollando para ejecutar análisis de citometría de flujo de alta dimensión de principio a fin y mantener cada paso del proceso en un solo lugar."
+      "Muchas gracias. Hoy les voy a mostrar FlowCV, una plataforma abierta que estamos desarrollando para ejecutar análisis de citometría de flujo de alta dimensión de principio a fin en un solo lugar, gratuita para la academia."
     ],
     "cues": {
       "en": [{}],
@@ -298,12 +298,12 @@ window.DECK_NOTES = {
       "es": "FlowCV es gratuito para la academia en la web (137 instituciones chilenas dentro de 3.024 en 21 países), autohospedable con Docker y en desarrollo como instalador offline para Windows 11."
     },
     "en": [
-      "This link and QR code open the web platform hosted by Fundación Ciencia & Vida.\n\nA verified academic email gives you a free Analyst account for research and teaching. Currently, 137 Chilean institutions are enabled within 3,024 institutions across 21 countries.",
+      "FlowCV is free for academia. This link and QR code open the web platform hosted by Fundación Ciencia & Vida.\n\nA verified academic email gives you a free Analyst account for research and teaching. Currently, 137 Chilean institutions are enabled within 3,024 institutions across 21 countries.",
       "Core facilities and labs needing local control over data can deploy FlowCV on their own server using Docker, so files stay inside their institution.",
       "For offline desktop work, a standalone Windows 11 installer including Python, R and the local database is in development.\n\nAcross all three options, FlowCV stays free for academic research and teaching."
     ],
     "es": [
-      "Este enlace y código QR abren la plataforma web alojada en Fundación Ciencia & Vida.\n\nUn correo académico verificado entrega una cuenta gratuita de analista para investigación y docencia. Actualmente hay 137 instituciones chilenas habilitadas dentro de 3.024 instituciones en 21 países.",
+      "FlowCV es gratuito para la academia. Este enlace y código QR abren la plataforma web alojada en Fundación Ciencia & Vida.\n\nUn correo académico verificado entrega una cuenta gratuita de analista para investigación y docencia. Actualmente hay 137 instituciones chilenas habilitadas dentro de 3.024 instituciones en 21 países.",
       "Las unidades de citometría y laboratorios que necesiten control local sobre sus datos pueden instalar FlowCV en su propio servidor con Docker, manteniendo los archivos dentro de su institución.",
       "Para trabajo de escritorio sin conexión, está en desarrollo un instalador independiente para Windows 11 que incluye Python, R y la base de datos local.\n\nEn las tres modalidades, FlowCV permanece gratuito para investigación y docencia."
     ],
