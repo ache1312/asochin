@@ -69,13 +69,13 @@ window.DECK_NOTES = {
     },
     "en": [
       "Saving FCS files preserves the raw detector intensities, which is only the tip of the iceberg.\n\nReproducing an analysis also requires spectral unmixing and autofluorescence, scaling cofactors, gating hierarchies, high-dimensional parameters, and biological labels. An FCS file does not store those decisions, while an active lab easily accumulates around 14,000 files and 4 billion cells over 10 years.",
-      "Public storage also has real limits. In October 2026, FlowRepository temporarily paused new uploads due to storage capacity.\n\nDuplicating raw FCS files across separate programs only multiplies that storage footprint.",
-      "Projects like 10,000 Immunomes show the value of pooling and reanalyzing published studies across millions of cells with no new experiments.\n\nReuse at that scale only works when raw FCS files and their analytical context stay linked together."
+      "Storage is a real limit, not only in each lab, but across public repositories too. Just this October, FlowRepository had to temporarily pause new uploads as its servers ran out of space.\n\nKeeping separate copies of the same FCS files across different tools only makes that worse.",
+      "At the same time, projects like 10,000 Immunomes show how valuable it is to reanalyze and reintegrate published cytometry data across millions of cells.\n\nThat only works when the analytical context stays attached to the FCS files."
     ],
     "es": [
       "Guardar archivos FCS preserva las intensidades crudas de los detectores, pero eso es solo la punta del iceberg.\n\nReproducir un análisis requiere además el unmixing espectral y la autofluorescencia, los cofactores de escalado, la jerarquía de gates, los parámetros multidimensionales y las etiquetas biológicas. El archivo FCS no guarda esas decisiones, mientras un laboratorio activo acumula fácilmente unos 14.000 archivos y 4.000 millones de células en 10 años.",
-      "El almacenamiento público también tiene límites reales. En octubre de 2026, FlowRepository pausó temporalmente nuevas cargas por capacidad de disco.\n\nDuplicar archivos FCS crudos entre programas separados solo multiplica ese volumen.",
-      "Proyectos como 10,000 Immunomes muestran el valor de reunir y reanalizar estudios publicados en millones de células sin hacer nuevos experimentos.\n\nEsa reutilización solo funciona cuando los archivos FCS crudos y su contexto analítico permanecen vinculados."
+      "El almacenamiento es un límite real, no solo en cada laboratorio, sino también en los repositorios públicos. Este octubre, FlowRepository tuvo que pausar temporalmente nuevas cargas al quedarse sin espacio en sus servidores.\n\nGuardar copias separadas de los mismos archivos FCS en distintas herramientas solo empeora ese problema.",
+      "Al mismo tiempo, proyectos como 10,000 Immunomes muestran lo valioso que es reanalizar y reintegrar datos de citometría publicados en millones de células.\n\nEso solo funciona cuando el contexto analítico permanece unido a los archivos FCS."
     ],
     "cues": {
       "en": [{}, {}, {}],
