@@ -21,8 +21,14 @@
   // numbering
   slides.forEach((s, i) => { const n = s.querySelector(".num"); if (n) n.textContent = i < mainCount ? `${i + 1} / ${mainCount}` : `R${i - mainCount + 1}`; });
 
+  const isMobileViewport = () => window.matchMedia("(max-width: 900px), (max-width: 960px) and (max-height: 500px)").matches;
+  let pvHidePreview = (() => { try { return localStorage.getItem("flowcv-presenter-preview") === "0"; } catch { return false; } })();
+
   function fit() {
     if (isPresenter) {
+      const hidePreview = isMobileViewport() && document.body.classList.contains("pv-hide-preview");
+      viewport.style.display = hidePreview ? "none" : "";
+      if (hidePreview) return;
       const slot = document.querySelector("#presenter .pv-slot");
       if (slot) {
         const r = slot.getBoundingClientRect();
@@ -36,12 +42,17 @@
           return;
         }
       }
+      return;
     }
+    viewport.style.display = "";
     viewport.style.left = viewport.style.top = viewport.style.width = viewport.style.height = "";
     const k = Math.min(innerWidth / 1920, innerHeight / 1080);
     stage.style.transform = `scale(${k})`;
   }
-  addEventListener("resize", fit); fit();
+  addEventListener("resize", fit);
+  addEventListener("orientationchange", () => setTimeout(fit, 140));
+  window.visualViewport?.addEventListener("resize", fit);
+  fit();
 
   function applySteps(s, n) {
     s.querySelectorAll("[data-step]").forEach((e) => e.classList.toggle("shown", n >= +e.dataset.step));
@@ -179,10 +190,40 @@
   function toggleOverview() {
     const o = document.getElementById("overview");
     if (o.classList.toggle("on")) {
-      o.innerHTML = slides.map((s, i) => `<div class="t ${i === cur ? "cur" : ""}" data-i="${i}"><b>${i < mainCount ? i + 1 : "R" + (i - mainCount + 1)} · ${fmt(planStart[i])}</b>${s.dataset.title}</div>`).join("");
+      const isEs = notesLang === "es";
+      o.innerHTML = `<div class="ov-bar"><span>${isEs ? "Ir a lámina" : "Jump to slide"}</span><button type="button" class="ov-close" aria-label="${isEs ? "Cerrar" : "Close"}">✕</button></div>`
+        + slides.map((s, i) => `<div class="t ${i === cur ? "cur" : ""}" data-i="${i}"><b>${i < mainCount ? i + 1 : "R" + (i - mainCount + 1)} · ${fmt(planStart[i])}</b>${s.dataset.title}</div>`).join("");
+      o.querySelector(".ov-close").onclick = () => o.classList.remove("on");
       o.querySelectorAll(".t").forEach((t) => (t.onclick = () => { o.classList.remove("on"); go(+t.dataset.i, 0); }));
     }
   }
+
+  // mobile entry button (hidden on desktop >= 901px, hidden in presenter & print)
+  const mobileEntryBtn = document.createElement("button");
+  mobileEntryBtn.id = "mobile-presenter-btn";
+  mobileEntryBtn.type = "button";
+  mobileEntryBtn.dataset.clickable = "";
+  mobileEntryBtn.textContent = "Presenter";
+  mobileEntryBtn.onclick = () => setPresenterMode(true);
+  document.body.appendChild(mobileEntryBtn);
+
+  // screen wake lock for mobile presenter rehearsals
+  let wakeLock = null;
+  async function requestWakeLock() {
+    if (!isPresenter || !("wakeLock" in navigator) || wakeLock) return;
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    } catch {}
+  }
+  function releaseWakeLock() {
+    if (!wakeLock) return;
+    try { wakeLock.release(); } catch {}
+    wakeLock = null;
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && isPresenter) requestWakeLock();
+  });
 
   // presenter view (live slide preview + click-synced script + separate audience tab)
   let t0 = null, pvClockTimer = null, pvResizeObs = null, pvBuilt = false;
@@ -204,11 +245,13 @@
         <div class="pv-time">
           <div class="clock" id="pv-clock">0:00</div>
           <div class="plan" id="pv-plan"></div>
+          <div class="plan-mini" id="pv-plan-mini"></div>
         </div>
         <div class="ctl">
           <button id="pp" type="button" title="Anterior (←)">◀</button>
           <button id="pn" type="button" title="Siguiente (→)">▶</button>
           <button id="pt" type="button">Iniciar reloj</button>
+          <button id="pprev" type="button" title="Mostrar u ocultar vista previa">Slide</button>
           <button id="plaser" type="button" title="Puntero láser (Ctrl+L)">Láser</button>
           <button id="plens" type="button" title="Lupa 2× (Ctrl+M)">Lupa</button>
           <button id="plang" type="button" title="Cambiar idioma del guion">Guion: ES</button>
@@ -227,10 +270,27 @@
           <span id="pv-slide-num"></span>
         </div>
         <div class="pv-cues" id="pv-cues"></div>
+      </div>
+      <div class="pv-mobile-nav">
+        <button id="pm-prev" type="button">◀ Prev</button>
+        <button id="pm-slides" type="button" class="pm-mid" title="All slides">1 / 17</button>
+        <button id="pm-next" type="button" class="primary">Next ▶</button>
       </div>`;
     p.querySelector("#pp").onclick = () => prev();
     p.querySelector("#pn").onclick = () => next();
+    p.querySelector("#pm-prev").onclick = () => prev();
+    p.querySelector("#pm-next").onclick = () => next();
+    p.querySelector("#pm-slides").onclick = () => toggleOverview();
     p.querySelector("#pt").onclick = () => { t0 = Date.now(); updatePresenterClock(); };
+    p.querySelector("#pprev").onclick = () => {
+      pvHidePreview = !pvHidePreview;
+      try { localStorage.setItem("flowcv-presenter-preview", pvHidePreview ? "0" : "1"); } catch {}
+      document.body.classList.toggle("pv-hide-preview", pvHidePreview);
+      updatePresenterContent();
+    };
+    p.querySelector("#pv-summary").onclick = () => {
+      if (isMobileViewport()) p.querySelector("#pv-summary").classList.toggle("expanded");
+    };
     p.querySelector("#plaser").onclick = () => window.PRESENTER_TOOLS?.toggleLaser?.();
     p.querySelector("#plens").onclick = () => window.PRESENTER_TOOLS?.toggleLens?.();
     const syncToolBtns = (st) => {
@@ -247,6 +307,27 @@
     };
     p.querySelector("#paud").onclick = () => openAudienceTab();
     p.querySelector("#pexit").onclick = () => setPresenterMode(false);
+
+    // horizontal swipe navigation on touch devices without interfering with vertical script scroll
+    let swipeStart = null;
+    p.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1 || e.target.closest("button")) { swipeStart = null; return; }
+      const t = e.touches[0];
+      swipeStart = { x: t.clientX, y: t.clientY, time: Date.now() };
+    }, { passive: true });
+    p.addEventListener("touchend", (e) => {
+      if (!swipeStart || e.changedTouches.length !== 1) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - swipeStart.x;
+      const dy = t.clientY - swipeStart.y;
+      const dt = Date.now() - swipeStart.time;
+      swipeStart = null;
+      if (dt < 650 && Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0) next();
+        else prev();
+      }
+    }, { passive: true });
+
     const slot = p.querySelector("#pv-slot");
     if ("ResizeObserver" in window && slot) {
       pvResizeObs = new ResizeObserver(() => fit());
@@ -259,31 +340,52 @@
     const isEs = notesLang === "es";
     const clk = document.getElementById("pv-clock");
     const pln = document.getElementById("pv-plan");
+    const plnMini = document.getElementById("pv-plan-mini");
     const btn = document.getElementById("pt");
     if (clk) clk.textContent = fmt(el);
     if (pln) pln.innerHTML = `${isEs ? "Plan lámina" : "Slide plan"}: ${fmt(plan)} → ${fmt(plan + (+s.dataset.time || 0))} · <span class="${d > 20 ? "late" : "ok"}">${t0 ? (d >= 0 ? "+" : "−") + fmt(Math.abs(d)) : (isEs ? "pulsa Iniciar reloj" : "press Start clock")}</span>`;
-    if (btn) btn.textContent = t0 ? (isEs ? "Reiniciar reloj" : "Restart clock") : (isEs ? "Iniciar reloj" : "Start clock");
+    if (plnMini) plnMini.innerHTML = t0
+      ? `<span class="${d > 20 ? "late" : "ok"}">${(d >= 0 ? "+" : "−") + fmt(Math.abs(d))}</span>`
+      : `<span>${fmt(plan)}</span>`;
+    if (btn) btn.textContent = isMobileViewport()
+      ? (t0 ? (isEs ? "Reiniciar" : "Reset") : (isEs ? "Iniciar" : "Start"))
+      : (t0 ? (isEs ? "Reiniciar reloj" : "Restart clock") : (isEs ? "Iniciar reloj" : "Start clock"));
   }
   function updatePresenterContent() {
     if (!isPresenter || cur < 0) return;
     initPresenterUI();
-    const s = slides[cur], isEs = notesLang === "es";
+    document.body.classList.toggle("pv-hide-preview", pvHidePreview);
+    const s = slides[cur], isEs = notesLang === "es", mobile = isMobileViewport();
     const labelNum = cur < mainCount ? `${cur + 1} / ${mainCount}` : `R${cur - mainCount + 1}`;
     const stepText = maxStep[cur] > 0 ? ` · ${isEs ? "Clic" : "Click"} ${step}/${maxStep[cur]}` : "";
+    const stepMini = maxStep[cur] > 0 ? ` · ${step}/${maxStep[cur]}` : "";
     document.getElementById("pv-script-label").textContent = isEs ? "Guion" : "Script";
     document.getElementById("pv-slide-num").textContent = `${isEs ? "Lámina" : "Slide"} ${labelNum}${stepText}`;
-    document.getElementById("plang").textContent = isEs ? "Idioma: ES" : "Lang: EN";
+    document.getElementById("plang").textContent = mobile ? (isEs ? "ES" : "EN") : (isEs ? "Idioma: ES" : "Lang: EN");
+    const prevBtn = document.getElementById("pprev");
+    if (prevBtn) {
+      prevBtn.textContent = isEs ? "Lámina" : "Slide";
+      prevBtn.classList.toggle("on", !pvHidePreview);
+      prevBtn.setAttribute("aria-pressed", !pvHidePreview ? "true" : "false");
+    }
     document.getElementById("plaser").textContent = isEs ? "Láser" : "Laser";
     document.getElementById("plens").textContent = isEs ? "Lupa" : "Lens";
     document.getElementById("paud").textContent = isEs ? "Pestaña público" : "Audience tab";
     document.getElementById("pexit").textContent = isEs ? "Salir" : "Exit";
+    const pmPrev = document.getElementById("pm-prev");
+    const pmNext = document.getElementById("pm-next");
+    const pmSlides = document.getElementById("pm-slides");
+    if (pmPrev) pmPrev.textContent = isEs ? "◀ Ant." : "◀ Prev";
+    if (pmNext) pmNext.textContent = isEs ? "Sig. ▶" : "Next ▶";
+    if (pmSlides) pmSlides.textContent = `${labelNum}${stepMini}`;
 
     const sumBox = document.getElementById("pv-summary");
     const sumObj = window.DECK_NOTES?.[s.id]?.summary;
     const summaryText = typeof sumObj === "string" ? sumObj : (sumObj?.[notesLang] || sumObj?.en || sumObj?.es || "");
     if (sumBox) {
       sumBox.hidden = !summaryText;
-      if (summaryText) sumBox.innerHTML = `<b>${isEs ? "Mensaje clave" : "Key message"}</b>${esc(summaryText)}`;
+      sumBox.classList.remove("expanded");
+      if (summaryText) sumBox.innerHTML = `<b>${isEs ? "Mensaje clave" : "Key message"}</b><span>${esc(summaryText)}</span>`;
     }
 
     const quickList = quickCuesOf(cur);
@@ -320,25 +422,41 @@
       box.querySelectorAll(".pv-cue").forEach((el) => {
         el.onclick = () => go(cur, Math.min(maxStep[cur], +el.dataset.cue));
       });
-      const activeEl = box.querySelector(".pv-cue.cur");
-      if (activeEl) activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      requestAnimationFrame(scrollActiveCue);
     }
     updatePresenterClock();
-    requestAnimationFrame(fit);
+    requestAnimationFrame(() => requestAnimationFrame(fit));
   }
+  function scrollActiveCue() {
+    if (!isPresenter) return;
+    const box = document.getElementById("pv-cues");
+    const activeEl = box?.querySelector(".pv-cue.cur");
+    if (!box || !activeEl) return;
+    const target = activeEl.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 10;
+    box.scrollTo({ top: Math.max(0, target), behavior: "auto" });
+  }
+  document.fonts?.addEventListener?.("loadingdone", () => requestAnimationFrame(scrollActiveCue));
   function setPresenterMode(on) {
     isPresenter = !!on;
     document.body.classList.toggle("presenter", isPresenter);
+    document.body.classList.toggle("pv-hide-preview", isPresenter && pvHidePreview);
     clearInterval(pvClockTimer);
     if (isPresenter) {
       initPresenterUI();
       updatePresenterContent();
       pvClockTimer = setInterval(updatePresenterClock, 1000);
+      requestWakeLock();
+    } else {
+      releaseWakeLock();
     }
     if (cur >= 0) history.replaceState(null, "", `${location.pathname}${isPresenter ? "?presenter" : ""}#${cur + 1}${step ? "." + step : ""}`);
-    requestAnimationFrame(fit);
+    requestAnimationFrame(() => requestAnimationFrame(fit));
   }
   function enterPresenterMode() {
+    if (isMobileViewport()) {
+      setPresenterMode(!isPresenter);
+      return;
+    }
     if (!isPresenter) {
       openAudienceTab();
       setPresenterMode(true);
