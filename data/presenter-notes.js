@@ -26,14 +26,14 @@ window.DECK_NOTES = {
     "en": [
       "Here is a real T cell from our clear cell renal carcinoma study, measured simultaneously across 64 detectors as one combined fluorescence spectrum.",
       "Single-stain controls provide 18 reference spectra for this panel: 17 markers plus the viability dye, along with cellular autofluorescence.",
-      "Spectral unmixing estimates the contribution of each fluorophore. Biological interpretation comes afterward.\n\nOn the right, coexpression of CD8, CD69, PD-1, TIM-3 and CD39 supports the tumor-resident exhausted phenotype defined in the study, while unmixing itself only provides fluorescence intensities.",
+      "Spectral unmixing decomposes that combined curve into one fluorescence intensity per marker.\n\nOnce those signals are separated, we can read the cell's phenotype on the right, here a tumor-resident exhausted CD8 T cell.",
       "By resolving full emission signatures and autofluorescence, spectral cytometry lets us measure far more markers in a single tube. FlowCV works with conventional panels too, though today we focus on spectral data.\n\nIn return, single-stain controls must match the panel carefully, and we have many more dimensions to analyze together.",
       "The bottleneck is no longer acquisition. It is data analysis, shaped by three challenges: phenotypic complexity, data reintegration, and workflow fragmentation."
     ],
     "es": [
       "Aquí vemos una célula T real de nuestro estudio de carcinoma renal de células claras, medida simultáneamente en 64 detectores como un solo espectro combinado de fluorescencia.",
       "Los controles de tinción individual entregan 18 espectros de referencia para este panel: 17 marcadores más el marcador de viabilidad, junto con la autofluorescencia celular.",
-      "El unmixing espectral estima la contribución de cada fluoróforo. La interpretación biológica viene después.\n\nA la derecha, la coexpresión de CD8, CD69, PD-1, TIM-3 y CD39 respalda el fenotipo residente agotado definido en el estudio, mientras que el unmixing solo entrega intensidades de fluorescencia.",
+      "El unmixing espectral descompone esa curva combinada en una intensidad de fluorescencia por marcador.\n\nUna vez separadas esas señales, podemos leer a la derecha el fenotipo de la célula: aquí, una célula T CD8 residente agotada de tumor.",
       "Al resolver las firmas de emisión completas y la autofluorescencia, la citometría espectral nos permite medir muchos más marcadores en un solo tubo. FlowCV también funciona con paneles convencionales, aunque hoy nos enfocamos en datos espectrales.\n\nA cambio, los controles single-stain deben coincidir con el panel y tenemos muchas más dimensiones que analizar en conjunto.",
       "El cuello de botella ya no es la adquisición, sino el análisis de datos, marcado por tres desafíos: complejidad fenotípica, reintegración de datos y fragmentación de flujos."
     ],
@@ -224,16 +224,16 @@ window.DECK_NOTES = {
   },
   "s-figure": {
     "summary": {
-      "en": "Three linked CD8 panels (A, B, C) are built directly from saved results; the Figure assistant styles 21+ plots via diff review without modifying underlying data.",
-      "es": "Tres paneles vinculados de CD8 (A, B, C) creados desde resultados guardados; el Figure assistant formatea 21+ gráficos con revisión previa sin modificar los datos."
+      "en": "In Figure Studio Grid mode, three linked CD8 panels (A, B, C) are composed directly from workflow plots; the Figure assistant styles 21+ plots via diff review without modifying data.",
+      "es": "En el modo Grid de Figure Studio, tres paneles vinculados de CD8 (A, B, C) se arman directo con los gráficos del workflow; el Figure assistant formatea 21+ gráficos con revisión previa sin modificar datos."
     },
     "en": [
-      "In Figure Studio, we assemble this 3-panel CD8 figure directly from the saved analysis across all 12 samples.\n\nPanel A shows UMAP projections and CD8 composition by patient. Panel B summarizes median marker expression across each annotated subset. Panel C combines the blood and tumor UMAPs with pooled tissue composition under one shared legend.",
+      "In Figure Studio, Grid mode lets us compose a publication figure directly from the plots already generated in the workflow. Here we assemble this 3-panel CD8 figure across all 12 samples.\n\nPanel A shows UMAP projections and CD8 composition by patient. Panel B summarizes median marker expression across each annotated subset. Panel C combines the blood and tumor UMAPs with pooled tissue composition under one shared legend.",
       "This prepared demonstration of the Figure assistant shows visual edits using natural language. Every change must be reviewed in a table before applying it.\n\nHere we hide axis values in Panel C, switch Panel B to the Magma color scale, simplify colorbar limits, and format all 21 pairwise CD8 plots in a single request.",
       "These edits only change visual appearance. No cells, medians or counts are modified, and the figure exports directly as PNG, SVG or PDF."
     ],
     "es": [
-      "En Figure Studio armamos esta figura de 3 paneles de CD8 directo desde los resultados guardados en las 12 muestras.\n\nEl panel A muestra las proyecciones UMAP y la composición CD8 por paciente. El panel B resume la expresión mediana por marcador en cada subtipo anotado. El panel C combina los UMAP de sangre y tumor con la composición tisular bajo una sola leyenda.",
+      "En Figure Studio, el modo Grid nos permite armar la figura del paper directamente con los mismos gráficos generados en el workflow. Aquí ensamblamos esta figura de 3 paneles de CD8 en las 12 muestras.\n\nEl panel A muestra las proyecciones UMAP y la composición CD8 por paciente. El panel B resume la expresión mediana por marcador en cada subtipo anotado. El panel C combina los UMAP de sangre y tumor con la composición tisular bajo una sola leyenda.",
       "Esta demostración del Figure assistant muestra ediciones visuales en lenguaje natural. Cada cambio debe revisarse en una tabla antes de aplicarlo.\n\nAquí ocultamos los valores de eje en el panel C, cambiamos el panel B a la escala Magma, simplificamos la barra de color y formateamos los 21 gráficos de pares CD8 en una sola solicitud.",
       "Estas ediciones solo cambian la apariencia visual. No se modifica ninguna célula, mediana ni conteo, y la figura se exporta directo en PNG, SVG o PDF."
     ],
