@@ -28,14 +28,14 @@ window.DECK_NOTES = {
       "Single-stain controls provide 18 reference spectra for this panel: 17 markers plus the viability dye, along with cellular autofluorescence.",
       "Spectral unmixing estimates the contribution of each fluorophore. Biological interpretation comes afterward.\n\nOn the right, coexpression of CD8, CD69, PD-1, TIM-3 and CD39 supports the tumor-resident exhausted phenotype defined in the study, while unmixing itself only provides fluorescence intensities.",
       "By resolving full emission signatures and autofluorescence, spectral cytometry lets us measure far more markers in a single tube. FlowCV works with conventional panels too, though today we focus on spectral data.\n\nIn return, single-stain controls must match the panel carefully, and we have many more dimensions to analyze together.",
-      "The bottleneck is no longer acquisition. It is data analysis, shaped by three challenges: phenotypic complexity, data reintegration, and method integration."
+      "The bottleneck is no longer acquisition. It is data analysis, shaped by three challenges: phenotypic complexity, data reintegration, and workflow fragmentation."
     ],
     "es": [
       "Aquí vemos una célula T real de nuestro estudio de carcinoma renal de células claras, medida simultáneamente en 64 detectores como un solo espectro combinado de fluorescencia.",
       "Los controles de tinción individual entregan 18 espectros de referencia para este panel: 17 marcadores más el marcador de viabilidad, junto con la autofluorescencia celular.",
       "El unmixing espectral estima la contribución de cada fluoróforo. La interpretación biológica viene después.\n\nA la derecha, la coexpresión de CD8, CD69, PD-1, TIM-3 y CD39 respalda el fenotipo residente agotado definido en el estudio, mientras que el unmixing solo entrega intensidades de fluorescencia.",
       "Al resolver las firmas de emisión completas y la autofluorescencia, la citometría espectral nos permite medir muchos más marcadores en un solo tubo. FlowCV también funciona con paneles convencionales, aunque hoy nos enfocamos en datos espectrales.\n\nA cambio, los controles single-stain deben coincidir con el panel y tenemos muchas más dimensiones que analizar en conjunto.",
-      "El cuello de botella ya no es la adquisición, sino el análisis de datos, marcado por tres desafíos: complejidad fenotípica, reintegración de datos e integración de métodos."
+      "El cuello de botella ya no es la adquisición, sino el análisis de datos, marcado por tres desafíos: complejidad fenotípica, reintegración de datos y fragmentación de flujos."
     ],
     "cues": {
       "en": [{}, {}, {}, {}, {}],
