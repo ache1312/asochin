@@ -27,14 +27,14 @@ window.DECK_NOTES = {
       "Here is a real T cell from our clear cell renal carcinoma study, measured simultaneously across 64 detectors as one combined fluorescence spectrum.",
       "Single-stain controls provide 18 reference spectra for this panel: 17 markers plus the viability dye, along with cellular autofluorescence.",
       "Spectral unmixing decomposes that combined curve into one fluorescence intensity per marker.\n\nOnce those signals are separated, we can read the cell's phenotype on the right, here a tumor-resident exhausted CD8 T cell.",
-      "By resolving full emission signatures and autofluorescence, spectral cytometry lets us measure far more markers in a single tube. FlowCV works with conventional panels too, though today we focus on spectral data.\n\nIn return, single-stain controls must match the panel carefully, and we have many more dimensions to analyze together.",
+      "By resolving full emission signatures and autofluorescence, spectral cytometry lets us measure far more markers in a single tube. FlowCV works with conventional panels too, though today we focus on spectral data.\n\nHowever, this requires well-matched single-stain controls and leaves us with far more dimensions to analyze together.",
       "The bottleneck is no longer acquisition. It is data analysis, shaped by three challenges: phenotypic complexity, data reintegration, and workflow fragmentation."
     ],
     "es": [
       "Aquí vemos una célula T real de nuestro estudio de carcinoma renal de células claras, medida simultáneamente en 64 detectores como un solo espectro combinado de fluorescencia.",
       "Los controles de tinción individual entregan 18 espectros de referencia para este panel: 17 marcadores más el marcador de viabilidad, junto con la autofluorescencia celular.",
       "El unmixing espectral descompone esa curva combinada en una intensidad de fluorescencia por marcador.\n\nUna vez separadas esas señales, podemos leer a la derecha el fenotipo de la célula: aquí, una célula T CD8 residente agotada de tumor.",
-      "Al resolver las firmas de emisión completas y la autofluorescencia, la citometría espectral nos permite medir muchos más marcadores en un solo tubo. FlowCV también funciona con paneles convencionales, aunque hoy nos enfocamos en datos espectrales.\n\nA cambio, los controles single-stain deben coincidir con el panel y tenemos muchas más dimensiones que analizar en conjunto.",
+      "Al resolver las firmas de emisión completas y la autofluorescencia, la citometría espectral nos permite medir muchos más marcadores en un solo tubo. FlowCV también funciona con paneles convencionales, aunque hoy nos enfocamos en datos espectrales.\n\nSin embargo, esto requiere controles single-stain bien pareados y nos deja con muchas más dimensiones que analizar en conjunto.",
       "El cuello de botella ya no es la adquisición, sino el análisis de datos, marcado por tres desafíos: complejidad fenotípica, reintegración de datos y fragmentación de flujos."
     ],
     "cues": {
