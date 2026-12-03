@@ -126,16 +126,16 @@ window.DECK_NOTES = {
   },
   "s-workflow": {
     "summary": {
-      "en": "On the FlowCV canvas, all 8 modules from raw .fcs or FlowJo .wsp files to linked figures record every method, parameter and dependency.",
-      "es": "En el lienzo de FlowCV, los 8 módulos desde archivos .fcs o .wsp de FlowJo hasta las figuras registran cada método, parámetro y dependencia."
+      "en": "In the FlowCV workspace, all 8 modules from raw .fcs or FlowJo .wsp files to linked figures record every method, parameter and dependency.",
+      "es": "En el workspace de FlowCV, los 8 módulos desde archivos .fcs o .wsp de FlowJo hasta las figuras registran cada método, parámetro y dependencia."
     },
     "en": [
-      "On the FlowCV canvas, the complete renal carcinoma workflow runs inside one connected graph.\n\nWe can import raw FCS files directly or bring in an existing FlowJo workspace. All 8 analytical modules stay linked without manual exports between steps.",
+      "In the FlowCV workspace, the complete renal carcinoma workflow runs inside one connected graph.\n\nWe can import raw FCS files directly or bring in an existing FlowJo .wsp file. All 8 analytical modules stay linked without manual exports between steps.",
       "Upstream, spectral unmixing, arcsinh scaling and batch correction act as explicit modules where every chosen method, parameter and input is recorded.",
       "Downstream, UMAP, FlowSOM, population review and Figure Studio stay connected to those upstream inputs.\n\nIf an earlier parameter changes, the dependency graph tracks it automatically so outdated results are not reused silently."
     ],
     "es": [
-      "En el lienzo de FlowCV, el flujo completo del estudio de carcinoma renal corre dentro de un solo grafo conectado.\n\nPodemos importar archivos FCS crudos directamente o cargar un workspace existente de FlowJo. Los 8 módulos analíticos permanecen enlazados sin exportaciones manuales entre etapas.",
+      "En el workspace de FlowCV, el flujo completo del estudio de carcinoma renal corre dentro de un solo grafo conectado.\n\nPodemos importar archivos FCS crudos directamente o cargar un archivo .wsp existente de FlowJo. Los 8 módulos analíticos permanecen enlazados sin exportaciones manuales entre etapas.",
       "Aguas arriba, el unmixing espectral, el escalado arcsinh y la corrección de batch operan como módulos explícitos donde quedan registrados el método, los parámetros y la entrada.",
       "Aguas abajo, UMAP, FlowSOM, la revisión de poblaciones y Figure Studio siguen conectados a esas entradas previas.\n\nSi cambia un parámetro anterior, el grafo de dependencias lo detecta automáticamente para evitar reutilizar resultados desactualizados."
     ],
@@ -170,11 +170,11 @@ window.DECK_NOTES = {
       "es": "Un solo workflow ramifica 6 métodos de batch, 8 de embedding y 4 de clustering sin duplicar archivos y reproduce nuestro análisis OMIQ 2025 (12/12 poblaciones, r = 0,999)."
     },
     "en": [
-      "On the same canvas, a workflow grows linearly and branches in parallel from one scaled input without duplicating FCS files.\n\nFrom the Modules panel, we can compare 6 batch-correction methods, 8 embedding algorithms and 4 clustering methods side by side. Here we branched MNN, CyCombine and Harmony into UMAP and FlowSOM to test how consistent the results remain across methods.",
+      "In the same workspace, a workflow grows linearly and branches in parallel from one scaled input without duplicating FCS files.\n\nFrom the Modules panel, we can compare 6 batch-correction methods, 8 embedding algorithms and 4 clustering methods side by side. Here we branched MNN, CyCombine and Harmony into UMAP and FlowSOM to test how consistent the results remain across methods.",
       "Comparing the full pipelines on 36,894 tumor CD8 T cells, FlowCV starting from raw FCS sits on the left and our 2025 SpectroFlo, FlowJo and OMIQ analysis sits on the right under the exact same 12-population legend.\n\nFlowCV recovers all 12 populations from scratch. Both 14-marker profiles and population abundances correlate at r = 0.999, with a median difference of 0.4 percentage points across all 6 patients.\n\nOne open workflow reproduces our entire three-tool 2025 analysis."
     ],
     "es": [
-      "En el mismo lienzo, un workflow crece linealmente y abre ramas paralelas desde una sola entrada escalada sin duplicar archivos FCS.\n\nDesde el panel de módulos podemos comparar lado a lado 6 métodos de corrección de batch, 8 algoritmos de embedding y 4 métodos de clustering. Aquí ramificamos MNN, CyCombine y Harmony hacia UMAP y FlowSOM para verificar la consistencia entre métodos.",
+      "En el mismo workspace, un workflow crece linealmente y abre ramas paralelas desde una sola entrada escalada sin duplicar archivos FCS.\n\nDesde el panel de módulos podemos comparar lado a lado 6 métodos de corrección de batch, 8 algoritmos de embedding y 4 métodos de clustering. Aquí ramificamos MNN, CyCombine y Harmony hacia UMAP y FlowSOM para verificar la consistencia entre métodos.",
       "Al comparar ambos flujos completos en 36.894 células T CD8 tumorales, FlowCV desde FCS crudos está a la izquierda y nuestro análisis 2025 en SpectroFlo, FlowJo y OMIQ está a la derecha bajo exactamente la misma leyenda de 12 poblaciones.\n\nFlowCV recupera las 12 poblaciones desde cero. Tanto los perfiles de 14 marcadores como las abundancias correlacionan con r = 0,999, con una diferencia mediana de 0,4 puntos porcentuales en los 6 pacientes.\n\nUn solo flujo abierto reproduce por completo nuestro análisis 2025 de tres programas."
     ],
     "cues": {
