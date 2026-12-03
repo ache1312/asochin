@@ -325,11 +325,39 @@
       }
     }
 
-    // Subtle column lane backgrounds showing linear progression (Shared -> Batch -> Embedding -> Clustering)
+    // Subtle shared upstream frame (exact same 3-step upstream as Slide 7 & Slide 8)
+    const upA = seg(0, 360);
+    if (upA > 0) {
+      x.save();
+      x.globalAlpha = upA;
+      x.fillStyle = "rgba(238,242,255,.55)";
+      x.strokeStyle = "#c7d2fe";
+      x.lineWidth = 1.2;
+      x.beginPath();
+      x.roundRect(16, 256, 518, 212, 14);
+      x.fill();
+      x.stroke();
+      x.fillStyle = "#4338ca";
+      x.font = `700 12px ${FONT}`;
+      x.textAlign = "left";
+      x.textBaseline = "alphabetic";
+      x.fillText("SHARED UPSTREAM", 28, 282);
+      x.fillStyle = "#475569";
+      x.font = `700 11.5px ${FONT}`;
+      x.textAlign = "right";
+      x.fillText("1× raw FCS · 0 duplicates", 522, 282);
+      x.fillStyle = "#64748b";
+      x.font = `600 11px ${FONT}`;
+      x.textAlign = "left";
+      x.fillText("Same upstream pipeline · parallel branches start after Scaling", 28, 451);
+      x.restore();
+    }
+
+    // Subtle column lane backgrounds showing parallel branching (Batch -> Embedding -> Clustering)
     const lanes = [
-      { x: 468, w: 214, title: "BATCH CORRECTION", count: "6 methods", col: "#e11d48", bg: "rgba(255,241,242,.55)", bd: "#fecdd3", t0: 760, opts: "MNN · CyCombine · Harmony · CytoNorm · gaussNorm · fdaNorm" },
-      { x: 704, w: 206, title: "EMBEDDING", count: "8 methods", col: "#059669", bg: "rgba(236,253,245,.55)", bd: "#a7f3d0", t0: 1680, opts: "UMAP · t-SNE · TriMap · EmbedSOM · Isomap · PaCMAP · PHATE · PCA" },
-      { x: 932, w: 204, title: "CLUSTERING", count: "4 methods", col: "#d97706", bg: "rgba(255,251,235,.55)", bd: "#fde68a", t0: 2560, opts: "FlowSOM · SPADE · PhenoGraph · PARC" },
+      { x: 562, w: 190, title: "BATCH CORRECTION", count: "6 methods", col: "#e11d48", bg: "rgba(255,241,242,.55)", bd: "#fecdd3", t0: 1000, opts: "MNN · CyCombine · Harmony · CytoNorm · gaussNorm · fdaNorm" },
+      { x: 766, w: 184, title: "EMBEDDING", count: "8 methods", col: "#059669", bg: "rgba(236,253,245,.55)", bd: "#a7f3d0", t0: 1860, opts: "UMAP · t-SNE · TriMap · EmbedSOM · Isomap · PaCMAP · PHATE · PCA" },
+      { x: 964, w: 180, title: "CLUSTERING", count: "4 methods", col: "#d97706", bg: "rgba(255,251,235,.55)", bd: "#fde68a", t0: 2680, opts: "FlowSOM · SPADE · PhenoGraph · PARC" },
     ];
     lanes.forEach((ln) => {
       const a = seg(ln.t0, 420);
@@ -346,25 +374,25 @@
 
       // Column header badge
       x.fillStyle = ln.col;
-      x.font = `700 12.5px ${FONT}`;
+      x.font = `700 11.5px ${FONT}`;
       x.textAlign = "left";
       x.textBaseline = "alphabetic";
-      x.fillText(ln.title, ln.x + 12, 66);
+      x.fillText(ln.title, ln.x + 11, 65);
       x.fillStyle = "#475569";
-      x.font = `700 12px ${FONT}`;
+      x.font = `700 11px ${FONT}`;
       x.textAlign = "right";
-      x.fillText(ln.count, ln.x + ln.w - 12, 66);
+      x.fillText(ln.count, ln.x + ln.w - 11, 65);
 
-      // Subtle footer inside each lane listing available options (wrapped cleanly to 2 lines)
+      // Subtle footer inside each lane listing all available options (wrapped cleanly up to 3 lines)
       x.textAlign = "left";
-      x.font = `600 11.5px ${FONT}`;
+      x.font = `600 10.8px ${FONT}`;
       x.fillStyle = "#64748b";
       const words = ln.opts.split(" · ");
       const lines = [];
       let cur = "";
       for (const w of words) {
         const cand = cur ? `${cur} · ${w}` : w;
-        if (x.measureText(cand).width > ln.w - 22 && cur) {
+        if (x.measureText(cand).width > ln.w - 20 && cur) {
           lines.push(cur);
           cur = w;
         } else {
@@ -372,8 +400,9 @@
         }
       }
       if (cur) lines.push(cur);
-      lines.slice(0, 2).forEach((line, li) => {
-        x.fillText(line, ln.x + 11, 650 + li * 16);
+      const yStart = lines.length >= 3 ? 637 : 651;
+      lines.slice(0, 3).forEach((line, li) => {
+        x.fillText(line, ln.x + 10, yStart + li * 15);
       });
       x.restore();
     });
@@ -381,13 +410,13 @@
     // Helper: draw animated cubic Bezier curve from (x0,y0) to (x1,y1)
     const drawEdge = (x0, y0, x1, y1, prog, highlight) => {
       if (prog <= 0) return;
-      const dx = Math.max(40, (x1 - x0) * 0.52);
+      const dx = Math.max(12, (x1 - x0) * 0.52);
       const cx1 = x0 + dx, cy1 = y0, cx2 = x1 - dx, cy2 = y1;
       const steps = 36;
       const maxS = Math.max(1, Math.round(steps * prog));
       x.save();
       x.strokeStyle = highlight ? "#2563eb" : "#94a3b8";
-      x.lineWidth = highlight ? 2.8 : 2.1;
+      x.lineWidth = highlight ? 2.6 : 2.0;
       x.lineCap = "round";
       x.beginPath();
       for (let i = 0; i <= maxS; i++) {
@@ -414,13 +443,13 @@
 
       // Card shadow + white body
       x.shadowColor = nd.active ? "rgba(37,99,235,0.16)" : "rgba(15,23,42,0.08)";
-      x.shadowBlur = nd.active ? 18 : 12;
+      x.shadowBlur = nd.active ? 16 : 10;
       x.shadowOffsetY = 4;
       x.fillStyle = "#ffffff";
       x.strokeStyle = nd.active ? "#2563eb" : "#cbd5e1";
-      x.lineWidth = nd.active ? 2.2 : 1.3;
+      x.lineWidth = nd.active ? 2.1 : 1.3;
       x.beginPath();
-      x.roundRect(nd.x, nd.y, nd.w, nd.h, 12);
+      x.roundRect(nd.x, nd.y, nd.w, nd.h, 11);
       x.fill();
       x.shadowColor = "transparent";
       x.stroke();
@@ -428,95 +457,98 @@
       // Module dot + title
       x.fillStyle = nd.dot;
       x.beginPath();
-      x.arc(nd.x + 17, nd.y + 24, 5.2, 0, 2 * Math.PI);
+      x.arc(nd.x + 14, nd.y + 23, 4.6, 0, 2 * Math.PI);
       x.fill();
 
       x.fillStyle = "#0f172a";
-      x.font = `700 15px ${FONT}`;
+      x.font = `700 13.5px ${FONT}`;
       x.textAlign = "left";
       x.textBaseline = "middle";
-      x.fillText(nd.title, nd.x + 29, nd.y + 24);
+      x.fillText(nd.title, nd.x + 24, nd.y + 23);
 
       // Status dot top-right
       x.fillStyle = nd.done ? "#16a34a" : "#94a3b8";
       x.beginPath();
-      x.arc(nd.x + nd.w - 15, nd.y + 20, 4.2, 0, 2 * Math.PI);
+      x.arc(nd.x + nd.w - 12, nd.y + 19, 3.8, 0, 2 * Math.PI);
       x.fill();
 
       // Subtitle
       x.fillStyle = nd.active ? "#1d4ed8" : "#64748b";
-      x.font = `${nd.active ? "700" : "500"} 13.5px ${FONT}`;
-      x.fillText(nd.sub, nd.x + 14, nd.y + 54);
+      x.font = `${nd.active ? "700" : "500"} 12.5px ${FONT}`;
+      x.fillText(nd.sub, nd.x + 12, nd.y + 52);
 
       // Small pill tag at bottom-left
       if (nd.tag) {
-        x.font = `600 11.5px ${FONT}`;
+        x.font = `600 11px ${FONT}`;
         const tw = x.measureText(nd.tag).width;
         x.fillStyle = nd.active ? "#eff6ff" : "#f1f5f9";
         x.strokeStyle = nd.active ? "#bfdbfe" : "#e2e8f0";
         x.lineWidth = 1;
         x.beginPath();
-        x.roundRect(nd.x + 13, nd.y + nd.h - 28, tw + 16, 20, 999);
+        x.roundRect(nd.x + 11, nd.y + nd.h - 27, tw + 14, 19, 999);
         x.fill();
         x.stroke();
         x.fillStyle = nd.active ? "#1d4ed8" : "#475569";
-        x.fillText(nd.tag, nd.x + 21, nd.y + nd.h - 18);
+        x.fillText(nd.tag, nd.x + 18, nd.y + nd.h - 17.5);
       }
 
       // Input / output circular ports
       const portY = nd.y + nd.h / 2;
       if (nd.inPort) {
-        x.fillStyle = "#fff"; x.strokeStyle = nd.active ? "#2563eb" : "#94a3b8"; x.lineWidth = 1.8;
-        x.beginPath(); x.arc(nd.x, portY, 5, 0, 2 * Math.PI); x.fill(); x.stroke();
+        x.fillStyle = "#fff"; x.strokeStyle = nd.active ? "#2563eb" : "#94a3b8"; x.lineWidth = 1.7;
+        x.beginPath(); x.arc(nd.x, portY, 4.5, 0, 2 * Math.PI); x.fill(); x.stroke();
       }
       if (nd.outPort) {
-        x.fillStyle = "#fff"; x.strokeStyle = nd.active ? "#2563eb" : "#94a3b8"; x.lineWidth = 1.8;
-        x.beginPath(); x.arc(nd.x + nd.w, portY, 5, 0, 2 * Math.PI); x.fill(); x.stroke();
+        x.fillStyle = "#fff"; x.strokeStyle = nd.active ? "#2563eb" : "#94a3b8"; x.lineWidth = 1.7;
+        x.beginPath(); x.arc(nd.x + nd.w, portY, 4.5, 0, 2 * Math.PI); x.fill(); x.stroke();
       }
       x.restore();
     };
 
     const rowY = [118, 312, 506];
     const NH = 104;
-    const ds = { x: 26, y: 312, w: 174, h: NH, dot: "#64748b", title: "Dataset input", sub: "6 ccRCC tumors", tag: "Raw FCS · 1×", done: true, active: true, inPort: false, outPort: true };
-    const sc = { x: 244, y: 312, w: 174, h: NH, dot: "#6366f1", title: "Scaling", sub: "arcsinh · shared", tag: "0 duplicates", done: true, active: true, inPort: true, outPort: true };
+    const ds = { x: 28, y: 312, w: 148, h: NH, dot: "#64748b", title: "Dataset input", sub: "12 ccRCC samples", tag: "Raw FCS · 1×", done: true, active: true, inPort: false, outPort: true };
+    const unmix = { x: 198, y: 312, w: 168, h: NH, dot: "#8b5cf6", title: "Spectral Unmixing", sub: "FlowCV · AF", tag: "64 detectors", done: true, active: true, inPort: true, outPort: true };
+    const sc = { x: 388, y: 312, w: 134, h: NH, dot: "#6366f1", title: "Scaling", sub: "arcsinh · shared", tag: "0 duplicates", done: true, active: true, inPort: true, outPort: true };
 
     const batchNodes = [
-      { x: 482, y: rowY[0], w: 186, h: NH, dot: "#e11d48", title: "Batch Correction", sub: "MNN", tag: "selected ✓", done: true, active: true, inPort: true, outPort: true },
-      { x: 482, y: rowY[1], w: 186, h: NH, dot: "#e11d48", title: "Batch Correction", sub: "CyCombine", tag: "branch 2", done: true, active: false, inPort: true, outPort: true },
-      { x: 482, y: rowY[2], w: 186, h: NH, dot: "#e11d48", title: "Batch Correction", sub: "Harmony", tag: "branch 3", done: true, active: false, inPort: true, outPort: true },
+      { x: 574, y: rowY[0], w: 166, h: NH, dot: "#e11d48", title: "Batch Correction", sub: "MNN", tag: "selected ✓", done: true, active: true, inPort: true, outPort: true },
+      { x: 574, y: rowY[1], w: 166, h: NH, dot: "#e11d48", title: "Batch Correction", sub: "CyCombine", tag: "branch 2", done: true, active: false, inPort: true, outPort: true },
+      { x: 574, y: rowY[2], w: 166, h: NH, dot: "#e11d48", title: "Batch Correction", sub: "Harmony", tag: "branch 3", done: true, active: false, inPort: true, outPort: true },
     ];
     const embNodes = [
-      { x: 718, y: rowY[0], w: 178, h: NH, dot: "#059669", title: "Embedding", sub: "UMAP · 2D / 3D", tag: "selected ✓", done: true, active: true, inPort: true, outPort: true },
-      { x: 718, y: rowY[1], w: 178, h: NH, dot: "#059669", title: "Embedding", sub: "UMAP · 2D / 3D", tag: "branch 2", done: true, active: false, inPort: true, outPort: true },
-      { x: 718, y: rowY[2], w: 178, h: NH, dot: "#059669", title: "Embedding", sub: "UMAP · 2D / 3D", tag: "branch 3", done: true, active: false, inPort: true, outPort: true },
+      { x: 778, y: rowY[0], w: 160, h: NH, dot: "#059669", title: "Embedding", sub: "UMAP · 2D / 3D", tag: "selected ✓", done: true, active: true, inPort: true, outPort: true },
+      { x: 778, y: rowY[1], w: 160, h: NH, dot: "#059669", title: "Embedding", sub: "UMAP · 2D / 3D", tag: "branch 2", done: true, active: false, inPort: true, outPort: true },
+      { x: 778, y: rowY[2], w: 160, h: NH, dot: "#059669", title: "Embedding", sub: "UMAP · 2D / 3D", tag: "branch 3", done: true, active: false, inPort: true, outPort: true },
     ];
     const cluNodes = [
-      { x: 946, y: rowY[0], w: 178, h: NH, dot: "#d97706", title: "Clustering", sub: "FlowSOM · 12 pop.", tag: "selected ✓", done: true, active: true, inPort: true, outPort: false },
-      { x: 946, y: rowY[1], w: 178, h: NH, dot: "#d97706", title: "Clustering", sub: "FlowSOM · 12 pop.", tag: "branch 2", done: true, active: false, inPort: true, outPort: false },
-      { x: 946, y: rowY[2], w: 178, h: NH, dot: "#d97706", title: "Clustering", sub: "FlowSOM · 12 pop.", tag: "branch 3", done: true, active: false, inPort: true, outPort: false },
+      { x: 976, y: rowY[0], w: 156, h: NH, dot: "#d97706", title: "Clustering", sub: "FlowSOM · 12 pop.", tag: "selected ✓", done: true, active: true, inPort: true, outPort: false },
+      { x: 976, y: rowY[1], w: 156, h: NH, dot: "#d97706", title: "Clustering", sub: "FlowSOM · 12 pop.", tag: "branch 2", done: true, active: false, inPort: true, outPort: false },
+      { x: 976, y: rowY[2], w: 156, h: NH, dot: "#d97706", title: "Clustering", sub: "FlowSOM · 12 pop.", tag: "branch 3", done: true, active: false, inPort: true, outPort: false },
     ];
 
     // Draw edges first (behind nodes)
-    drawEdge(ds.x + ds.w, ds.y + NH / 2, sc.x, sc.y + NH / 2, seg(260, 400), true);
+    drawEdge(ds.x + ds.w, ds.y + NH / 2, unmix.x, unmix.y + NH / 2, seg(200, 280), true);
+    drawEdge(unmix.x + unmix.w, unmix.y + NH / 2, sc.x, sc.y + NH / 2, seg(560, 280), true);
     batchNodes.forEach((bn, i) => {
-      drawEdge(sc.x + sc.w, sc.y + NH / 2, bn.x, bn.y + NH / 2, seg(840 + i * 140, 440), i === 0);
+      drawEdge(sc.x + sc.w, sc.y + NH / 2, bn.x, bn.y + NH / 2, seg(1060 + i * 120, 400), i === 0);
     });
     embNodes.forEach((en, i) => {
       const bn = batchNodes[i];
-      drawEdge(bn.x + bn.w, bn.y + NH / 2, en.x, en.y + NH / 2, seg(1740 + i * 130, 420), i === 0);
+      drawEdge(bn.x + bn.w, bn.y + NH / 2, en.x, en.y + NH / 2, seg(1920 + i * 110, 380), i === 0);
     });
     cluNodes.forEach((cn, i) => {
       const en = embNodes[i];
-      drawEdge(en.x + en.w, en.y + NH / 2, cn.x, cn.y + NH / 2, seg(2620 + i * 130, 420), i === 0);
+      drawEdge(en.x + en.w, en.y + NH / 2, cn.x, cn.y + NH / 2, seg(2740 + i * 110, 380), i === 0);
     });
 
     // Draw nodes progressively
-    drawNode(ds, seg(0, 360));
-    drawNode(sc, seg(440, 360));
-    batchNodes.forEach((bn, i) => drawNode(bn, seg(1060 + i * 140, 380)));
-    embNodes.forEach((en, i) => drawNode(en, seg(1940 + i * 130, 380)));
-    cluNodes.forEach((cn, i) => drawNode(cn, seg(2820 + i * 130, 380)));
+    drawNode(ds, seg(0, 320));
+    drawNode(unmix, seg(360, 320));
+    drawNode(sc, seg(720, 320));
+    batchNodes.forEach((bn, i) => drawNode(bn, seg(1240 + i * 120, 360)));
+    embNodes.forEach((en, i) => drawNode(en, seg(2100 + i * 110, 360)));
+    cluNodes.forEach((cn, i) => drawNode(cn, seg(2920 + i * 110, 360)));
   }
 
   // Interactive 12-population dual-UMAP layer engine for Slide 9.1 (FlowCV vs OMIQ)
@@ -789,7 +821,7 @@
         if (this.k !== 0) { this.raf = 0; return; }
         const elapsed = now - this.t0;
         drawBatchDag(this.dagCv, elapsed);
-        if (elapsed < 3600) this.raf = requestAnimationFrame(tick);
+        if (elapsed < 3700) this.raf = requestAnimationFrame(tick);
         else this.raf = 0;
       };
       this.raf = requestAnimationFrame(tick);
